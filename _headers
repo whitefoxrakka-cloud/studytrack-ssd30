@@ -1,0 +1,10 @@
+# Jangan indeks dokumen tugas di mesin pencari.
+# Folder dokumen/ ikut masuk ke repositori supaya cukup satu tautan untuk dikumpulkan,
+# tetapi isinya bukan bagian dari aplikasi. Kalau suatu saat Pages membangun langsung
+# dari repositori, aturan ini mencegah laporan dan presentasi muncul di hasil pencarian.
+/dokumen/*
+  X-Robots-Tag: noindex, nofollow
+
+# Aset aplikasi boleh di-cache lama; namanya berubah saat isinya berubah.
+/assets/*
+  Cache-Control: public, max-age=604800

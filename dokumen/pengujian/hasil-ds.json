@@ -1,0 +1,103 @@
+{
+  "hasil": [
+    {
+      "kode": "IT-01",
+      "judul": "Dataset -> analisis -> profil cluster",
+      "harapan": "seluruh 90 baris terbagi ke cluster, porsi berjumlah 100%",
+      "nyata": "anggota=90 porsi=100.0% cluster=3",
+      "lulus": true
+    },
+    {
+      "kode": "IT-02",
+      "judul": "Peringkat cluster mengikuti skor komposit",
+      "harapan": "cluster terurut dari skor tertinggi ke terendah, tanpa celah",
+      "nyata": "Kebiasaan Tinggi=1.21 > Kebiasaan Sedang=-0.08 > Perlu Ditingkatkan=-1.07",
+      "lulus": true
+    },
+    {
+      "kode": "IT-03",
+      "judul": "Penempatan vektor pengguna ke cluster terdekat",
+      "harapan": "vektor dengan kebiasaan sangat baik masuk Kebiasaan Tinggi",
+      "nyata": "masuk=\"Kebiasaan Tinggi\" jarak=0.662",
+      "lulus": true
+    },
+    {
+      "kode": "IT-04",
+      "judul": "Regresi linear atas 4 pekan -> proyeksi pekan ke-5",
+      "harapan": "R2 di atas 0,95 dan proyeksi di antara 500 dan 560 menit",
+      "nyata": "R2=0.979 proyeksi=530 menit",
+      "lulus": true
+    },
+    {
+      "kode": "IT-05",
+      "judul": "Ekspor CSV -> impor ulang (bolak-balik)",
+      "harapan": "lima baris keluar dan lima baris masuk dengan jumlah kolom sama",
+      "nyata": "baris=5 kolom=9",
+      "lulus": true
+    },
+    {
+      "kode": "DS-01",
+      "judul": "Silhouette pada 3 kelompok yang terpisah jelas",
+      "harapan": "nilai di atas 0,70 menandakan cluster rapat dan terpisah",
+      "nyata": "silhouette=0.975",
+      "lulus": true
+    },
+    {
+      "kode": "DS-02",
+      "judul": "Silhouette turun saat k dipaksa melebihi struktur data",
+      "harapan": "k=6 pada data 3 kelompok menghasilkan silhouette lebih rendah dari k=3",
+      "nyata": "k=3 -> 0.975 | k=6 -> 0.353",
+      "lulus": true
+    },
+    {
+      "kode": "DS-03",
+      "judul": "Determinisme pada bibit yang sama",
+      "harapan": "dua kali jalan menghasilkan silhouette, SSE, dan label identik",
+      "nyata": "silhouette 0.3551=0.3551, SSE 162.12=162.12, label sama=true",
+      "lulus": true
+    },
+    {
+      "kode": "DS-04",
+      "judul": "SSE menurun monoton terhadap k (dasar grafik elbow)",
+      "harapan": "SSE k+1 tidak pernah lebih besar dari SSE k",
+      "nyata": "k=2..6 -> 230 / 162 / 146 / 137 / 130",
+      "lulus": true
+    },
+    {
+      "kode": "DS-05",
+      "judul": "Regresi pada data garis lurus sempurna",
+      "harapan": "kemiringan 10, intersep 0, R2 = 1",
+      "nyata": "a=10.0000 b=0.0000 R2=1.0000",
+      "lulus": true
+    },
+    {
+      "kode": "DS-06",
+      "judul": "Kolom bernilai tunggal tidak membuat simpangan nol dibagi nol",
+      "harapan": "analisis tetap menghasilkan angka hingga (tidak NaN)",
+      "nyata": "silhouette=0.340 SSE=141",
+      "lulus": true
+    }
+  ],
+  "ringkas": {
+    "silhouette": 0.3550580981028657,
+    "sse": 162.11967424782532,
+    "iterasi": 5,
+    "ukuran": [
+      30,
+      32,
+      28
+    ],
+    "porsi": [
+      33.33333333333333,
+      35.55555555555556,
+      31.11111111111111
+    ],
+    "ssePerK": [
+      229.74966105483787,
+      162.11967424782532,
+      145.95714410113573,
+      137.26881047821269,
+      130.10403819034488
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "kode": "BB-01",
+    "judul": "Muat awal tanpa data",
+    "masukan": "buka / tanpa parameter demo",
+    "harapan": "hero 0 jam dan tombol Muat dataset contoh tersedia",
+    "nyata": "hero=\"0 jam pekan ini\" tombol=true",
+    "lulus": true
+  },
+  {
+    "kode": "BB-02",
+    "judul": "Tab Analisis tanpa dataset",
+    "masukan": "buka #analisis",
+    "harapan": "muncul pesan belum ada dataset, bukan grafik kosong",
+    "nyata": "\"Belum ada dataset pembanding. K-Means butuh minimal 3 respon\"",
+    "lulus": true
+  },
+  {
+    "kode": "BB-03",
+    "judul": "Tab Dataset tanpa data",
+    "masukan": "buka #dataset",
+    "harapan": "muncul pesan belum ada responden dan tombol impor",
+    "nyata": "\"Belum ada data responden. Impor CSV hasil survei (kolom: id,\"",
+    "lulus": true
+  },
+  {
+    "kode": "BB-04",
+    "judul": "Muat dataset contoh",
+    "masukan": "klik tombol Muat dataset contoh",
+    "harapan": "tabel Daftar responden terisi 90 baris",
+    "nyata": "baris=90 keterangan=\"90 responden · 6 variabel. Data bawaan b\"",
+    "lulus": true
+  },
+  {
+    "kode": "BB-05",
+    "judul": "Analisis setelah dataset dimuat",
+    "masukan": "buka #analisis",
+    "harapan": "silhouette tampil dan 4 kartu statistik",
+    "nyata": "silhouette=0,36 kartu=4",
+    "lulus": true
+  },
+  {
+    "kode": "BB-06",
+    "judul": "Ubah jumlah cluster ke k=2",
+    "masukan": "klik chip k = 2",
+    "harapan": "chip k=2 aktif dan profil cluster menjadi 2",
+    "nyata": "aktif=\"K = 2\" kartu cluster=2",
+    "lulus": true
+  },
+  {
+    "kode": "BB-07",
+    "judul": "Ubah jumlah cluster ke k=5",
+    "masukan": "klik chip k = 5",
+    "harapan": "chip k=5 aktif dan profil cluster menjadi 5",
+    "nyata": "aktif=\"K = 5\" kartu cluster=5",
+    "lulus": true
+  },
+  {
+    "kode": "BB-08",
+    "judul": "Catat sesi 60 menit",
+    "masukan": "isi durasi 60, mata kuliah Statistika, simpan",
+    "harapan": "jumlah sesi bertambah satu dan dasbor menghitung 1,0 jam",
+    "nyata": "sesi 0 -> 1, hero=\"1,0 jam pekan ini\"",
+    "lulus": true
+  },
+  {
+    "kode": "BB-09",
+    "judul": "Hapus sesi",
+    "masukan": "klik tombol hapus pada baris sesi",
+    "harapan": "sesi kembali ke jumlah sebelumnya",
+    "nyata": "sesi=0",
+    "lulus": true
+  },
+  {
+    "kode": "BB-10",
+    "judul": "Ganti tema",
+    "masukan": "klik tombol tema",
+    "harapan": "atribut data-tema berubah menjadi terang",
+    "nyata": "data-tema=\"terang\"",
+    "lulus": true
+  },
+  {
+    "kode": "BB-11",
+    "judul": "Data bertahan setelah muat ulang",
+    "masukan": "muat ulang halaman",
+    "harapan": "dataset 90 tetap ada dan tema tetap terang",
+    "nyata": "dataset=90 tema=\"terang\"",
+    "lulus": true
+  },
+  {
+    "kode": "BB-12",
+    "judul": "Mode demo",
+    "masukan": "kosongkan penyimpanan lalu buka /?demo=1",
+    "harapan": "sesi contoh terisi, jam lebih dari nol, dataset 90 ikut dimuat",
+    "nyata": "hero=\"17,0 jam pekan ini\" sesi=30 dataset=90",
+    "lulus": true
+  },
+  {
+    "kode": "BB-13",
+    "judul": "Tolak form tanpa durasi",
+    "masukan": "kirim form dengan durasi kosong",
+    "harapan": "sesi tidak bertambah",
+    "nyata": "sesi 30 -> 30",
+    "lulus": true
+  },
+  {
+    "kode": "BB-14",
+    "judul": "Ekspor CSV dataset",
+    "masukan": "klik Ekspor CSV di tab Dataset",
+    "harapan": "tombol ada dan tidak ada galat saat ekspor",
+    "nyata": "tombol=true galat konsol=0",
+    "lulus": true
+  }
+]

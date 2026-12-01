@@ -16,14 +16,21 @@ Aplikasi **mulai kosong** — tidak ada sesi dan tidak ada responden sampai kamu
 sendiri. Untuk melihat contoh lengkap, buka `?demo=1` (mengisi 14 hari sesi contoh beserta
 dataset 90 responden), atau tekan tombol **Muat dataset contoh** di tab Dataset.
 
-**Dokumen progres & laporan tahapan:** <https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress>
+## Berkas yang perlu dikumpulkan
+
+Seluruh dokumen tugas besar ada di dalam folder [`dokumen/`](dokumen/) pada repositori ini.
+Tidak ada repositori kedua; kode dan dokumen disatukan supaya cukup satu tautan.
 
 | Dokumen | Berkas |
 |---------|--------|
-| Laporan Bab I–IV (Word / PDF, 70 halaman) | [`study-track-bab-1-4.docx`](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/blob/main/laporan/study-track-bab-1-4.docx) · [`pdf`](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/blob/main/laporan/study-track-bab-1-4.pdf) |
-| Laporan Tahap 1–4 | [tahap 1](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/blob/main/laporan/tahap-1-identifikasi-masalah.md) · [2](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/blob/main/laporan/tahap-2-analisis-kebutuhan.md) · [3](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/blob/main/laporan/tahap-3-perancangan-uml.md) · [4](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/blob/main/laporan/tahap-4-arsitektur-basis-data.md) |
-| Presentasi Tahap 1–4 (22 slide) | [`study-track-tahap-1-4.pptx`](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/blob/main/presentasi/study-track-tahap-1-4.pptx) |
-| Logbook mingguan per anggota | [logbook](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/tree/main/logbook) |
+| Laporan akhir Bab I–VI (Word / PDF, 82 halaman) | [`docx`](dokumen/laporan/study-track-laporan-akhir.docx) · [`pdf`](dokumen/laporan/study-track-laporan-akhir.pdf) |
+| Laporan Tahap 1–4 | [1](dokumen/laporan/tahap-1-identifikasi-masalah.md) · [2](dokumen/laporan/tahap-2-analisis-kebutuhan.md) · [3](dokumen/laporan/tahap-3-perancangan-uml.md) · [4](dokumen/laporan/tahap-4-arsitektur-basis-data.md) |
+| Daftar pustaka 10 entri APA 7 + peta sitasi | [daftar-pustaka.md](dokumen/laporan/daftar-pustaka.md) |
+| Presentasi Tahap 1–4 (22 slide) | [pptx](dokumen/presentasi/study-track-tahap-1-4.pptx) |
+| Prompt Canva AI | [prompt-canva.md](dokumen/presentasi/prompt-canva.md) |
+| Logbook mingguan per anggota | [logbook](dokumen/logbook/README.md) |
+| Dokumentasi pengujian + skrip | [pengujian](dokumen/pengujian/README.md) |
+| Lampiran dataset | [dataset.md](dokumen/lampiran/dataset.md) |
 
 ---
 
@@ -61,7 +68,7 @@ melihat gambaran kebiasaan belajar sekelompok mahasiswa.
 | FR-11 | Catatan Nora | Saran kontekstual: runtutan hari, tidur kurang, HP berlebih, atau posisi cluster |
 
 Penomoran di atas sama dengan yang dipakai pada dokumen
-[progres Tahap 2](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress/blob/main/laporan/tahap-2-analisis-kebutuhan.md),
+[progres Tahap 2](dokumen/laporan/tahap-2-analisis-kebutuhan.md),
 sehingga setiap FR dapat dilacak ke modul kode dan ke penanggung jawabnya. Tema gelap/terang, animasi,
 dan mode luring (PWA) **tidak** dihitung sebagai FR karena tidak menambah kemampuan bisnis — ketiganya
 dibahas sebagai kebutuhan nonfungsional.
@@ -300,7 +307,7 @@ langsung dibandingkan dengan hasil scikit-learn sebagai uji silang.
 
 Kontribusi ditelusuri lewat riwayat commit; setiap anggota memegang minimal satu FR.
 Rincian pembagian dan penanggung jawab per FR ada di
-[repositori dokumen progres](https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress).
+[folder dokumen](dokumen/).
 
 ---
 
