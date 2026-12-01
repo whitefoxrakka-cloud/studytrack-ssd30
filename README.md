@@ -9,8 +9,12 @@ UIN K.H. Abdurrahman Wahid Pekalongan.
 > `localStorage`, dan mesin K-Means ditulis sendiri dalam JavaScript sehingga dapat didemokan tanpa
 > server. Rencana versi final (Flask + SQLite + scikit-learn) ada di bagian [Peta jalan](#peta-jalan).
 
-**Demo langsung:** <https://whitefoxrakka-cloud.github.io/studytrack-ssd30/?demo=1>
-(tautan `?demo=1` otomatis mengisi 14 hari data contoh).
+**Aplikasi:** <https://studys.ghothys.my.id/> · cermin GitHub Pages:
+<https://whitefoxrakka-cloud.github.io/studytrack-ssd30/>
+
+Aplikasi **mulai kosong** — tidak ada sesi dan tidak ada responden sampai kamu mengisinya
+sendiri. Untuk melihat contoh lengkap, buka `?demo=1` (mengisi 14 hari sesi contoh beserta
+dataset 90 responden), atau tekan tombol **Muat dataset contoh** di tab Dataset.
 
 **Dokumen progres & laporan tahapan:** <https://github.com/whitefoxrakka-cloud/studytrack-ssd30-progress>
 
