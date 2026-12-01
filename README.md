@@ -106,8 +106,13 @@ Penjelasan rumus dan cara mempertanggungjawabkannya saat presentasi ada di
 
 ## 4. Dataset
 
-- `data/survei.csv` — 90 responden, 6 variabel (`id, prodi, angkatan, durasi, frekuensi, tidur, tugas, hp, mandiri`).
-- `assets/js/dataset.js` — berkas yang dibaca aplikasi (tanpa `fetch`, jadi tetap jalan dari `file://`).
+Aplikasi **mulai kosong**. Tidak ada sesi, tidak ada responden, tidak ada contoh yang
+ditanamkan saat pertama dibuka — supaya siapa pun yang membukanya memakai datanya sendiri.
+Dataset pembanding hanya dimuat kalau pengguna menekan **Muat dataset contoh** di tab
+Dataset / Analisis, atau membuka tautan demo `?demo=1`.
+
+- `data/survei.csv` — 90 responden contoh, 6 variabel (`id, prodi, angkatan, durasi, frekuensi, tidur, tugas, hp, mandiri`).
+- `assets/js/dataset.js` — berkas yang dibaca aplikasi saat tombol itu ditekan (tanpa `fetch`, jadi tetap jalan dari `file://`).
 - Keduanya dibangkitkan oleh `tools/buat-dataset.mjs` dari tiga arketipe kebiasaan + derau normal,
   dengan bibit tetap. **Datanya sintetis** — dipakai agar aplikasi bisa didemokan sebelum survei asli
   terkumpul.
@@ -118,6 +123,11 @@ Mengganti dengan data survei asli:
 2. Ekspor CSV, samakan nama kolom, lalu **impor lewat tab Dataset** (minimal 10 baris) atau timpa
    `data/survei.csv` dan jalankan ulang `node tools/buat-dataset.mjs` setelah menyesuaikan sumbernya.
 3. Jalankan ulang analisis; seluruh grafik dan profil cluster ikut berubah.
+
+Catatan teknis: `hasil()` di `assets/js/app.js` mengembalikan `{ kosong: true }` kalau
+`S.dataset.length < max(3, k)`. Setiap pemanggil (`vDasbor`, `vAnalisis`, `vLaporan`) wajib
+memeriksa `h.kosong` sebelum menyentuh `h.profil` atau `h.model`. Jangan menghapus penjaga itu —
+tanpa itu tab Analisis melempar galat pada dataset kosong.
 
 ---
 

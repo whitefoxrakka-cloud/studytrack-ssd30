@@ -42,8 +42,10 @@
     }
   }
 
+  /* Aplikasi mulai benar-benar kosong. Dataset pembanding hanya dimuat kalau
+     pengguna menekan "Muat dataset contoh" (data-act="muat-dataset") atau membuka
+     tautan demo ?demo=1. Jangan memuat SURVEI otomatis di sini. */
   let S = muat();
-  if (!S.dataset.length && window.SURVEI) S.dataset = window.SURVEI.map((b) => Object.assign({}, b));
 
   let tab = "dasbor";
   let H = null;
@@ -153,8 +155,21 @@
     return n;
   }
 
+  /* Cukup atau tidaknya data untuk menjalankan K-Means. Di bawah 3 baris
+     (atau kurang dari k) hasilnya tidak bermakna, jadi pemanggil harus
+     memeriksa h.kosong lebih dulu. */
+  function cukupData(k) {
+    return S.dataset.length >= Math.max(3, k);
+  }
+
   function hasil() {
     const k = Math.min(6, Math.max(2, S.pengaturan.k || 3));
+    if (!cukupData(k)) {
+      return {
+        kosong: true, k: 0, silhouette: 0, profil: [], elbow: [],
+        model: { label: [], pusat: [], iterasi: 0, sse: 0 },
+      };
+    }
     if (!H || H._versi !== versiData || H._k !== k) {
       H = KMeans.analisis(S.dataset, { k: k, bibit: 42 });
       H._versi = versiData;
@@ -225,7 +240,7 @@
     const target = Math.max(15, angka(S.pengaturan.targetHarian) || TARGET_BAWAAN);
     const persen = Math.min(100, (menitHariIni / target) * 100);
     const h = hasil();
-    const p = f ? KMeans.tempatkan(h, f) : null;
+    const p = f && !h.kosong ? KMeans.tempatkan(h, f) : null;
     const w = wawasan(f, p);
 
     let html = "";
@@ -250,7 +265,9 @@
           "Belum ada data. Catat sesi belajarmu, atau isi contoh 14 hari untuk melihat cara kerja analisisnya.",
           '<div class="baris-tombol" style="justify-content:center">' +
             '<button class="tombol mini" data-act="tab" data-tab="jurnal">Catat sesi</button>' +
-            '<button class="tombol mini lembut" data-act="contoh">Isi contoh data</button></div>',
+            '<button class="tombol mini lembut" data-act="contoh">Isi contoh data</button>' +
+            (!S.dataset.length ? '<button class="tombol mini lembut" data-act="muat-dataset">Muat dataset contoh</button>' : "") +
+            "</div>",
           "assets/img/hero.svg"
         )
       );
@@ -274,15 +291,28 @@
         (runtunHari() > 1 ? '<p class="kecil" style="margin:8px 0 0">Runtutan mencatat: <b>' + runtunHari() + " hari</b></p>" : "")
     );
 
-    html += kartu(
-      "Posisi kamu",
-      "chip",
-      '<div class="cluster-kartu" style="border-left-color:' + p.profil.warna + '">' +
-        "<h3>" + esc(p.profil.nama) + '<span class="jumlah">jarak ' + n2(p.jarak) + "</span></h3>" +
-        '<p style="margin-top:8px">' + esc(SARAN[p.profil.nama] || "") + "</p>" +
-        "</div>" + perbandingan(f, p.profil),
-      "K-Means k=" + h.k
-    );
+    html += p
+      ? kartu(
+          "Posisi kamu",
+          "chip",
+          '<div class="cluster-kartu" style="border-left-color:' + p.profil.warna + '">' +
+            "<h3>" + esc(p.profil.nama) + '<span class="jumlah">jarak ' + n2(p.jarak) + "</span></h3>" +
+            '<p style="margin-top:8px">' + esc(SARAN[p.profil.nama] || "") + "</p>" +
+            "</div>" + perbandingan(f, p.profil),
+          "K-Means k=" + h.k
+        )
+      : kartu(
+          "Posisi kamu",
+          "chip",
+          kosongkan(
+            "arsip",
+            "Dataset pembanding belum dimuat, jadi posisimu belum bisa dibandingkan dengan responden lain. Muat dataset contoh atau impor CSV-mu sendiri.",
+            '<div class="baris-tombol" style="justify-content:center">' +
+              '<button class="tombol mini" data-act="muat-dataset">Muat dataset contoh</button>' +
+              '<button class="tombol mini lembut" data-act="tab" data-tab="dataset">Impor CSV</button></div>'
+          ),
+          "belum ada data"
+        );
 
     const hari = hariLalu(7);
     const menitPerHari = hari.map((d) => jumlah(S.sesi.filter((s) => s.tanggal === d).map((s) => angka(s.menit))));
@@ -423,6 +453,20 @@
   function vAnalisis() {
     idxKartu = 0;
     const h = hasil();
+    if (h.kosong) {
+      return kartu(
+        "Analisis K-Means",
+        "chip",
+        kosongkan(
+          "chip",
+          "Belum ada dataset pembanding. K-Means butuh minimal 3 responden, dan tidak boleh lebih sedikit daripada jumlah cluster yang dipilih. Muat dataset contoh atau impor CSV-mu sendiri — semua data tetap di peramban ini, tidak dikirim ke mana pun.",
+          '<div class="baris-tombol" style="justify-content:center">' +
+            '<button class="tombol mini" data-act="muat-dataset">Muat dataset contoh</button>' +
+            '<button class="tombol mini lembut" data-act="tab" data-tab="dataset">Impor CSV</button></div>'
+        ),
+        "belum ada data"
+      );
+    }
     const f = fiturPengguna(7);
     const p = f ? KMeans.tempatkan(h, f) : null;
 
@@ -523,6 +567,20 @@
   /* ---------------- Tab: Dataset ---------------- */
   function vDataset() {
     idxKartu = 0;
+    if (!S.dataset.length) {
+      return kartu(
+        "Dataset survei",
+        "arsip",
+        kosongkan(
+          "arsip",
+          "Belum ada data responden. Impor CSV hasil survei (kolom: id, prodi, angkatan, durasi, frekuensi, tidur, tugas, hp, mandiri), atau muat dataset contoh 90 responden untuk mencoba analisis lebih dulu.",
+          '<div class="baris-tombol" style="justify-content:center">' +
+            '<label class="tombol mini" style="cursor:pointer;margin:0">Impor CSV<input type="file" accept=".csv,text/csv" data-impor hidden></label>' +
+            '<button class="tombol mini lembut" data-act="muat-dataset">Muat dataset contoh</button></div>'
+        ),
+        "0 responden"
+      );
+    }
     const prodi = Array.from(new Set(S.dataset.map((b) => b.prodi))).sort();
     let daftar = S.dataset.filter((b) => {
       const cocokCari = !cari || (b.id + " " + b.prodi + " " + b.angkatan).toLowerCase().includes(cari.toLowerCase());
@@ -660,11 +718,13 @@
     html += kartu(
       "Hasil analisis",
       "chip",
-      '<div class="tabel-bungkus"><table><thead><tr><th>Cluster</th><th>Anggota</th><th>Porsi</th><th>Skor</th></tr></thead><tbody>' +
-        h.profil.slice().sort((a, b) => b.skor - a.skor).map((p) =>
-          "<tr><td>" + esc(p.nama) + "</td><td class='num'>" + p.jumlah + "</td><td class='num'>" + Math.round(p.persen) + "%</td><td class='num'>" + n2(p.skor) + "</td></tr>").join("") +
-        "</tbody></table></div>" +
-        '<p class="kecil" style="margin:10px 0 0">Silhouette ' + n2(h.silhouette) + " · " + h.model.iterasi + " iterasi · SSE " + Math.round(h.model.sse) + " · k = " + h.k + "</p>"
+      h.kosong
+        ? '<p class="kecil" style="margin:0">Belum ada dataset pembanding, jadi hasil K-Means belum bisa ditampilkan. <button class="tombol mini lembut" data-act="muat-dataset" style="margin-left:6px">Muat dataset contoh</button></p>'
+        : '<div class="tabel-bungkus"><table><thead><tr><th>Cluster</th><th>Anggota</th><th>Porsi</th><th>Skor</th></tr></thead><tbody>' +
+          h.profil.slice().sort((a, b) => b.skor - a.skor).map((p) =>
+            "<tr><td>" + esc(p.nama) + "</td><td class='num'>" + p.jumlah + "</td><td class='num'>" + Math.round(p.persen) + "%</td><td class='num'>" + n2(p.skor) + "</td></tr>").join("") +
+          "</tbody></table></div>" +
+          '<p class="kecil" style="margin:10px 0 0">Silhouette ' + n2(h.silhouette) + " · " + h.model.iterasi + " iterasi · SSE " + Math.round(h.model.sse) + " · k = " + h.k + "</p>"
     );
 
     html += kartu(
@@ -735,7 +795,7 @@
     {
       ikon: "chip",
       judul: "Mesin K-Means membaca polanya",
-      teks: "Enam variabel distandarkan, lalu dikelompokkan menjadi tiga: Kebiasaan Tinggi, Sedang, dan Perlu Ditingkatkan. Kamu bisa melihat posisimu di antara 90 responden.",
+      teks: "Enam variabel distandarkan, lalu dikelompokkan menjadi tiga: Kebiasaan Tinggi, Sedang, dan Perlu Ditingkatkan. Kamu bisa melihat posisimu di antara responden lain.",
     },
     {
       ikon: "target",
@@ -951,6 +1011,13 @@
       render();
     } else if (act === "contoh") {
       contohData();
+    } else if (act === "muat-dataset") {
+      if (!window.SURVEI) return;
+      S.dataset = window.SURVEI.map((b) => Object.assign({}, b));
+      versiData++;
+      simpan();
+      render();
+      Anim.toast("Dataset contoh dimuat: " + S.dataset.length + " responden", "ungu", "arsip");
     } else if (act === "cetak") {
       window.print();
     } else if (act === "ekspor-csv-sesi") {
@@ -1123,7 +1190,14 @@
   const q = new URLSearchParams(location.search);
   const temaUrl = q.get("tema");
   if (temaUrl === "gelap" || temaUrl === "terang") S.pengaturan.tema = temaUrl;
-  if (q.get("demo") === "1" && !S.sesi.length) contohData(true);
+  if (q.get("demo") === "1") {
+    if (!S.sesi.length) contohData(true);
+    if (!S.dataset.length && window.SURVEI) {
+      S.dataset = window.SURVEI.map((b) => Object.assign({}, b));
+      versiData++;
+      simpan();
+    }
+  }
   if (q.get("kenal") === "0") S.pengaturan.sudahKenal = true;
 
   Anim.siapkanMuat();

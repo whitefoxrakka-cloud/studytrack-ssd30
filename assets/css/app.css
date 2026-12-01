@@ -234,7 +234,8 @@ body::after{
 .item-meta .ikon svg{width:11px;height:11px;stroke-width:1.9}
 .item-meta > span{display:inline-flex;align-items:center;gap:4px}
 .toast .ikon svg{width:13px;height:13px;stroke-width:1.8}
-.ikon-kosong svg{width:28px;height:28px;stroke:var(--muted);stroke-width:1.5;opacity:.65;display:block;margin:0 auto 10px}
+.ikon-kosong{display:block;width:fit-content;margin:0 auto 10px}
+.ikon-kosong svg{width:28px;height:28px;stroke:var(--muted);stroke-width:1.5;opacity:.65;display:block;margin:0}
 .lembar .tutup svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
 
 /* ---------- Kartu ---------- */
