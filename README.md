@@ -25,9 +25,7 @@ Tidak ada repositori kedua; kode dan dokumen disatukan supaya cukup satu tautan.
 |---------|--------|
 | Laporan akhir Bab I–VI (Word / PDF, 82 halaman) | [`docx`](dokumen/laporan/study-track-laporan-akhir.docx) · [`pdf`](dokumen/laporan/study-track-laporan-akhir.pdf) |
 | Laporan Tahap 1–4 | [1](dokumen/laporan/tahap-1-identifikasi-masalah.md) · [2](dokumen/laporan/tahap-2-analisis-kebutuhan.md) · [3](dokumen/laporan/tahap-3-perancangan-uml.md) · [4](dokumen/laporan/tahap-4-arsitektur-basis-data.md) |
-| Daftar pustaka 10 entri APA 7 + peta sitasi | [daftar-pustaka.md](dokumen/laporan/daftar-pustaka.md) |
 | Presentasi Tahap 1–4 (22 slide) | [pptx](dokumen/presentasi/study-track-tahap-1-4.pptx) |
-| Prompt Canva AI | [prompt-canva.md](dokumen/presentasi/prompt-canva.md) |
 | Logbook mingguan per anggota | [logbook](dokumen/logbook/README.md) |
 | Dokumentasi pengujian + skrip | [pengujian](dokumen/pengujian/README.md) |
 | Lampiran dataset | [dataset.md](dokumen/lampiran/dataset.md) |

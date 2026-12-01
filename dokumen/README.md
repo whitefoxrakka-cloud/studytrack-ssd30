@@ -29,9 +29,7 @@ implementasi tetap bersih dan mudah ditelusuri.
 | 4 | Dokumen arsitektur, basis data, antarmuka (Tahap 4) | [tahap-4-arsitektur-basis-data.md](laporan/tahap-4-arsitektur-basis-data.md) |
 | 5 | Presentasi Tahap 1–4 (22 slide) | [study-track-tahap-1-4.pptx](presentasi/study-track-tahap-1-4.pptx) |
 | 6 | Logbook mingguan per anggota | [logbook/](logbook/README.md) |
-| 7 | Daftar pustaka 10 entri APA 7 + peta sitasi | [daftar-pustaka.md](laporan/daftar-pustaka.md) |
-| 8 | Prompt siap tempel untuk Canva AI | [prompt-canva.md](presentasi/prompt-canva.md) |
-| 9 | Dokumentasi pengujian + skrip yang dapat dijalankan ulang | [pengujian/](pengujian/README.md) |
+| 7 | Dokumentasi pengujian + skrip yang dapat dijalankan ulang | [pengujian/](pengujian/README.md) |
 
 Laporan Bab I–VI memakai **10 rujukan** bergaya APA edisi ke-7 (format Mendeley),
 dengan sitasi dalam teks di Bab I–IV dan Daftar Pustaka berindentasi menggantung di
