@@ -23,7 +23,7 @@ Tidak ada repositori kedua; kode dan dokumen disatukan supaya cukup satu tautan.
 
 | Dokumen | Berkas |
 |---------|--------|
-| Laporan akhir Bab I–VI (Word / PDF, 82 halaman) | [`docx`](dokumen/laporan/study-track-laporan-akhir.docx) · [`pdf`](dokumen/laporan/study-track-laporan-akhir.pdf) |
+| Laporan akhir Bab I–VI (Word / PDF, 83 halaman) | [`docx`](dokumen/laporan/study-track-laporan-akhir.docx) · [`pdf`](dokumen/laporan/study-track-laporan-akhir.pdf) |
 | Laporan Tahap 1–4 | [1](dokumen/laporan/tahap-1-identifikasi-masalah.md) · [2](dokumen/laporan/tahap-2-analisis-kebutuhan.md) · [3](dokumen/laporan/tahap-3-perancangan-uml.md) · [4](dokumen/laporan/tahap-4-arsitektur-basis-data.md) |
 | Presentasi Tahap 1–4 (22 slide) | [pptx](dokumen/presentasi/study-track-tahap-1-4.pptx) |
 | Logbook mingguan per anggota | [logbook](dokumen/logbook/README.md) |

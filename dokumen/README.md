@@ -24,7 +24,7 @@ implementasi tetap bersih dan mudah ditelusuri.
 | No | Keluaran | Berkas |
 |:--:|----------|--------|
 | 1 | Laporan akhir Bab I–VI format Word | [study-track-laporan-akhir.docx](laporan/study-track-laporan-akhir.docx) |
-| 2 | Laporan akhir Bab I–VI format PDF (82 halaman) | [study-track-laporan-akhir.pdf](laporan/study-track-laporan-akhir.pdf) |
+| 2 | Laporan akhir Bab I–VI format PDF (83 halaman) | [study-track-laporan-akhir.pdf](laporan/study-track-laporan-akhir.pdf) |
 | 3 | Dokumen perancangan UML (Tahap 3) | [tahap-3-perancangan-uml.md](laporan/tahap-3-perancangan-uml.md) |
 | 4 | Dokumen arsitektur, basis data, antarmuka (Tahap 4) | [tahap-4-arsitektur-basis-data.md](laporan/tahap-4-arsitektur-basis-data.md) |
 | 5 | Presentasi Tahap 1–4 (22 slide) | [study-track-tahap-1-4.pptx](presentasi/study-track-tahap-1-4.pptx) |
@@ -239,3 +239,4 @@ struktur variabel dan metode analisis tidak berubah. Rincian ada di
 | 27 November 2026 | v1.2 | Laporan Tahap 3 dan Tahap 4, laporan Bab I–IV (DOCX/PDF), PPT, dan logbook ditambahkan |
 | 1 Desember 2026 | v1.3 | Laporan final: 10 rujukan APA 7 + sitasi dalam teks, peta sitasi, prompt Canva AI, alamat aplikasi pindah ke studys.ghothys.my.id |
 | 1 Desember 2026 | v1.4 | Bab V (pengujian) dan Bab VI (penutup) ditambahkan; laporan menjadi Bab I–VI, 82 halaman; 33 kasus uji dijalankan dan didokumentasikan |
+| 4 Desember 2026 | v1.5 | Bab IV diparafrasa seluruhnya; angka baris CSS dan app.js disegarkan (767 dan 1.217 baris); laporan menjadi 83 halaman |
