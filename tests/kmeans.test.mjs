@@ -1,5 +1,5 @@
 /* Uji unit mesin Data Sains.
-   Jalankan: node --test tests/
+   Jalankan: node --test "tests/*.test.mjs"
    (dipakai sebagai bukti Unit Testing pada laporan Bab V) */
 import { test } from "node:test";
 import assert from "node:assert/strict";

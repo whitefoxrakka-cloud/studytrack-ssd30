@@ -170,7 +170,7 @@
 
   /* ---------- Toast ---------- */
   /* `ikon` boleh berupa nama ikon ("cek") atau potongan HTML/SVG langsung. */
-  function toast(teks, warna, ikon) {
+  function toast(teks, warna, ikon, aksi) {
     const wadah = document.getElementById("toastWadah");
     if (!wadah) return;
     let tanda = "";
@@ -182,11 +182,32 @@
     const el = document.createElement("div");
     el.className = "toast " + (warna || "ungu");
     el.innerHTML = tanda + "<span>" + teks + "</span>";
+
+    /* aksi opsional: { label, fn, ms }. Dipakai untuk "Urungkan" pada hapus sesi —
+       toast bertahan lebih lama selama tombolnya masih bisa ditekan. */
+    let durasi = 2500;
+    let timer = null;
+    if (aksi && typeof aksi.fn === "function") {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "toast-aksi";
+      b.textContent = aksi.label || "Urungkan";
+      el.classList.add("ada-aksi");
+      b.addEventListener("click", function () {
+        clearTimeout(timer);
+        el.classList.add("keluar");
+        setTimeout(() => el.remove(), 320);
+        aksi.fn();
+      });
+      el.appendChild(b);
+      durasi = aksi.ms || 6500;
+    }
+
     wadah.appendChild(el);
-    setTimeout(() => {
+    timer = setTimeout(() => {
       el.classList.add("keluar");
       setTimeout(() => el.remove(), 320);
-    }, 2500);
+    }, durasi);
   }
 
   /* ---------- Maskot ---------- */

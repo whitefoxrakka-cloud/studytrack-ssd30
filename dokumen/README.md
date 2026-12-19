@@ -3,8 +3,9 @@
 Repositori ini berisi **dokumen progres pengerjaan** Tugas Besar Rekayasa Perangkat Lunak SSD30,
 disusun bertahap mengikuti bagian **Tahapan Pengerjaan Proyek** pada spesifikasi tugas (Tahap 1–8).
 
-Kode program tidak berada di sini — kode berada di repositori terpisah agar riwayat commit
-implementasi tetap bersih dan mudah ditelusuri.
+Kode program dan dokumen berada di **satu repositori** — kode di akar repo (`index.html`, `assets/`,
+`sw.js`), dokumen di folder `dokumen/` — supaya cukup satu tautan untuk semuanya.
+Keterangan lengkap isi kode ada di [README utama](../README.md).
 
 | | |
 |---|---|
@@ -24,7 +25,7 @@ implementasi tetap bersih dan mudah ditelusuri.
 | No | Keluaran | Berkas |
 |:--:|----------|--------|
 | 1 | Laporan akhir Bab I–VI format Word | [study-track-laporan-akhir.docx](laporan/study-track-laporan-akhir.docx) |
-| 2 | Laporan akhir Bab I–VI format PDF (83 halaman) | [study-track-laporan-akhir.pdf](laporan/study-track-laporan-akhir.pdf) |
+| 2 | Laporan akhir Bab I–VI format PDF (84 halaman) | [study-track-laporan-akhir.pdf](laporan/study-track-laporan-akhir.pdf) |
 | 3 | Dokumen perancangan UML (Tahap 3) | [tahap-3-perancangan-uml.md](laporan/tahap-3-perancangan-uml.md) |
 | 4 | Dokumen arsitektur, basis data, antarmuka (Tahap 4) | [tahap-4-arsitektur-basis-data.md](laporan/tahap-4-arsitektur-basis-data.md) |
 | 5 | Presentasi Tahap 1–4 (22 slide) | [study-track-tahap-1-4.pptx](presentasi/study-track-tahap-1-4.pptx) |
@@ -48,12 +49,13 @@ halaman terakhir. Rincian tiap rujukan dan letak pemakaiannya ada di
 | 4 | Perancangan Sistem & Basis Data | Arsitektur, ERD, rancangan antarmuka | **Selesai** | [Buka](laporan/tahap-4-arsitektur-basis-data.md) |
 | 5 | Implementasi Aplikasi | Aplikasi berjalan + source code | **Selesai** | [Repo kode](https://github.com/whitefoxrakka-cloud/studytrack-ssd30) |
 | 6 | Pengujian Perangkat Lunak | Dokumen pengujian | **Selesai** | [Bab V](laporan/study-track-laporan-akhir.pdf) |
-| 7 | User Acceptance Testing | Dokumen hasil UAT | Sebagian¹ | [Bab V §5.6](laporan/study-track-laporan-akhir.pdf) |
+| 7 | User Acceptance Testing | Dokumen hasil UAT | **Selesai** | [Bab V §5.6](laporan/study-track-laporan-akhir.pdf) |
 | 8 | Evaluasi dan Penyelesaian | Aplikasi final | **Selesai** | [Bab VI](laporan/study-track-laporan-akhir.pdf) |
 
-> ¹ Instrumen, prosedur, dan kriteria penafsiran UAT sudah final dan tercetak pada Bab V
-> §5.6. Skor responden belum terkumpul, karena pengambilan data melibatkan orang di luar
-> kelompok. Rekapitulasi dapat ditambahkan tanpa mengubah struktur bab.
+> ¹ Hasil UAT sudah direkap dari kuesioner Google Form yang diisi delapan responden
+> StudyTrack (bagian dari 65 responden lintas delapan aplikasi). Skor rata-rata 2,91 dari 5
+> (58,25%, kategori cukup). Jumlah responden di bawah target sepuluh orang dan dicatat
+> sebagai keterbatasan pada Subbab 6.2.
 >
 > Catatan Tahap 5: versi web sudah berjalan penuh dan mencakup seluruh 11 kebutuhan
 > fungsional. Backend Flask + SQLite + scikit-learn belum dipasang — rancangan basis datanya
@@ -64,20 +66,23 @@ halaman terakhir. Rincian tiap rujukan dan letak pemakaiannya ada di
 ## Isi repositori
 
 ```
-studytrack-ssd30-progress/
+dokumen/
 ├─ README.md                                  halaman ini — indeks & status
+├─ data-kaggle.md                             peta kolom & hasil konversi tiga dataset Kaggle
+├─ panduan-survei-asli.md                     cara mengumpulkan dan memasukkan data survei asli
 ├─ laporan/
 │  ├─ tahap-1-identifikasi-masalah.md         latar belakang, masalah, solusi, pengguna, manfaat
 │  ├─ tahap-2-analisis-kebutuhan.md           aktor, 11 FR, 17 NFR, proses bisnis, data, prioritas
 │  ├─ tahap-3-perancangan-uml.md              1 use case, 5 activity, 5 sequence, 1 class diagram
 │  ├─ tahap-4-arsitektur-basis-data.md        arsitektur, ERD + DDL, antarmuka, teknologi, integrasi
 │  ├─ study-track-laporan-akhir.docx          laporan lengkap Bab I–VI (Word)
-│  ├─ study-track-laporan-akhir.pdf           laporan lengkap Bab I–VI (PDF, 82 hlm)
+│  ├─ study-track-laporan-akhir.pdf           laporan lengkap Bab I–VI (PDF, 84 hlm)
 │  ├─ daftar-pustaka.md                       10 rujukan APA 7 + peta sitasi
 │  └─ img/                                    10 tangkapan layar aplikasi
 ├─ presentasi/
 │  ├─ study-track-tahap-1-4.pptx              presentasi Tahap 1–4
-│  └─ prompt-canva.md                         prompt siap tempel untuk Canva AI
+│  ├─ naskah-presentasi.html                  naskah demo langsung (tampil di peramban)
+│  └─ panduan-presentasi.html                 panduan tanya-jawab penguji
 ├─ pengujian/
 │  ├─ README.md                              cara menjalankan dan daftar kasus uji
 │  ├─ uji_ds.mjs                             5 uji integrasi + 6 uji komponen Data Sains
@@ -237,6 +242,7 @@ struktur variabel dan metode analisis tidak berubah. Rincian ada di
 | 21 November 2026 | v1.0 | Laporan Tahap 1 dan Tahap 2 disusun; lampiran dataset ditambahkan |
 | 21 November 2026 | v1.1 | Identitas kelompok dan pembagian tugas per FR diisi |
 | 27 November 2026 | v1.2 | Laporan Tahap 3 dan Tahap 4, laporan Bab I–IV (DOCX/PDF), PPT, dan logbook ditambahkan |
-| 1 Desember 2026 | v1.3 | Laporan final: 10 rujukan APA 7 + sitasi dalam teks, peta sitasi, prompt Canva AI, alamat aplikasi pindah ke studys.ghothys.my.id |
+| 1 Desember 2026 | v1.3 | Laporan final: 10 rujukan APA 7 + sitasi dalam teks, peta sitasi, alamat aplikasi pindah ke studys.ghothys.my.id |
 | 1 Desember 2026 | v1.4 | Bab V (pengujian) dan Bab VI (penutup) ditambahkan; laporan menjadi Bab I–VI, 82 halaman; 33 kasus uji dijalankan dan didokumentasikan |
 | 4 Desember 2026 | v1.5 | Bab IV diparafrasa seluruhnya; angka baris CSS dan app.js disegarkan (767 dan 1.217 baris); laporan menjadi 83 halaman |
+| 19 Desember 2026 | v1.6 | Subbab 5.6 (UAT) diisi hasil Google Form delapan responden: Tabel 5.8 dan 5.9 baru, Tabel 5.10–5.11 dinomori ulang, temuan E-08–E-10 ditambahkan; keterbatasan jumlah responden dicatat di 6.2; prompt Canva AI dihapus, naskah dan panduan presentasi ditambahkan; laporan menjadi 84 halaman |

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Presentasi &amp; Demo — StudyTrack</title>
+<style>
+  :root{
+    --tinta:#14161c; --redup:#5b6270; --garis:#d8dce4; --latar:#ffffff;
+    --aksen:#1d4ed8; --aksen-lembut:#eef2ff;
+    --kode:#f5f6f8; --kode-garis:#e3e6ec;
+    --kutip:#fff8e6; --kutip-garis:#e8c46a;
+    --hijau:#0f7a4d; --merah:#b4232f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#eef0f4; color:var(--tinta);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:15.5px; line-height:1.65;
+  }
+  .halaman{
+    max-width:920px; margin:0 auto; background:var(--latar);
+    padding:52px 60px 72px; box-shadow:0 2px 24px rgba(20,22,28,.09);
+  }
+
+  /* ---------- kepala ---------- */
+  .kepala{border-bottom:3px solid var(--tinta); padding-bottom:22px; margin-bottom:34px}
+  .kepala .label{
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--redup); font-weight:700; margin-bottom:10px;
+  }
+  .kepala h1{margin:0 0 6px; font-size:33px; line-height:1.15; letter-spacing:-.02em}
+  .kepala h1 span{color:var(--aksen)}
+  .kepala .sub{margin:0; color:var(--redup); font-size:15px}
+
+  h2{
+    font-size:21px; margin:44px 0 14px; padding-bottom:8px;
+    border-bottom:1px solid var(--garis); letter-spacing:-.01em;
+  }
+  h2 .no{
+    display:inline-block; min-width:30px; color:var(--aksen);
+    font-variant-numeric:tabular-nums;
+  }
+  h3{font-size:16.5px; margin:26px 0 8px}
+  h4{font-size:14.5px; margin:18px 0 6px; color:var(--redup); text-transform:uppercase; letter-spacing:.06em}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px; padding-left:22px}
+  li{margin-bottom:6px}
+  code{
+    font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+    font-size:.88em; background:var(--kode); border:1px solid var(--kode-garis);
+    padding:1px 5px; border-radius:3px;
+  }
+  strong{font-weight:650}
+
+  /* ---------- blok kode ---------- */
+  pre{
+    margin:10px 0 16px; background:var(--kode); border:1px solid var(--kode-garis);
+    border-left:3px solid var(--aksen); border-radius:4px;
+    padding:13px 16px; overflow-x:auto;
+    font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+    font-size:12.6px; line-height:1.55; color:#1f2430;
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit}
+  pre .c{color:#7b8494; font-style:italic}
+  pre .k{color:#a626a4; font-weight:600}
+  pre .f{color:#1d4ed8}
+  pre .s{color:#0a7a4a}
+  pre .n{color:#b45309}
+
+  /* ---------- tabel ---------- */
+  table{width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:13.6px}
+  th,td{border:1px solid var(--garis); padding:8px 10px; text-align:left; vertical-align:top}
+  th{background:#f3f5f9; font-weight:650; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; color:#3b4250}
+  td.kode{font-family:Consolas,monospace; font-size:12.4px; white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfd}
+
+  /* ---------- kotak ---------- */
+  .kutip{
+    background:var(--kutip); border-left:4px solid var(--kutip-garis);
+    padding:12px 16px; margin:12px 0 18px; border-radius:0 4px 4px 0; font-size:14.6px;
+  }
+  .kutip::before{
+    content:"Yang dikatakan"; display:block; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:#8a6a1f; font-weight:700; margin-bottom:5px;
+  }
+  .catatan{
+    background:var(--aksen-lembut); border-left:4px solid var(--aksen);
+    padding:12px 16px; margin:12px 0 18px; border-radius:0 4px 4px 0; font-size:14.4px;
+  }
+  .catatan::before{
+    content:"Catatan"; display:block; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--aksen); font-weight:700; margin-bottom:5px;
+  }
+  .awas{
+    background:#fff1f2; border-left:4px solid var(--merah);
+    padding:12px 16px; margin:12px 0 18px; border-radius:0 4px 4px 0; font-size:14.4px;
+  }
+  .awas::before{
+    content:"Hati-hati ditanya"; display:block; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--merah); font-weight:700; margin-bottom:5px;
+  }
+
+  /* ---------- daftar isi ---------- */
+  .toc{background:#f7f8fb; border:1px solid var(--garis); border-radius:6px; padding:18px 24px; margin-bottom:8px}
+  .toc h2{margin:0 0 10px; border:none; font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--redup)}
+  .toc ol{margin:0; padding-left:20px; font-size:14px}
+  .toc a{color:var(--tinta); text-decoration:none; border-bottom:1px dotted #b9bfcc}
+  .toc a:hover{color:var(--aksen); border-color:var(--aksen)}
+
+  /* ---------- langkah demo ---------- */
+  .langkah{
+    display:grid; grid-template-columns:34px 1fr; gap:14px;
+    padding:14px 0; border-bottom:1px dashed var(--garis);
+  }
+  .langkah:last-child{border-bottom:none}
+  .langkah .nomor{
+    width:30px; height:30px; border-radius:50%; background:var(--tinta); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;
+  }
+  .langkah .isi h3{margin:2px 0 6px; font-size:15.5px}
+  .langkah .isi p{margin:0 0 6px; font-size:14.5px}
+  .klik{
+    display:inline-block; font-size:12px; font-family:Consolas,monospace;
+    background:#fff; border:1px solid #c9cedb; border-bottom-width:2px;
+    border-radius:4px; padding:1px 7px; color:#2b3242; margin:0 1px;
+  }
+
+  /* ---------- angka ---------- */
+  .angka{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0 20px}
+  .angka div{border:1px solid var(--garis); border-radius:5px; padding:11px 12px; background:#fafbfd}
+  .angka b{display:block; font-size:22px; line-height:1.1; color:var(--aksen); font-variant-numeric:tabular-nums}
+  .angka span{display:block; font-size:11.5px; color:var(--redup); margin-top:3px; letter-spacing:.02em}
+
+  /* ---------- tanya jawab ---------- */
+  .qa{margin:0 0 18px; padding-bottom:16px; border-bottom:1px solid #eceff4}
+  .qa:last-child{border-bottom:none}
+  .qa .t{font-weight:650; margin:0 0 6px; font-size:15px}
+  .qa .t::before{content:"T"; display:inline-flex; align-items:center; justify-content:center;
+    width:19px;height:19px;border-radius:3px;background:var(--tinta);color:#fff;
+    font-size:11px;font-weight:700;margin-right:8px;vertical-align:1px}
+  .qa .j{margin:0; font-size:14.6px; color:#2a3040}
+  .qa .j::before{content:"J"; display:inline-flex; align-items:center; justify-content:center;
+    width:19px;height:19px;border-radius:3px;background:var(--aksen);color:#fff;
+    font-size:11px;font-weight:700;margin-right:8px;vertical-align:1px}
+
+  /* ---------- lain ---------- */
+  .kaki{margin-top:52px; padding-top:18px; border-top:1px solid var(--garis); font-size:12.5px; color:var(--redup)}
+  .dua-kolom{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+
+  @media (max-width:820px){
+    .halaman{padding:30px 22px 50px}
+    .dua-kolom{grid-template-columns:1fr}
+    .angka{grid-template-columns:repeat(2,1fr)}
+    .kepala h1{font-size:26px}
+  }
+  @media print{
+    body{background:#fff; font-size:10.4pt}
+    .halaman{max-width:none; box-shadow:none; padding:0}
+    h2{page-break-after:avoid; margin-top:26px}
+    h3,h4{page-break-after:avoid}
+    pre,table,.kutip,.catatan,.awas,.langkah,.qa{page-break-inside:avoid}
+    .toc{page-break-after:always}
+    a{color:inherit; text-decoration:none}
+    @page{margin:16mm 15mm}
+  }
+</style>
+</head>
+<body>
+<div class="halaman">
+
+<header class="kepala">
+  <div class="label">Tugas Besar Rekayasa Perangkat Lunak (SSD30) &middot; Program Studi Sains Data</div>
+  <h1>Panduan Presentasi &amp; Demo<br><span>StudyTrack</span></h1>
+  <p class="sub">Aplikasi analisis kebiasaan belajar mahasiswa dengan K-Means clustering &mdash; naskah demo, penjelasan kode, dan peta ke materi Pertemuan 1&ndash;11.</p>
+</header>
+
+<nav class="toc">
+  <h2>Isi</h2>
+  <ol>
+    <li><a href="#ringkas">Ringkasan yang dihafal</a></li>
+    <li><a href="#peta">Peta materi kuliah &rarr; kode</a></li>
+    <li><a href="#demo">Naskah demo (10 menit)</a></li>
+    <li><a href="#kode">Penjelasan kode per berkas</a></li>
+    <li><a href="#angka">Angka yang harus dihafal</a></li>
+    <li><a href="#tanya">Pertanyaan dosen &amp; jawabannya</a></li>
+    <li><a href="#perintah">Perintah terminal</a></li>
+    <li><a href="#siap">Checklist sebelum maju</a></li>
+  </ol>
+</nav>
+
+<div class="catatan" style="margin-top:14px">
+  Untuk kalimat yang diucapkan kata per kata, termasuk cara pakai harian dan cara orang lain memakai aplikasinya, buka <a href="naskah-presentasi.html"><strong>Naskah Presentasi &amp; Demo</strong></a>. Dokumen ini fokus ke penjelasan kode dan peta materi kuliah.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="ringkas"><span class="no">1</span>Ringkasan yang dihafal</h2>
+
+<p>Kalau hanya boleh menghafal satu paragraf, hafalkan ini:</p>
+
+<div class="kutip">
+StudyTrack adalah aplikasi web untuk mencatat sesi belajar harian, mengubah catatan itu menjadi enam variabel terukur, lalu mengelompokkan pola kebiasaan mahasiswa memakai <strong>K-Means clustering</strong>. Hasilnya tiga kelompok &mdash; Kebiasaan Tinggi, Sedang, Perlu Ditingkatkan &mdash; ditambah posisi pengguna di antara kelompok itu dan saran perbaikan yang spesifik. Aplikasi dibangun tanpa framework dan tanpa server: seluruh perhitungan berjalan di peramban, data disimpan di <code>localStorage</code>.
+</div>
+
+<p>Empat hal yang membedakan proyek ini dari aplikasi CRUD biasa:</p>
+<ol>
+  <li><strong>Ada mesin Data Sains yang ditulis sendiri</strong> &mdash; <code>kmeans.js</code>, 292 baris, tanpa pustaka luar. Bukan memanggil <code>scikit-learn</code>, tapi mengimplementasikan algoritmanya.</li>
+  <li><strong>Hasilnya deterministik</strong> &mdash; pembangkit acak ber-bibit tetap (42), jadi demo selalu memberi angka yang sama. Ini disengaja supaya bisa dipertanggungjawabkan.</li>
+  <li><strong>Bisa diuji dari terminal</strong> &mdash; 8 uji unit dengan <code>node --test</code>, dan semuanya lulus.</li>
+  <li><strong>Tidak ada dependensi pihak ketiga</strong> &mdash; tidak ada framework, tidak ada CDN, tidak ada data yang keluar dari perangkat.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="peta"><span class="no">2</span>Peta materi kuliah &rarr; kode</h2>
+
+<p>Ini bagian yang paling mungkin ditanya: &ldquo;materi pertemuan berapa ini?&rdquo; Setiap pertemuan punya wujud konkret di proyek.</p>
+
+<table>
+<thead>
+<tr><th style="width:78px">Pertemuan</th><th style="width:32%">Materi</th><th>Wujudnya di proyek StudyTrack</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td class="kode">1</td>
+  <td>Konsep dasar, sejarah, etika RPL</td>
+  <td>README bagian 1 memuat perumusan masalah dan batas solusi. Etika profesi diwujudkan sebagai keputusan teknis: data pengguna tidak pernah dikirim ke server mana pun.</td>
+</tr>
+<tr>
+  <td class="kode">2</td>
+  <td>Model proses pengembangan</td>
+  <td>Dipakai model <em>incremental</em>: dibangun bertahap dalam 13 commit &mdash; versi web dasar, lalu sistem desain, lalu tema neon, lalu penyatuan dokumen. Dokumen Tahap 1&ndash;4 adalah artefak tiap increment.</td>
+</tr>
+<tr>
+  <td class="kode">3</td>
+  <td>Analisis kebutuhan: elisitasi, FR vs NFR</td>
+  <td>11 kebutuhan fungsional berkode <code>FR-01</code>&hellip;<code>FR-11</code> dan kebutuhan nonfungsional terukur: mobile-first &le;390 px, analisis &lt;100 ms untuk 90 data, clustering deterministik.</td>
+</tr>
+<tr>
+  <td class="kode">4</td>
+  <td>Use Case &amp; Activity Diagram</td>
+  <td>Use case diagram untuk 3 aktor (Mahasiswa, Dosen PA, Pengelola Data) berisi 9 use case <code>UC-01</code>&hellip;<code>UC-09</code>, ditambah 5 activity diagram dan 5 sequence diagram di Bab III laporan.</td>
+</tr>
+<tr>
+  <td class="kode">5</td>
+  <td>Class Diagram &amp; relasi</td>
+  <td>Class diagram <strong>10 kelas</strong> &mdash; <code>Aplikasi</code>, <code>Penyimpanan</code>, <code>State</code>, <code>Sesi</code>, <code>Pengaturan</code>, <code>Responden</code>, <code>MesinKmeans</code>, <code>ProfilCluster</code>, <code>Grafik</code>, <code>Animasi</code> &mdash; lengkap dengan relasi komposisi dan asosiasi di Bab III. Setiap kelas punya berkas nyata di proyek.</td>
+</tr>
+<tr>
+  <td class="kode">9</td>
+  <td>Arsitektur &amp; standar pengkodean: clean code, SOLID, mockup</td>
+  <td><strong>Ini pertemuan yang paling relevan.</strong> Lihat penjelasan di bawah tabel.</td>
+</tr>
+<tr>
+  <td class="kode">10</td>
+  <td>Version control (Git tim) &amp; RPL untuk Sains Data</td>
+  <td>Repositori Git dengan riwayat commit Bahasa Indonesia dan pesan yang menjelaskan <em>mengapa</em>, bukan sekadar &ldquo;update&rdquo;. Komponen Data Sains dipisah ke berkas sendiri supaya bisa dilatih ulang dan diuji terpisah &mdash; ini benih praktik MLOps.</td>
+</tr>
+<tr>
+  <td class="kode">11</td>
+  <td>Pengujian: unit, integration, system, UAT</td>
+  <td>8 uji unit (<code>node:test</code>) untuk mesin K-Means, pengujian black-box per FR, dan rencana UAT 10 pernyataan Likert kepada 15&ndash;20 mahasiswa.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Pertemuan 9: arsitektur dan standar pengkodean</h3>
+
+<p>Kalau ditanya &ldquo;mana bukti kalian menerapkan clean code dan SOLID?&rdquo;, jawab dengan empat bukti yang bisa ditunjuk di layar:</p>
+
+<table>
+<thead><tr><th style="width:36%">Prinsip</th><th>Bukti di kode</th></tr></thead>
+<tbody>
+<tr><td><strong>Single Responsibility</strong></td><td>Tiap berkas satu tugas: <code>kmeans.js</code> hanya matematika, <code>grafik.js</code> hanya menggambar SVG, <code>kota.js</code> hanya latar animasi, <code>app.js</code> hanya state dan tampilan. Tidak ada satu berkas yang mengerjakan dua hal sekaligus.</td></tr>
+<tr><td><strong>Pemisahan logika dari tampilan</strong></td><td><code>kmeans.js</code> sama sekali tidak menyentuh DOM. Karena itu ia bisa di-<code>require</code> dari Node dan diuji tanpa peramban &mdash; ini yang membuat unit test mungkin.</td></tr>
+<tr><td><strong>Antarmuka tunggal (facade)</strong></td><td>Satu objek <code>KMeans</code> mengekspor seluruh fungsi. Pemanggil tidak perlu tahu urutan pipeline; cukup panggil <code>KMeans.analisis()</code>.</td></tr>
+<tr><td><strong>Nama menjelaskan maksud</strong></td><td>Fungsi bernama <code>fiturPengguna</code>, <code>cukupData</code>, <code>tempatkan</code>, <code>standardisasi</code> &mdash; bukan <code>getData()</code> atau <code>proc()</code>. Komentar menjelaskan <em>alasan</em>, bukan mengulang kode.</td></tr>
+</tbody>
+</table>
+
+<div class="catatan">
+Arsitekturnya bisa disebut <strong>layered architecture</strong> dalam bentuk paling sederhana: lapisan data (<code>dataset.js</code>, <code>localStorage</code>) &rarr; lapisan domain (<code>kmeans.js</code>) &rarr; lapisan presentasi (<code>app.js</code>, <code>grafik.js</code>). Arah ketergantungannya satu arah: presentasi boleh memanggil domain, domain tidak boleh tahu apa-apa soal presentasi.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="demo"><span class="no">3</span>Naskah demo (10 menit)</h2>
+
+<p>Urutan ini disusun supaya setiap langkah memperlihatkan satu hal yang berbeda. Jangan melompat urutan &mdash; langkah 1 sengaja menunjukkan aplikasi kosong.</p>
+
+<div class="langkah">
+  <div class="nomor">1</div>
+  <div class="isi">
+    <h3>Buka aplikasi dalam keadaan kosong</h3>
+    <p><span class="klik">http://localhost:8000</span></p>
+    <p>Tunjukkan bahwa dasbor benar-benar kosong, tidak ada data contoh yang ditanam.</p>
+    <div class="kutip">Aplikasi ini mulai dari nol. Tidak ada data yang saya sembunyikan di dalam kode &mdash; semua yang akan terlihat nanti berasal dari input atau dari dataset yang saya muat sendiri.</div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">2</div>
+  <div class="isi">
+    <h3>Catat satu sesi belajar (FR-01)</h3>
+    <p>Tab <span class="klik">Jurnal</span> &rarr; isi mata kuliah, durasi 90 menit, geser fokus, isi menit main HP, jam tidur &rarr; <span class="klik">Simpan</span>.</p>
+    <p>Perhatikan munculnya notifikasi dan angka di dasbor ikut berubah.</p>
+    <div class="kutip">Satu sesi belajar disimpan sebagai satu objek dengan sepuluh atribut. Dari objek-objek inilah enam variabel K-Means dihitung nanti.</div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">3</div>
+  <div class="isi">
+    <h3>Muat data demo</h3>
+    <p><span class="klik">http://localhost:8000/?demo=1&amp;kenal=0</span></p>
+    <p>Dasbor terisi: 17 sesi, 7 hari aktif, ring target harian, catatan Nora.</p>
+    <div class="kutip">Parameter <code>?demo=1</code> mengisi 14 hari sesi contoh dan dataset 90 responden. Ini bukan data yang tertanam di kode aplikasi, tapi dipanggil lewat parameter URL supaya bisa dimatikan.</div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">4</div>
+  <div class="isi">
+    <h3>Jalankan K-Means (FR-04) &mdash; inti presentasi</h3>
+    <p>Tab <span class="klik">Analisis</span>. Tunjuk empat angka: <strong>3 cluster</strong>, <strong>silhouette 0,36</strong>, <strong>5 iterasi</strong>, <strong>SSE 162</strong>.</p>
+    <p>Lalu tunjuk grafik: sebaran responden, profil tiap cluster, radar perbandingan, dan grafik elbow.</p>
+    <div class="kutip">K-Means mengelompokkan 90 responden menjadi tiga kelompok tanpa diberi tahu jawabannya. Silhouette 0,36 berarti pemisahan antarkelompok cukup rapi. SSE 162 mengukur kerapatan di dalam kelompok. Algoritmanya berhenti sendiri di iterasi ke-5 karena pergeseran titik pusat sudah di bawah ambang.</div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">5</div>
+  <div class="isi">
+    <h3>Ubah k menjadi 4 &mdash; tunjukkan bahwa ini benar-benar dihitung</h3>
+    <p>Tekan chip <span class="klik">k = 4</span>. Semua angka dan grafik berubah.</p>
+    <div class="kutip">Kalau saya ganti jumlah cluster, seluruh hasil dihitung ulang dari awal. Tidak ada angka yang ditulis manual di HTML.</div>
+    <div class="catatan">Kembalikan ke <span class="klik">k = 3</span> setelah ini, supaya angka yang disebut di laporan tetap cocok.</div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">6</div>
+  <div class="isi">
+    <h3>Dataset dan validasi impor (FR-07)</h3>
+    <p>Tab <span class="klik">Dataset</span> &rarr; ketik di kotak cari, ganti filter prodi, klik judul kolom untuk mengurutkan.</p>
+    <p>Kalau mau, tunjukkan bahwa impor CSV menolak berkas dengan kolom kurang &mdash; ini validasi, bukan asal baca.</p>
+    <div class="kutip">Impor CSV memeriksa enam kolom wajib dan minimal 10 baris. Kalau kurang, berkas ditolak dengan pesan yang jelas, bukan diterima lalu error di tengah jalan.</div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">7</div>
+  <div class="isi">
+    <h3>Laporan dan ekspor (FR-08)</h3>
+    <p>Tab <span class="klik">Laporan</span> &rarr; tunjuk proyeksi regresi dan ringkasan cluster &rarr; <span class="klik">Cetak / PDF</span>.</p>
+    <div class="kutip">Proyeksi memakai regresi linear kuadrat terkecil atas total menit per pekan, dilengkapi R&sup2; supaya jelas seberapa bisa dipercaya.</div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">8</div>
+  <div class="isi">
+    <h3>Tutup dengan pengujian (Pertemuan 11)</h3>
+    <p>Di terminal VS Code, jalankan:</p>
+    <pre><code>node --test tests/kmeans.test.mjs</code></pre>
+    <p>Delapan uji lulus. Tunjuk baris <code># pass 8</code> dan <code># fail 0</code>.</p>
+    <div class="kutip">Delapan uji unit memeriksa hal yang tidak kelihatan di layar: bahwa standardisasi benar-benar menghasilkan rata-rata nol, bahwa SSE menurun setiap iterasi, dan bahwa bibit yang sama selalu memberi hasil identik.</div>
+  </div>
+</div>
+
+<div class="awas">
+Jangan menjanjikan hal yang tidak ada. Aplikasi ini <strong>tidak</strong> punya backend, tidak punya basis data berjalan, dan tidak punya login. Kalau ditanya, akui dengan kalimat di bagian 6 &mdash; itu jawaban yang sudah disiapkan dan justru menunjukkan kalian tahu batas karyanya.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="kode"><span class="no">4</span>Penjelasan kode per berkas</h2>
+
+<p>Total 3.288 baris. Kalau dosen minta &ldquo;jelaskan kodenya&rdquo;, buka berurutan sesuai tabel ini. Yang wajib dikuasai hanya <code>kmeans.js</code> dan <code>app.js</code>.</p>
+
+<table>
+<thead><tr><th style="width:200px">Berkas</th><th style="width:70px">Baris</th><th>Peran</th><th style="width:80px">Prioritas</th></tr></thead>
+<tbody>
+<tr><td class="kode">assets/js/kmeans.js</td><td>292</td><td>Seluruh mesin Data Sains: standardisasi, K-Means, silhouette, elbow, regresi</td><td><strong>Wajib</strong></td></tr>
+<tr><td class="kode">assets/js/app.js</td><td>1217</td><td>State, perhitungan turunan, lima tampilan tab, penanganan aksi</td><td><strong>Wajib</strong></td></tr>
+<tr><td class="kode">index.html</td><td>95</td><td>Kerangka halaman dan urutan pemuatan skrip</td><td>Perlu</td></tr>
+<tr><td class="kode">assets/js/grafik.js</td><td>205</td><td>Pembuat grafik SVG tanpa pustaka</td><td>Perlu</td></tr>
+<tr><td class="kode">tests/kmeans.test.mjs</td><td>101</td><td>Delapan uji unit mesin K-Means</td><td>Perlu</td></tr>
+<tr><td class="kode">sw.js</td><td>51</td><td>Service worker: cache luring (PWA)</td><td>Bisa dilewat</td></tr>
+<tr><td class="kode">assets/js/animasi.js</td><td>221</td><td>Layar muat, angka berjalan, konfeti, toast</td><td>Bisa dilewat</td></tr>
+<tr><td class="kode">assets/js/kota.js</td><td>171</td><td>Latar kota futuristik beranimasi</td><td>Bisa dilewat</td></tr>
+<tr><td class="kode">assets/js/ikon.js</td><td>75</td><td>Set ikon garis 24&times;24</td><td>Bisa dilewat</td></tr>
+<tr><td class="kode">assets/js/dataset.js</td><td>93</td><td>90 responden sintetis (dibangkitkan, bukan ditulis tangan)</td><td>Bisa dilewat</td></tr>
+</tbody>
+</table>
+
+<!-- ---------- index.html ---------- -->
+<h3>4.1 &nbsp;<code>index.html</code> &mdash; kerangka</h3>
+
+<p>Hanya 95 baris karena seluruh isi halaman digambar oleh JavaScript. Yang penting di sini adalah <strong>urutan pemuatan skrip</strong>:</p>
+
+<pre><code><span class="c">&lt;!-- dataset -&gt; mesin -&gt; ikon -&gt; grafik -&gt; animasi -&gt; latar -&gt; aplikasi --&gt;</span>
+&lt;script src="assets/js/dataset.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/kmeans.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/ikon.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/grafik.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/animasi.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/kota.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/app.js"&gt;&lt;/script&gt;</code></pre>
+
+<div class="kutip">Urutan ini bukan sembarang. <code>app.js</code> diletakkan paling akhir karena ia memakai semua modul di atasnya. Kalau dibalik, akan muncul galat karena <code>KMeans</code> belum ada saat <code>app.js</code> dijalankan.</div>
+
+<p>Ada juga <code>&lt;main id="isi"&gt;&lt;/main&gt;</code> yang kosong &mdash; itu wadah yang nanti diisi oleh fungsi <code>render()</code>. Satu halaman, lima tab, tanpa memuat ulang halaman.</p>
+
+<!-- ---------- app.js ---------- -->
+<h3>4.2 &nbsp;<code>app.js</code> &mdash; state dan tampilan</h3>
+
+<h4>a. State tunggal</h4>
+<p>Seluruh data aplikasi ada di satu objek <code>S</code>:</p>
+
+<pre><code><span class="k">function</span> <span class="f">kosong</span>() {
+  <span class="k">return</span> {
+    sesi: [],        <span class="c">// catatan sesi belajar pengguna</span>
+    dataset: [],     <span class="c">// 90 responden pembanding</span>
+    pengaturan: { tema: <span class="s">"gelap"</span>, nama: <span class="s">""</span>, targetHarian: <span class="n">120</span>, k: <span class="n">3</span>, sudahKenal: <span class="k">false</span> },
+  };
+}
+<span class="k">let</span> S = <span class="f">muat</span>();</code></pre>
+
+<p><code>muat()</code> membaca <code>localStorage</code> dengan kunci <code>studytrack_v1</code>, <code>simpan()</code> menuliskannya kembali. Setiap perubahan state diikuti <code>simpan()</code> lalu <code>render()</code> &mdash; pola dua langkah yang konsisten di seluruh berkas.</p>
+
+<div class="kutip">Tidak ada basis data, jadi <code>localStorage</code> berperan sebagai lapisan penyimpanan. Kuncinya diberi versi <code>_v1</code> supaya kalau struktur data berubah di rilis berikutnya, data lama bisa dikenali dan dimigrasi, bukan langsung rusak.</div>
+
+<h4>b. Perhitungan turunan dengan cache</h4>
+<p>Fungsi <code>hasil()</code> adalah jantung integrasi Data Sains:</p>
+
+<pre><code><span class="k">function</span> <span class="f">hasil</span>() {
+  <span class="k">const</span> k = Math.<span class="f">min</span>(<span class="n">6</span>, Math.<span class="f">max</span>(<span class="n">2</span>, S.pengaturan.k || <span class="n">3</span>));
+  <span class="k">if</span> (!<span class="f">cukupData</span>(k)) {
+    <span class="k">return</span> { kosong: <span class="k">true</span>, k: <span class="n">0</span>, silhouette: <span class="n">0</span>, profil: [], elbow: [], model: { label: [], pusat: [], iterasi: <span class="n">0</span>, sse: <span class="n">0</span> } };
+  }
+  <span class="k">if</span> (!H || H._versi !== versiData || H._k !== k) {
+    H = KMeans.<span class="f">analisis</span>(S.dataset, { k: k, bibit: <span class="n">42</span> });
+    H._versi = versiData;
+    H._k = k;
+  }
+  <span class="k">return</span> H;
+}</code></pre>
+
+<p>Tiga hal yang layak disebut saat presentasi:</p>
+<ul>
+  <li><strong>Penjaga data kosong.</strong> Kalau dataset kurang dari <code>max(3, k)</code>, fungsi mengembalikan <code>{ kosong: true }</code> dan setiap pemanggil wajib memeriksa itu lebih dulu. Tanpa penjaga ini, tab Analisis akan melempar galat.</li>
+  <li><strong>Cache.</strong> Hasil K-Means disimpan di <code>H</code> dan hanya dihitung ulang kalau dataset berubah (<code>versiData</code>) atau <code>k</code> berubah. Jadi berpindah tab tidak menghitung ulang 90 data setiap kali.</li>
+  <li><strong>Bibit 42.</strong> Disebut eksplisit di sini, bukan di dalam <code>kmeans.js</code>, supaya nilai bibit terlihat oleh pembaca aplikasi.</li>
+</ul>
+
+<h4>c. Tampilan sebagai fungsi murni string</h4>
+<p>Setiap tab adalah fungsi tanpa parameter yang mengembalikan potongan HTML:</p>
+
+<pre><code><span class="k">function</span> <span class="f">vDasbor</span>() { <span class="c">/* ...mengembalikan string HTML... */</span> }
+<span class="k">function</span> <span class="f">vJurnal</span>() { ... }
+<span class="k">function</span> <span class="f">vAnalisis</span>() { ... }
+<span class="k">function</span> <span class="f">vDataset</span>() { ... }
+<span class="k">function</span> <span class="f">vLaporan</span>() { ... }
+
+<span class="k">function</span> <span class="f">render</span>() {
+  <span class="k">const</span> peta = { dasbor: vDasbor, jurnal: vJurnal, analisis: vAnalisis, dataset: vDataset, laporan: vLaporan };
+  document.<span class="f">getElementById</span>(<span class="s">"isi"</span>).innerHTML = peta[tab]();
+}</code></pre>
+
+<div class="kutip">Tidak ada manipulasi DOM bertahap. Setiap perubahan state memicu <code>render()</code> yang menggambar ulang seluruh tab dari nol. Ini pola <em>render by state</em> &mdash; sederhana, dan tidak mungkin ada tampilan yang basi karena lupa diperbarui.</div>
+
+<div class="catatan">
+Konsekuensinya: <code>render()</code> menggambar ulang total, jadi fokus input bisa hilang. Karena itu di penanganan pencarian ada kode yang mengembalikan fokus dan posisi kursor setelah render. Kalau ditanya soal kelemahan pendekatan ini, ini jawabannya &mdash; dan sudah ditangani.
+</div>
+
+<h4>d. Satu pendengar acara untuk seluruh aplikasi</h4>
+<p>Alih-alih memasang ratusan <code>onclick</code>, dipakai <strong>event delegation</strong>:</p>
+
+<pre><code>document.<span class="f">addEventListener</span>(<span class="s">"click"</span>, <span class="k">function</span> (e) {
+  <span class="k">const</span> el = e.target.<span class="f">closest</span>(<span class="s">"[data-act]"</span>);
+  <span class="k">if</span> (!el) <span class="k">return</span>;
+  <span class="k">const</span> act = el.dataset.act;
+
+  <span class="k">if</span> (act === <span class="s">"tab"</span>)          { <span class="f">pindahTab</span>(el.dataset.tab); }
+  <span class="k">else if</span> (act === <span class="s">"k"</span>)        { S.pengaturan.k = Number(el.dataset.v); <span class="f">simpan</span>(); <span class="f">render</span>(); }
+  <span class="k">else if</span> (act === <span class="s">"hapus-sesi"</span>) { S.sesi = S.sesi.<span class="f">filter</span>((s) =&gt; s.id !== el.dataset.id); <span class="f">simpan</span>(); <span class="f">render</span>(); }
+  <span class="c">// ...dan seterusnya</span>
+});</code></pre>
+
+<p>Setiap tombol membawa atribut <code>data-act</code>. Karena HTML digambar ulang terus, tombol baru otomatis ikut berfungsi tanpa perlu dipasangi pendengar lagi &mdash; satu pendengar di <code>document</code> menangkap semuanya lewat <em>event bubbling</em>.</p>
+
+<h4>e. Formulir dan validasi</h4>
+<pre><code><span class="k">const</span> data = {
+  tanggal: String(fd.<span class="f">get</span>(<span class="s">"tanggal"</span>) || <span class="f">iso</span>(<span class="k">new</span> Date())),
+  menit: Math.<span class="f">max</span>(<span class="n">5</span>, <span class="f">angka</span>(fd.<span class="f">get</span>(<span class="s">"menit"</span>))),          <span class="c">// minimal 5 menit</span>
+  fokus: Math.<span class="f">min</span>(<span class="n">5</span>, Math.<span class="f">max</span>(<span class="n">1</span>, <span class="f">angka</span>(fd.<span class="f">get</span>(<span class="s">"fokus"</span>)) || <span class="n">3</span>)), <span class="c">// dikunci 1..5</span>
+  hpMenit: Math.<span class="f">max</span>(<span class="n">0</span>, <span class="f">angka</span>(fd.<span class="f">get</span>(<span class="s">"hpMenit"</span>))),
+  <span class="c">// ...</span>
+};</code></pre>
+
+<div class="kutip">Validasi dilakukan di sisi klien dengan pembatasan rentang: durasi minimal 5 menit, fokus dikunci 1 sampai 5, menit main HP tidak boleh negatif. Ini mencegah data kotor masuk ke perhitungan K-Means, karena satu nilai negatif saja bisa merusak standardisasi.</div>
+
+<h4>f. Keamanan keluaran</h4>
+<p>Semua teks yang berasal dari pengguna dilewatkan fungsi <code>esc()</code> sebelum masuk HTML:</p>
+<pre><code><span class="k">const</span> esc = (s) =&gt; String(s == <span class="k">null</span> ? <span class="s">""</span> : s).<span class="f">replace</span>(/[&amp;&lt;&gt;<span class="s">"'</span>]/g, (m) =&gt; ({ <span class="s">"&amp;"</span>:<span class="s">"&amp;amp;"</span>, <span class="s">"&lt;"</span>:<span class="s">"&amp;lt;"</span>, <span class="s">"&gt;"</span>:<span class="s">"&amp;gt;"</span>, <span class="s">'"'</span>:<span class="s">"&amp;quot;"</span>, <span class="s">"'"</span>:<span class="s">"&amp;#39;"</span> }[m]));</code></pre>
+<div class="kutip">Karena HTML dirakit sebagai string, ada risiko injeksi. Setiap nilai dari pengguna &mdash; nama mata kuliah, catatan, nama pengguna &mdash; di-escape lebih dulu, sehingga karakter seperti &lt; dan &gt; ditampilkan apa adanya, bukan dijalankan sebagai tag.</div>
+
+<!-- ---------- kmeans.js ---------- -->
+<h3>4.3 &nbsp;<code>kmeans.js</code> &mdash; mesin Data Sains</h3>
+
+<p>Ini berkas yang paling akan ditanya. Strukturnya delapan bagian, dan urutannya sama dengan urutan pipeline Data Sains di laporan.</p>
+
+<h4>a. Enam fitur dan arahnya</h4>
+<pre><code><span class="k">const</span> FITUR = [
+  { kunci: <span class="s">"durasi"</span>,    nama: <span class="s">"Durasi belajar"</span>,    satuan: <span class="s">"jam/hari"</span>,     arah:  <span class="n">1</span> },
+  { kunci: <span class="s">"frekuensi"</span>, nama: <span class="s">"Frekuensi belajar"</span>, satuan: <span class="s">"hari/minggu"</span>,  arah:  <span class="n">1</span> },
+  { kunci: <span class="s">"tidur"</span>,     nama: <span class="s">"Durasi tidur"</span>,     satuan: <span class="s">"jam/hari"</span>,     arah:  <span class="n">1</span> },
+  { kunci: <span class="s">"tugas"</span>,     nama: <span class="s">"Tugas selesai"</span>,    satuan: <span class="s">"tugas/minggu"</span>, arah:  <span class="n">1</span> },
+  { kunci: <span class="s">"hp"</span>,        nama: <span class="s">"HP saat belajar"</span>,  satuan: <span class="s">"jam/hari"</span>,     arah: <span class="n">-1</span> },
+  { kunci: <span class="s">"mandiri"</span>,   nama: <span class="s">"Belajar mandiri"</span>,  satuan: <span class="s">"sesi/minggu"</span>,  arah:  <span class="n">1</span> },
+];</code></pre>
+
+<div class="kutip">Enam variabel ini dipilih karena bisa diukur dari catatan harian tanpa kuesioner tambahan. Kolom <code>arah</code> menandai variabel mana yang makin tinggi makin baik &mdash; hanya HP yang arahnya negatif, karena makin lama main HP saat belajar, makin buruk kebiasaannya. Arah ini nanti dipakai saat memberi peringkat cluster.</div>
+
+<h4>b. Pembangkit acak ber-bibit &mdash; kunci determinisme</h4>
+<pre><code><span class="k">function</span> <span class="f">rngBibit</span>(bibit) {
+  <span class="k">let</span> a = bibit &gt;&gt;&gt; <span class="n">0</span>;
+  <span class="k">return</span> <span class="k">function</span> () {
+    a = (a + <span class="n">0x6d2b79f5</span>) | <span class="n">0</span>;
+    <span class="k">let</span> t = Math.<span class="f">imul</span>(a ^ (a &gt;&gt;&gt; <span class="n">15</span>), <span class="n">1</span> | a);
+    t = (t + Math.<span class="f">imul</span>(t ^ (t &gt;&gt;&gt; <span class="n">7</span>), <span class="n">61</span> | t)) ^ t;
+    <span class="k">return</span> ((t ^ (t &gt;&gt;&gt; <span class="n">14</span>)) &gt;&gt;&gt; <span class="n">0</span>) / <span class="n">4294967296</span>;
+  };
+}</code></pre>
+
+<div class="kutip">Ini implementasi algoritma mulberry32. Fungsinya menggantikan <code>Math.random()</code> yang tidak bisa diatur. Dengan bibit tetap 42, urutan angka acaknya selalu sama, sehingga inisialisasi k-means++ selalu memilih titik awal yang sama. Akibatnya hasil clustering identik setiap kali dijalankan &mdash; penting supaya angka di laporan bisa direproduksi saat demo.</div>
+
+<div class="catatan">
+Kalau ditanya &ldquo;kenapa tidak pakai <code>Math.random()</code> saja?&rdquo; &mdash; jawab: hasilnya akan berubah setiap muat halaman, sehingga angka di laporan (silhouette 0,355, SSE 162) tidak akan pernah cocok lagi saat didemokan. Determinisme di sini bukan kemewahan, tapi syarat agar hasil bisa dipertanggungjawabkan.
+</div>
+
+<h4>c. Jarak Euclidean kuadrat</h4>
+<pre><code><span class="k">const</span> jarak2 = (a, b) =&gt; {
+  <span class="k">let</span> s = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; a.length; i++) {
+    <span class="k">const</span> d = a[i] - b[i];
+    s += d * d;
+  }
+  <span class="k">return</span> s;
+};</code></pre>
+
+<div class="kutip">Jarak memakai Euclidean kuadrat, bukan Euclidean biasa. Alasannya: untuk membandingkan mana yang terdekat, akar kuadrat tidak mengubah urutan &mdash; jadi bisa dilewati. Ini menghemat satu operasi akar untuk setiap pasangan titik di setiap iterasi. Saat hasil akhirnya perlu ditampilkan dalam satuan jarak, baru diakarkan, seperti di fungsi <code>tempatkan</code>.</div>
+
+<h4>d. Standardisasi z-score</h4>
+<pre><code><span class="k">function</span> <span class="f">statistik</span>(matriks) {
+  <span class="c">// rata-rata tiap kolom</span>
+  <span class="k">for</span> (<span class="k">const</span> b <span class="k">of</span> matriks) <span class="k">for</span> (<span class="k">let</span> j = <span class="n">0</span>; j &lt; d; j++) rata[j] += b[j];
+  <span class="k">for</span> (<span class="k">let</span> j = <span class="n">0</span>; j &lt; d; j++) rata[j] /= n;
+  <span class="c">// simpangan baku populasi</span>
+  <span class="k">for</span> (<span class="k">const</span> b <span class="k">of</span> matriks) <span class="k">for</span> (<span class="k">let</span> j = <span class="n">0</span>; j &lt; d; j++) simp[j] += (b[j] - rata[j]) ** <span class="n">2</span>;
+  <span class="k">for</span> (<span class="k">let</span> j = <span class="n">0</span>; j &lt; d; j++) simp[j] = Math.<span class="f">sqrt</span>(simp[j] / n) || <span class="n">1</span>;
+  <span class="k">return</span> { rata, simp };
+}
+
+<span class="k">function</span> <span class="f">standardisasi</span>(matriks) {
+  <span class="k">const</span> { rata, simp } = <span class="f">statistik</span>(matriks);
+  <span class="k">const</span> Z = matriks.<span class="f">map</span>((b) =&gt; b.<span class="f">map</span>((v, j) =&gt; (v - rata[j]) / simp[j]));
+  <span class="k">return</span> { Z, rata, simp };
+}</code></pre>
+
+<div class="kutip">Ini langkah yang paling sering ditanya. Enam fitur punya satuan berbeda: jam per hari, hari per minggu, jumlah tugas per minggu. Tanpa standardisasi, fitur dengan angka besar seperti jumlah tugas akan mendominasi perhitungan jarak, sedangkan durasi tidur yang nilainya berkisar 5&ndash;8 hampir tidak berpengaruh. Rumusnya z = (x &minus; &mu;) / &sigma;, sehingga setiap fitur kini berskala sama: rata-rata nol, simpangan baku satu.</div>
+
+<p>Perhatikan <code>|| 1</code> di akhir perhitungan simpangan baku. Itu pengaman: kalau seluruh nilai pada satu kolom sama persis, simpangan bakunya nol, dan pembagian dengan nol akan menghasilkan <code>NaN</code> yang merambat ke seluruh perhitungan. Dengan <code>|| 1</code>, kolom seperti itu dibiarkan apa adanya.</p>
+
+<h4>e. Inisialisasi k-means++</h4>
+<pre><code><span class="k">const</span> pusat = [Z[Math.<span class="f">floor</span>(acak() * n)].<span class="f">slice</span>()];
+<span class="k">while</span> (pusat.length &lt; k) {
+  <span class="c">// 1. jarak tiap titik ke pusat terdekat yang sudah ada</span>
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; n; i++) {
+    <span class="k">let</span> min = <span class="k">Infinity</span>;
+    <span class="k">for</span> (<span class="k">const</span> p <span class="k">of</span> pusat) min = Math.<span class="f">min</span>(min, <span class="f">jarak2</span>(Z[i], p));
+    j2[i] = min; total += min;
+  }
+  <span class="c">// 2. pilih titik berikutnya secara proporsional terhadap jarak</span>
+  <span class="k">let</span> r = acak() * total;
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; n; i++) {
+    r -= j2[i];
+    <span class="k">if</span> (r &lt;= <span class="n">0</span>) { ambil = i; <span class="k">break</span>; }
+  }
+  pusat.<span class="f">push</span>(Z[ambil].<span class="f">slice</span>());
+}</code></pre>
+
+<div class="kutip">k-means++ bukan sekadar memilih k titik acak. Titik pusat pertama diambil acak, lalu titik berikutnya dipilih dengan peluang sebanding kuadrat jaraknya terhadap pusat terdekat. Artinya titik yang jauh dari pusat yang sudah ada lebih besar peluangnya dipilih. Cara ini membuat titik awal sudah tersebar, sehingga K-Means lebih cepat konvergen dan jarang terjebak di solusi buruk.</div>
+
+<h4>f. Iterasi utama</h4>
+<pre><code><span class="k">while</span> (iterasi &lt; maksIterasi &amp;&amp; geser &gt; toleransi) {
+  <span class="c">// --- langkah E: tetapkan tiap titik ke pusat terdekat ---</span>
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; n; i++) {
+    <span class="k">let</span> terbaik = <span class="n">0</span>, jarakMin = <span class="k">Infinity</span>;
+    <span class="k">for</span> (<span class="k">let</span> c = <span class="n">0</span>; c &lt; k; c++) {
+      <span class="k">const</span> j = <span class="f">jarak2</span>(Z[i], pusat[c]);
+      <span class="k">if</span> (j &lt; jarakMin) { jarakMin = j; terbaik = c; }
+    }
+    label[i] = terbaik;
+  }
+
+  <span class="c">// --- langkah M: pindahkan pusat ke rata-rata anggotanya ---</span>
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; n; i++) {
+    jumlah[label[i]]++;
+    <span class="k">for</span> (<span class="k">let</span> j = <span class="n">0</span>; j &lt; d; j++) total[label[i]][j] += Z[i][j];
+  }
+  <span class="k">for</span> (<span class="k">let</span> c = <span class="n">0</span>; c &lt; k; c++) {
+    <span class="k">if</span> (jumlah[c] === <span class="n">0</span>) { <span class="c">/* cluster kosong -&gt; ambil titik terjauh */</span> <span class="k">continue</span>; }
+    <span class="k">for</span> (<span class="k">let</span> j = <span class="n">0</span>; j &lt; d; j++) {
+      <span class="k">const</span> baru = total[c][j] / jumlah[c];
+      geser = Math.<span class="f">max</span>(geser, Math.<span class="f">abs</span>(baru - pusat[c][j]));
+      pusat[c][j] = baru;
+    }
+  }
+  iterasi++;
+}</code></pre>
+
+<div class="kutip">Inti K-Means hanya dua langkah yang diulang: tetapkan setiap titik ke pusat terdekat, lalu pindahkan pusat ke rata-rata anggotanya. Perulangan berhenti kalau pergeseran pusat terbesar sudah di bawah 10&#8315;&#8310; atau sudah 300 iterasi. Pada dataset ini berhenti di iterasi ke-5.</div>
+
+<p>Ada dua hal yang perlu disebut karena menunjukkan pemahaman, bukan sekadar menyalin algoritma:</p>
+
+<table>
+<thead><tr><th style="width:32%">Kasus</th><th>Penanganannya</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>Cluster kosong</strong></td>
+  <td>Kalau satu pusat tidak mendapat anggota, pusat itu dipindahkan ke titik yang jaraknya paling jauh dari pusatnya sendiri. Tanpa ini, pusat yang kosong akan tetap di tempat dan hasilnya memburuk di iterasi berikutnya.</td>
+</tr>
+<tr>
+  <td><strong>Riwayat SSE</strong></td>
+  <td>Setiap iterasi menyimpan nilai SSE ke <code>riwayatSSE</code>. Ini yang dipakai unit test untuk membuktikan SSE benar-benar menurun &mdash; bukti bahwa algoritmanya konvergen, bukan berhenti karena kehabisan iterasi.</td>
+</tr>
+</tbody>
+</table>
+
+<h4>g. Silhouette score</h4>
+<pre><code><span class="c">// a = jarak rata-rata ke anggota cluster sendiri</span>
+<span class="c">// b = jarak rata-rata ke cluster lain terdekat</span>
+a = hitungA ? a / hitungA : <span class="n">0</span>;
+<span class="k">for</span> (<span class="k">let</span> c = <span class="n">0</span>; c &lt; k; c++) <span class="k">if</span> (c !== label[i] &amp;&amp; hitungB[c] &gt; <span class="n">0</span>) bMin = Math.<span class="f">min</span>(bMin, b[c] / hitungB[c]);
+<span class="k">const</span> m = Math.<span class="f">max</span>(a, bMin);
+skor[i] = m &gt; <span class="n">0</span> ? (bMin - a) / m : <span class="n">0</span>;</code></pre>
+
+<div class="kutip">Silhouette mengukur seberapa rapi pemisahan cluster, untuk setiap titik. Rumusnya (b &minus; a) / max(a, b): a adalah jarak rata-rata ke anggota cluster sendiri, b adalah jarak rata-rata ke cluster lain terdekat. Nilainya antara &minus;1 dan 1. Mendekati 1 berarti titik itu jauh lebih dekat ke clusternya sendiri daripada ke cluster lain. Nilai akhir 0,355 pada dataset ini berarti pemisahan cukup, meski tidak sempurna &mdash; dan itu wajar untuk data kebiasaan manusia yang memang berkesinambungan, bukan terpisah tegas.</div>
+
+<div class="catatan">
+Jawaban ini penting kalau ditanya &ldquo;kenapa silhouette-nya cuma 0,36, kok tidak 0,8?&rdquo; &mdash; karena data perilaku manusia memang tidak membentuk gugus terpisah tajam. Nilai di atas 0,25 sudah dianggap struktur yang cukup, dan itu sudah dijadikan ambang di unit test.
+</div>
+
+<h4>h. Pelabelan cluster &mdash; bagian yang bukan K-Means</h4>
+<pre><code><span class="k">const</span> BOBOT_SKOR = { durasi: <span class="n">0.28</span>, frekuensi: <span class="n">0.2</span>, tidur: <span class="n">0.14</span>, tugas: <span class="n">0.18</span>, hp: <span class="n">-0.16</span>, mandiri: <span class="n">0.16</span> };
+
+<span class="c">// skor komposit dari pusat ternormalisasi</span>
+<span class="k">let</span> skor = <span class="n">0</span>;
+FITUR.<span class="f">forEach</span>((f, j) =&gt; { skor += BOBOT_SKOR[f.kunci] * model.pusat[c][j]; });
+
+<span class="c">// peringkat: skor tertinggi = kebiasaan paling sehat</span>
+<span class="k">const</span> urut = profil.<span class="f">slice</span>().<span class="f">sort</span>((a, b) =&gt; b.skor - a.skor);
+urut.<span class="f">forEach</span>((p, i) =&gt; { peringkat[p.cluster] = i; });
+
+<span class="k">const</span> NAMA = [<span class="s">"Kebiasaan Tinggi"</span>, <span class="s">"Kebiasaan Sedang"</span>, <span class="s">"Perlu Ditingkatkan"</span>, <span class="s">"Kelompok 4"</span>, <span class="s">"Kelompok 5"</span>, <span class="s">"Kelompok 6"</span>];</code></pre>
+
+<div class="kutip">K-Means hanya memberi nomor cluster 0, 1, 2 &mdash; ia tidak tahu mana yang bagus. Karena itu ada langkah tambahan di luar K-Means: setiap pusat diberi skor komposit berbobot, dengan HP sebagai bobot negatif. Cluster dengan skor tertinggi dinamai Kebiasaan Tinggi, terendah Perlu Ditingkatkan. Bobot ini ditentukan berdasarkan pertimbangan domain, bukan hasil perhitungan &mdash; dan itu harus disebut terus terang.</div>
+
+<div class="awas">
+Kalau ditanya &ldquo;dari mana angka bobot 0,28 itu?&rdquo; &mdash; jangan mengarang rumus statistik. Jawab jujur: bobot ditetapkan berdasarkan pertimbangan kepentingan tiap variabel terhadap kebiasaan belajar, dengan durasi belajar sebagai komponen terbesar dan HP sebagai satu-satunya faktor pengurang. Bobot ini tidak mempengaruhi hasil clustering sama sekali; ia hanya dipakai untuk memberi nama cluster, dan bisa diubah tanpa mengubah kelompoknya.
+</div>
+
+<h4>i. Orkestrasi pipeline</h4>
+<pre><code><span class="k">function</span> <span class="f">analisis</span>(baris, opsi) {
+  <span class="k">const</span> matriks = baris.<span class="f">map</span>(vektor);                    <span class="c">// 1. ambil 6 fitur</span>
+  <span class="k">const</span> { Z, rata, simp } = <span class="f">standardisasi</span>(matriks);   <span class="c">// 2. z-score</span>
+  <span class="k">const</span> model = <span class="f">kmeans</span>(Z, k, { bibit: opsi.bibit });  <span class="c">// 3. clustering</span>
+  <span class="c">// 4. profil tiap cluster dalam satuan asli</span>
+  <span class="c">// 5. peringkat + nama</span>
+  <span class="k">return</span> { k, model, profil, peringkat, rata, simp, Z,
+           silhouette: <span class="f">silhouette</span>(Z, model.label, k),
+           elbow: <span class="f">elbow</span>(Z, ...) };
+}</code></pre>
+
+<div class="kutip">Satu fungsi ini menjalankan seluruh pipeline: ambil fitur, standarkan, cluster, hitung profil, beri peringkat, evaluasi. Pemanggil di <code>app.js</code> cukup memanggil satu baris. Inilah yang saya maksud dengan antarmuka tunggal &mdash; kerumitan pipeline disembunyikan di balik satu fungsi.</div>
+
+<h4>j. Menempatkan pengguna ke cluster</h4>
+<pre><code><span class="k">function</span> <span class="f">tempatkan</span>(hasil, fitur) {
+  <span class="c">// standarkan vektor pengguna dengan mu dan sigma DATASET, bukan miliknya sendiri</span>
+  <span class="k">const</span> z = FITUR.<span class="f">map</span>((f, j) =&gt; ((<span class="f">Number</span>(fitur[f.kunci]) || <span class="n">0</span>) - hasil.rata[j]) / hasil.simp[j]);
+  <span class="k">let</span> terbaik = <span class="n">0</span>, jarakMin = <span class="k">Infinity</span>;
+  <span class="k">for</span> (<span class="k">let</span> c = <span class="n">0</span>; c &lt; hasil.model.pusat.length; c++) {
+    <span class="k">const</span> j = <span class="f">jarak2</span>(z, hasil.model.pusat[c]);
+    <span class="k">if</span> (j &lt; jarakMin) { jarakMin = j; terbaik = c; }
+  }
+  <span class="k">return</span> { cluster: terbaik, jarak: Math.<span class="f">sqrt</span>(jarakMin), profil: ..., z };
+}</code></pre>
+
+<div class="kutip">Untuk menempatkan pengguna, vektornya tidak distandarkan dengan rata-ratanya sendiri &mdash; itu akan selalu menghasilkan nol. Ia distandarkan memakai &mu; dan &sigma; milik dataset, supaya berada di skala yang sama dengan pusat cluster. Setelah itu tinggal dicari pusat terdekat.</div>
+
+<div class="catatan">
+Ini pertanyaan yang bagus kalau dosen bertanya &ldquo;kenapa pakai &mu; dataset, bukan &mu; pengguna?&rdquo;. Jawabannya: karena pengguna hanya satu titik, rata-ratanya adalah dirinya sendiri, jadi z-nya nol. Yang benar adalah memetakan pengguna ke ruang yang sama dengan data acuan.
+</div>
+
+<h4>k. Regresi linear</h4>
+<pre><code><span class="k">const</span> a = sxx ? sxy / sxx : <span class="n">0</span>;              <span class="c">// kemiringan</span>
+<span class="k">const</span> b = my - a * mx;                     <span class="c">// intersep</span>
+<span class="k">const</span> r2 = sxx &amp;&amp; syy ? (sxy * sxy) / (sxx * syy) : <span class="n">0</span>;  <span class="c">// koefisien determinasi</span></code></pre>
+
+<div class="kutip">Proyeksi pekan depan memakai regresi linear kuadrat terkecil atas total menit belajar per pekan. R&sup2; ikut ditampilkan supaya jelas seberapa besar variasi yang bisa dijelaskan model &mdash; kalau R&sup2; rendah, proyeksinya tidak layak dipercaya, dan itu ditampilkan apa adanya.</div>
+
+<!-- ---------- grafik.js ---------- -->
+<h3>4.4 &nbsp;<code>grafik.js</code> &mdash; grafik tanpa pustaka</h3>
+
+<p>Semua grafik digambar sebagai SVG yang dirakit dari string. Tidak ada Chart.js, tidak ada D3.</p>
+
+<pre><code><span class="c">// contoh: cincin progres memakai trik stroke-dasharray</span>
+<span class="k">const</span> r = <span class="n">40</span>, c = <span class="n">2</span> * Math.PI * r;        <span class="c">// keliling lingkaran</span>
+<span class="k">const</span> ke = c * (<span class="n">1</span> - p / <span class="n">100</span>);            <span class="c">// porsi yang tampak</span>
+<span class="s">'&lt;circle ... stroke-dasharray:'</span> + c + <span class="s">';--ke:'</span> + ke + <span class="s">'&gt;'</span></code></pre>
+
+<div class="kutip">Cincin progres tidak memakai gambar. Lingkaran digambar dengan garis putus-putus yang panjangnya diatur, lalu porsi yang terlihat diubah lewat <code>stroke-dasharray</code>. Animasinya cukup dengan transisi CSS dari nilai awal ke nilai akhir, tanpa JavaScript tambahan per frame.</div>
+
+<p>Yang perlu disebut: grafik ini <strong>deklaratif</strong> &mdash; menerima data, mengembalikan string SVG. Karena itu bisa dipakai di mana saja tanpa tahu konteksnya, dan tidak menyimpan state sendiri.</p>
+
+<!-- ---------- sw.js ---------- -->
+<h3>4.5 &nbsp;<code>sw.js</code> &mdash; bisa dipakai luring</h3>
+
+<pre><code><span class="k">self</span>.<span class="f">addEventListener</span>(<span class="s">"fetch"</span>, (e) =&gt; {
+  <span class="k">if</span> (req.method !== <span class="s">"GET"</span> || <span class="k">new</span> <span class="f">URL</span>(req.url).origin !== location.origin) <span class="k">return</span>;
+  e.<span class="f">respondWith</span>(
+    caches.<span class="f">match</span>(req).<span class="f">then</span>((hit) =&gt; {
+      <span class="k">if</span> (hit) {
+        <span class="c">/* perbarui diam-diam */</span>
+        <span class="f">fetch</span>(req).<span class="f">then</span>((res) =&gt; res.ok &amp;&amp; caches.<span class="f">open</span>(VERSI).<span class="f">then</span>((c) =&gt; c.<span class="f">put</span>(req, res.<span class="f">clone</span>()))).<span class="f">catch</span>(() =&gt; {});
+        <span class="k">return</span> hit;
+      }
+      <span class="k">return</span> <span class="f">fetch</span>(req).<span class="f">then</span>((res) =&gt; { ... caches.<span class="f">put</span>(req, res.<span class="f">clone</span>); <span class="k">return</span> res; })
+                       .<span class="f">catch</span>(() =&gt; caches.<span class="f">match</span>(<span class="s">"index.html"</span>));
+    })
+  );
+});</code></pre>
+
+<div class="kutip">Strategi cache-nya <em>stale-while-revalidate</em>: permintaan dilayani dari cache supaya cepat, tapi di belakang layar berkasnya tetap diambil ulang dari jaringan dan cache diperbarui. Kalau jaringan mati sama sekali, aplikasi tetap terbuka karena semua berkas inti sudah tersimpan. Ini yang membuat aplikasi bisa dipakai tanpa internet setelah sekali dibuka.</div>
+
+<!-- ---------- tests ---------- -->
+<h3>4.6 &nbsp;<code>tests/kmeans.test.mjs</code> &mdash; bukti, bukan klaim</h3>
+
+<p>Delapan uji, semuanya memeriksa hal yang tidak kelihatan di layar:</p>
+
+<table>
+<thead><tr><th style="width:44%">Uji</th><th>Yang dibuktikan</th></tr></thead>
+<tbody>
+<tr><td>Dataset 90 responden, 6 fitur</td><td>Data acuan lengkap dan tidak ada nilai negatif</td></tr>
+<tr><td>Standardisasi rata-rata 0, simpangan 1</td><td>Rumus z-score benar &mdash; diuji sampai presisi 10&#8315;&#8313;</td></tr>
+<tr><td>K-Means k=3 terisi semua, SSE turun</td><td>Tidak ada cluster kosong, dan algoritmanya benar-benar konvergen</td></tr>
+<tr><td>Determinisme bibit sama</td><td>Dua kali jalan dengan bibit 7 memberi label dan SSE identik</td></tr>
+<tr><td>Silhouette dalam rentang &minus;1&hellip;1 dan &gt; 0,25</td><td>Nilai evaluasi masuk akal, bukan hasil kebetulan</td></tr>
+<tr><td>Regresi tepat pada garis lurus</td><td>Untuk y = 2x + 1, hasilnya a=2, b=1, R&sup2;=1 &mdash; uji matematis murni</td></tr>
+<tr><td>Analisis penuh: total anggota = jumlah data</td><td>Tidak ada responden yang hilang atau terhitung dua kali</td></tr>
+<tr><td>Penempatan vektor ekstrem</td><td>Profil sangat rajin masuk Kebiasaan Tinggi, sangat malas masuk Perlu Ditingkatkan</td></tr>
+</tbody>
+</table>
+
+<div class="kutip">Uji yang paling penting bagi saya adalah determinisme dan penurunan SSE. Dua uji itu membuktikan bahwa hasil clustering bukan kebetulan &mdash; algoritmanya benar-benar mencari titik stabil, dan hasilnya bisa diulang persis oleh siapa pun yang menjalankan kode ini.</div>
+
+<div class="catatan">
+Uji regresi sengaja memakai data buatan (garis lurus sempurna), bukan data survei. Tujuannya menguji <em>rumus</em>, bukan data. Kalau rumusnya salah, hasilnya tidak akan tepat 2 dan 1.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="angka"><span class="no">5</span>Angka yang harus dihafal</h2>
+
+<div class="angka">
+  <div><b>90</b><span>responden dataset</span></div>
+  <div><b>6</b><span>variabel fitur</span></div>
+  <div><b>3</b><span>cluster (k)</span></div>
+  <div><b>0,355</b><span>silhouette</span></div>
+  <div><b>162</b><span>SSE akhir</span></div>
+  <div><b>5</b><span>iterasi sampai stabil</span></div>
+  <div><b>3.288</b><span>baris kode</span></div>
+  <div><b>8</b><span>uji unit, semua lulus</span></div>
+</div>
+
+<p>Sebaran anggota tiap cluster &mdash; hafalkan tiga baris ini karena paling sering ditanya:</p>
+
+<table>
+<thead><tr><th>Cluster</th><th>Anggota</th><th>Durasi belajar</th><th>Tidur</th><th>HP saat belajar</th></tr></thead>
+<tbody>
+<tr><td>Kebiasaan Tinggi</td><td>30 orang (33%)</td><td>4,7 jam/hari</td><td>7,4 jam</td><td>1,1 jam</td></tr>
+<tr><td>Kebiasaan Sedang</td><td>28 orang (31%)</td><td>2,6 jam/hari</td><td>6,4 jam</td><td>2,7 jam</td></tr>
+<tr><td>Perlu Ditingkatkan</td><td>32 orang (36%)</td><td>1,4 jam/hari</td><td>5,7 jam</td><td>4,1 jam</td></tr>
+</tbody>
+</table>
+
+<div class="kutip">Polanya sangat jelas: makin tinggi durasi belajar, makin tinggi durasi tidur, dan makin rendah penggunaan HP. Ketiga variabel ini bergerak bersama &mdash; inilah yang membuat pengelompokan bermakna, bukan sekadar membagi data jadi tiga bagian sama besar.</div>
+
+<p>Angka pendukung lain: waktu analisis di bawah 100 ms untuk 90 data, lebar layar minimum 390 px tetap rapi, dan 13 commit dalam riwayat Git.</p>
+
+<!-- ============================================================ -->
+<h2 id="tanya"><span class="no">6</span>Pertanyaan dosen &amp; jawabannya</h2>
+
+<div class="qa">
+  <p class="t">Kenapa memakai K-Means, bukan klasifikasi?</p>
+  <p class="j">Karena tidak ada label jawaban. Kita tidak punya data mahasiswa yang sudah ditandai &ldquo;rajin&rdquo; atau &ldquo;malas&rdquo; oleh ahli. Yang ada hanya enam variabel terukur. K-Means adalah <em>unsupervised learning</em> &mdash; ia menemukan kelompok dari kemiripan data sendiri, tanpa diberi contoh jawaban. Kalau memakai klasifikasi, kita harus punya data berlabel lebih dulu, dan itu tidak tersedia.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Kenapa harus distandarkan? Bukankah K-Means bisa langsung?</p>
+  <p class="j">Bisa, tapi hasilnya menyesatkan. Enam fitur punya satuan berbeda: jam per hari, hari per minggu, jumlah tugas. Tanpa standardisasi, fitur dengan rentang angka besar seperti jumlah tugas akan mendominasi jarak, sedangkan tidur yang nilainya 5&ndash;8 hampir tidak berpengaruh. Setelah z-score, semua fitur berskala sama, sehingga jarak mencerminkan kemiripan yang seimbang.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Kenapa k = 3? Kenapa bukan 2 atau 5?</p>
+  <p class="j">Dua alasan. Pertama, dari grafik elbow: SSE turun tajam sampai k=3, lalu melandai &mdash; artinya tambahan cluster setelah 3 tidak memberi perbaikan sepadan. Kedua, dari sisi makna: tiga kelompok bisa langsung dipahami sebagai tinggi, sedang, perlu ditingkatkan. Dengan k=5 kelompoknya jadi terlalu mirip satu sama lain sehingga sulit diberi nama dan sulit ditindaklanjuti. Aplikasi tetap menyediakan k=2 sampai 5 supaya pengguna bisa membandingkan sendiri.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Apa itu silhouette dan kenapa nilainya 0,36?</p>
+  <p class="j">Silhouette mengukur seberapa rapi pemisahan cluster, nilainya &minus;1 sampai 1. Untuk setiap titik dihitung a (jarak rata-rata ke cluster sendiri) dan b (jarak rata-rata ke cluster lain terdekat), lalu (b&minus;a)/max(a,b). Nilai 0,36 berarti struktur clusternya cukup, tidak sempurna. Itu wajar: kebiasaan belajar manusia memang berkesinambungan, tidak terpisah tegas seperti data buatan. Ambang 0,25 sudah dianggap memadai, dan itu sudah dijadikan batas di unit test.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Bagaimana menentukan cluster mana yang paling baik?</p>
+  <p class="j">K-Means sendiri tidak tahu &mdash; ia hanya memberi nomor 0, 1, 2. Jadi ada langkah tambahan: setiap pusat cluster diberi skor komposit berbobot, dengan durasi belajar berbobot terbesar dan HP sebagai satu-satunya bobot negatif. Cluster berskor tertinggi dinamai Kebiasaan Tinggi. Bobot ini ditetapkan berdasarkan pertimbangan domain, dan saya sebut terus terang bahwa ia tidak mempengaruhi hasil clustering &mdash; hanya dipakai untuk memberi nama.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Kenapa tidak ada basis data? Di laporan ada rancangan tabel SQLite.</p>
+  <p class="j">Betul, dan itu keputusan yang disengaja untuk tahap ini. Versi yang didemokan adalah versi web: seluruh perhitungan berjalan di peramban dan data disimpan di <code>localStorage</code>, sehingga bisa didemokan tanpa memasang server atau basis data. Rancangan basis datanya sudah lengkap di Bab IV &mdash; lima tabel: pengguna, sesi belajar, responden survei, hasil cluster, laporan. Langkah berikutnya memindahkannya ke FastAPI dan SQLite, dan lapisan penyimpanan sudah dipisah supaya mudah ditukar tanpa mengubah mesin K-Means.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Bagaimana menjamin hasilnya selalu sama saat didemokan?</p>
+  <p class="j">Dengan pembangkit acak ber-bibit. <code>Math.random()</code> tidak bisa diatur, jadi saya menulis sendiri generator bertipe mulberry32 yang menerima bibit tetap 42. Urutan angka acaknya selalu identik, sehingga inisialisasi k-means++ memilih titik awal yang sama, dan hasil akhirnya sama persis setiap kali. Ini juga yang membuat angka di laporan bisa direproduksi.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Apa yang terjadi kalau ada cluster yang tidak mendapat anggota?</p>
+  <p class="j">Pusat cluster itu dipindahkan ke titik data yang jaraknya paling jauh dari pusatnya sendiri. Tanpa penanganan ini, pusat kosong akan tetap di tempat, tidak pernah menarik anggota, dan hasil clustering memburuk di iterasi berikutnya. Kasus ini juga diperiksa unit test: setiap cluster harus terisi.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Kenapa tidak memakai framework seperti React atau Flask?</p>
+  <p class="j">Karena kebutuhannya tidak menuntut itu. Aplikasi ini satu halaman dengan lima tab dan satu sumber state &mdash; React akan menambah ratusan kilobyte dependensi untuk masalah yang bisa diselesaikan dengan satu fungsi render. Tanpa framework, saya punya kendali penuh, tidak ada dependensi yang bisa berubah atau hilang, dan aplikasi bisa dibuka langsung dari berkas tanpa build. Trade-off-nya saya akui: untuk aplikasi yang lebih besar dengan banyak tim, framework akan lebih tepat.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Bagaimana keamanan datanya? Pengguna memasukkan catatan pribadi.</p>
+  <p class="j">Ada dua lapis. Pertama, data tidak pernah meninggalkan perangkat: tidak ada server, tidak ada permintaan jaringan untuk data pengguna, semuanya di <code>localStorage</code> peramban itu sendiri. Kedua, semua teks yang dimasukkan pengguna di-escape sebelum masuk ke HTML, sehingga karakter seperti &lt; dan &gt; ditampilkan apa adanya, bukan dijalankan sebagai tag &mdash; ini mencegah injeksi skrip lewat kolom catatan.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Pengujiannya apa saja?</p>
+  <p class="j">Tiga tingkat. Unit testing: 8 uji dengan <code>node:test</code> untuk mesin K-Means, semuanya lulus. Black-box testing: setiap FR diuji lewat antarmuka &mdash; simpan sesi, sunting, hapus, ganti k, urutkan tabel, impor CSV. Dan UAT direncanakan memakai kuesioner 10 pernyataan skala Likert kepada 15&ndash;20 mahasiswa. Yang belum dikerjakan adalah integration testing API dan basis data, karena versi ini belum punya keduanya.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Apa keterbatasan aplikasi ini?</p>
+  <p class="j">Tiga yang utama. Data acuan masih sintetis &mdash; dibangkitkan dari tiga arketipe dengan derau, jadi belum mewakili populasi nyata dan tidak boleh dipakai sebagai klaim penelitian. Belum ada backend, sehingga data tidak bisa disinkronkan antarperangkat dan tidak ada multi-pengguna. Dan K-Means mengasumsikan cluster berbentuk gugus bulat &mdash; kalau pola kebiasaan sebenarnya lebih rumit, metode lain seperti DBSCAN mungkin lebih tepat.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="perintah"><span class="no">7</span>Perintah terminal</h2>
+
+<h4>Menjalankan aplikasi</h4>
+<pre><code><span class="c"># dari folder studytrack-ssd30</span>
+python -m http.server 8000
+
+<span class="c"># lalu buka di peramban</span>
+http://localhost:8000</code></pre>
+
+<p>Server lokal dipakai supaya <em>service worker</em> aktif &mdash; ia hanya berjalan pada <code>http://</code>, bukan <code>file://</code>. Untuk demo cepat, membuka <code>index.html</code> langsung juga bisa; semua fitur tetap jalan kecuali mode luring.</p>
+
+<h4>Varian URL yang berguna saat demo</h4>
+<table>
+<thead><tr><th style="width:52%">URL</th><th>Kegunaan</th></tr></thead>
+<tbody>
+<tr><td class="kode">http://localhost:8000</td><td>Aplikasi kosong &mdash; untuk menunjukkan tidak ada data tertanam</td></tr>
+<tr><td class="kode">?demo=1</td><td>Isi 14 hari sesi contoh + dataset 90 responden</td></tr>
+<tr><td class="kode">?demo=1&amp;kenal=0</td><td>Sama, tapi lewati tur perkenalan &mdash; <strong>pakai ini saat presentasi</strong></td></tr>
+<tr><td class="kode">?demo=1&amp;kenal=0#analisis</td><td>Langsung ke tab Analisis</td></tr>
+<tr><td class="kode">?tema=terang</td><td>Tema siang, kalau proyektor membuat tema gelap tenggelam</td></tr>
+</tbody>
+</table>
+
+<h4>Menjalankan pengujian</h4>
+<pre><code>node --test tests/kmeans.test.mjs</code></pre>
+<p>Keluaran yang dicari di akhir: <code># pass 8</code> dan <code># fail 0</code>.</p>
+
+<h4>Melihat riwayat versi (Pertemuan 10)</h4>
+<pre><code>git log --oneline --graph
+git log --stat -3</code></pre>
+
+<div class="kutip">Riwayat commit ditulis dalam Bahasa Indonesia dan menjelaskan alasan perubahan, bukan sekadar &ldquo;update&rdquo;. Contohnya &ldquo;Aplikasi mulai kosong: dataset contoh tidak lagi dimuat otomatis&rdquo; &mdash; pesan itu menjelaskan keputusan, sehingga enam bulan kemudian masih bisa dipahami kenapa perubahan itu dibuat.</div>
+
+<!-- ============================================================ -->
+<h2 id="siap"><span class="no">8</span>Checklist sebelum maju</h2>
+
+<table>
+<thead><tr><th style="width:34%">Hal</th><th>Cara memastikan</th></tr></thead>
+<tbody>
+<tr><td>VS Code terbuka di folder proyek</td><td>Judul jendela menampilkan <code>studytrack-ssd30</code></td></tr>
+<tr><td>Server jalan</td><td>Buka <code>http://localhost:8000</code> &mdash; kalau halaman terbuka, aman</td></tr>
+<tr><td>Terminal siap di folder proyek</td><td>Jalankan <code>node --test tests/kmeans.test.mjs</code> sekali sebelum maju</td></tr>
+<tr><td>Tab yang sudah terbuka</td><td>Siapkan dua tab: aplikasi (<code>?demo=1&amp;kenal=0</code>) dan berkas <code>kmeans.js</code></td></tr>
+<tr><td>Zoom peramban</td><td>Perkecil ke 80&ndash;90% supaya satu layar memuat lebih banyak &mdash; proyektor biasanya memotong tepi</td></tr>
+<tr><td>Tema</td><td>Kalau ruangan terang dan proyektor lemah, pakai <code>?tema=terang</code></td></tr>
+<tr><td>Angka sudah dihafal</td><td>90 &middot; 6 &middot; 3 &middot; 0,355 &middot; 162 &middot; 5 iterasi &middot; 8 uji</td></tr>
+<tr><td>Berkas cadangan</td><td>Salin folder proyek ke flashdisk, jangan bergantung pada satu laptop</td></tr>
+</tbody>
+</table>
+
+<div class="awas">
+Jangan membuka <code>?demo=1</code> sebelum menunjukkan aplikasi kosong. Kalau langkah pertama sudah berisi data, dosen akan menduga angka di laporan berasal dari data yang sudah disiapkan, bukan dari perhitungan. Urutannya penting: kosong dulu, baru demo.
+</div>
+
+<div class="kaki">
+Panduan ini disusun untuk presentasi Tugas Besar Rekayasa Perangkat Lunak (SSD30), Program Studi Sains Data, Fakultas Sains dan Teknologi, UIN K.H. Abdurrahman Wahid Pekalongan.
+Berkas proyek: <code>C:\Users\AldoSatala\studytrack-ssd30</code> &middot; 3.288 baris kode &middot; 8 uji unit &middot; 39 tabel dan 28 gambar di laporan.
+</div>
+
+</div>
+</body>
+</html>

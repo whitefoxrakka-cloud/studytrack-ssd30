@@ -479,6 +479,33 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.2)}
 .pil.mandiri{background:rgba(46,230,168,.1);color:var(--mint);border-color:rgba(46,230,168,.3)}
 .pil.kelompok{background:rgba(34,211,238,.1);color:var(--biru);border-color:rgba(34,211,238,.3)}
 .pil.kelas{background:rgba(255,176,32,.1);color:var(--kuning);border-color:rgba(255,176,32,.3)}
+.pil.contoh{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--garis);margin-left:4px}
+
+/* ---------- Peringatan sesi contoh ---------- */
+.info-contoh{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 14px;margin:0 0 12px;border-radius:var(--r-md);
+  background:rgba(255,176,32,.09);border:1px dashed rgba(255,176,32,.42);
+  backdrop-filter:blur(14px) saturate(1.1);
+}
+.info-contoh-teks{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.5;color:var(--text)}
+.info-contoh-teks svg{width:15px;height:15px;stroke:var(--kuning);stroke-width:1.7;flex:0 0 auto}
+.info-contoh-teks b{color:var(--kuning)}
+.info-contoh .tombol{
+  margin:0;background:rgba(255,176,32,.16);border-color:rgba(255,176,32,.55);color:var(--kuning);
+}
+.info-contoh .tombol:hover{background:rgba(255,176,32,.28)}
+@media (max-width:520px){
+  .info-contoh{flex-direction:column;align-items:stretch}
+  .info-contoh .tombol{width:100%}
+}
+[data-tema="terang"] .info-contoh{background:rgba(255,176,32,.14);border-color:rgba(170,115,10,.5)}
+[data-tema="terang"] .info-contoh-teks{color:#3a2d10}
+[data-tema="terang"] .info-contoh-teks b,
+[data-tema="terang"] .info-contoh .tombol{color:#7a5100}
+[data-tema="terang"] .info-contoh .tombol{background:rgba(255,176,32,.24);border-color:rgba(170,115,10,.55)}
+[data-tema="terang"] .info-contoh .tombol:hover{background:rgba(255,176,32,.38)}
+[data-tema="terang"] .pil.contoh{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.14)}
 .kosong{padding:22px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
 .kosong img{width:180px;max-width:68%;display:block;margin:0 auto 12px;opacity:.85;filter:drop-shadow(0 0 18px rgba(34,211,238,.25));animation:apung 7s ease-in-out infinite}
 [data-tema="terang"] .kosong img{filter:none}
@@ -636,6 +663,16 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .toast.mint{border-color:rgba(46,230,168,.5);box-shadow:0 0 26px rgba(46,230,168,.2)}
 .toast.merah{border-color:rgba(255,77,109,.5);box-shadow:0 0 26px rgba(255,77,109,.2)}
 .toast.ungu{border-color:rgba(139,92,246,.5);box-shadow:0 0 26px rgba(139,92,246,.2)}
+.toast.ada-aksi{pointer-events:auto}
+.toast-aksi{
+  margin-left:2px;padding:3px 10px;border-radius:5px;cursor:pointer;
+  background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.55);
+  color:inherit;font:inherit;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  transition:background .15s ease;
+}
+.toast-aksi:hover,.toast-aksi:focus-visible{background:rgba(34,211,238,.28)}
+.toast.merah .toast-aksi{background:rgba(255,77,109,.16);border-color:rgba(255,77,109,.6)}
+.toast.merah .toast-aksi:hover{background:rgba(255,77,109,.3)}
 [data-tema="terang"] .toast{background:#fff;box-shadow:var(--sh-2);color:var(--text)}
 .toast.keluar{animation:toastKeluar .28s ease forwards}
 @keyframes toastMasuk{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}

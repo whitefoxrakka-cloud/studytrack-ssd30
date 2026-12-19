@@ -23,7 +23,7 @@ Tidak ada repositori kedua; kode dan dokumen disatukan supaya cukup satu tautan.
 
 | Dokumen | Berkas |
 |---------|--------|
-| Laporan akhir Bab I–VI (Word / PDF, 83 halaman) | [`docx`](dokumen/laporan/study-track-laporan-akhir.docx) · [`pdf`](dokumen/laporan/study-track-laporan-akhir.pdf) |
+| Laporan akhir Bab I–VI (Word / PDF, 84 halaman) | [`docx`](dokumen/laporan/study-track-laporan-akhir.docx) · [`pdf`](dokumen/laporan/study-track-laporan-akhir.pdf) |
 | Laporan Tahap 1–4 | [1](dokumen/laporan/tahap-1-identifikasi-masalah.md) · [2](dokumen/laporan/tahap-2-analisis-kebutuhan.md) · [3](dokumen/laporan/tahap-3-perancangan-uml.md) · [4](dokumen/laporan/tahap-4-arsitektur-basis-data.md) |
 | Presentasi Tahap 1–4 (22 slide) | [pptx](dokumen/presentasi/study-track-tahap-1-4.pptx) |
 | Logbook mingguan per anggota | [logbook](dokumen/logbook/README.md) |
@@ -120,6 +120,12 @@ ditanamkan saat pertama dibuka — supaya siapa pun yang membukanya memakai data
 Dataset pembanding hanya dimuat kalau pengguna menekan **Muat dataset contoh** di tab
 Dataset / Analisis, atau membuka tautan demo `?demo=1`.
 
+Sesi contoh yang diisi lewat tombol **Isi contoh data** ditandai `contoh: true` dan diberi
+label kecil *contoh* di riwayat. Selama masih ada, tab Jurnal menampilkan peringatan dengan
+tombol **Hapus data contoh** — jadi catatan asli tidak pernah tercampur permanen dengan data
+karangan. Menekan tombol isi contoh untuk kedua kalinya **mengganti** contoh yang lama, bukan
+menumpuknya.
+
 - `data/survei.csv` — 90 responden contoh, 6 variabel (`id, prodi, angkatan, durasi, frekuensi, tidur, tugas, hp, mandiri`).
 - `assets/js/dataset.js` — berkas yang dibaca aplikasi saat tombol itu ditekan (tanpa `fetch`, jadi tetap jalan dari `file://`).
 - Keduanya dibangkitkan oleh `tools/buat-dataset.mjs` dari tiga arketipe kebiasaan + derau normal,
@@ -137,6 +143,34 @@ Catatan teknis: `hasil()` di `assets/js/app.js` mengembalikan `{ kosong: true }`
 `S.dataset.length < max(3, k)`. Setiap pemanggil (`vDasbor`, `vAnalisis`, `vLaporan`) wajib
 memeriksa `h.kosong` sebelum menyentuh `h.profil` atau `h.model`. Jangan menghapus penjaga itu —
 tanpa itu tab Analisis melempar galat pada dataset kosong.
+
+### Mencoba dengan data publik Kaggle
+
+Tiga dataset Kaggle sudah dikonversi dan siap diimpor dari `data/kaggle/` — 300 baris masing-masing,
+supaya tab Dataset tetap ringan:
+
+| Berkas | Sumber | Baris asli |
+|---|---|---|
+| `data/kaggle/distraksi-300.csv` | [Student Productivity & Digital Distraction](https://www.kaggle.com/datasets/sehaj1104/student-productivity-and-digital-distraction-dataset) | 20.000 |
+| `data/kaggle/univ-300.csv` | [University Students Performance & Study Habits 2026](https://www.kaggle.com/datasets/asifxzaman/university-students-performance-and-study-habits2026) | 10.000 |
+| `data/kaggle/faktor-300.csv` | [Student Performance Factors](https://www.kaggle.com/datasets/lainguyn123/student-performance-factors) | 6.607 |
+
+Konversi ulang atau petakan dataset lain:
+
+```bash
+node tools/kaggle-ke-studytrack.mjs berkas.csv --lihat          # periksa header + deteksi preset
+node tools/kaggle-ke-studytrack.mjs berkas.csv --preset univ    # 300 baris, siap impor
+node tools/kaggle-ke-studytrack.mjs berkas.csv --maks 0         # semua baris
+```
+
+Alat ini mencatat jujur kolom mana yang **nyata**, mana yang **proxy** (mis. persen kehadiran
+diterjemahkan jadi hari/minggu), dan mana yang **kosong** sehingga diisi 0 tetap — kolom tetap
+berkontribusi nol setelah z-score, jadi K-Means hanya memakai kolom yang benar-benar ada. Nilai
+mustahil (jam belajar negatif, kehadiran 120%) dijepit dan dilaporkan.
+
+**Semua dataset itu sintetis.** Gunanya untuk menguji aplikasi dan membandingkan perilaku
+K-Means, bukan menggantikan 90 responden Bab III. Peta kolom lengkap, jebakan satuan, dan
+perbandingan silhouette ada di [`dokumen/data-kaggle.md`](dokumen/data-kaggle.md).
 
 ---
 
@@ -245,10 +279,10 @@ http://localhost:8000/?kenal=0             # lewati tur perkenalan
 ## 9. Pengujian
 
 ```bash
-node --test tests/kmeans.test.mjs
+node --test "tests/*.test.mjs"
 ```
 
-Delapan uji unit, semuanya lulus (ditambah pemeriksaan interaksi manual di peramban: simpan sesi,
+Lima belas uji unit, semuanya lulus (ditambah pemeriksaan interaksi manual di peramban: simpan sesi,
 ubah jenis lewat segmen, ulangi sesi, simpan pengaturan, ganti k, urutkan tabel dataset):
 
 | Uji | Yang diperiksa |
@@ -261,6 +295,10 @@ ubah jenis lewat segmen, ulangi sesi, simpan pengaturan, ganti k, urutkan tabel 
 | Regresi | tepat pada data garis lurus (a=2, b=1, R²=1) |
 | Analisis penuh | total anggota = jumlah data, peringkat cluster benar |
 | Penempatan | vektor ekstrem jatuh ke cluster yang wajar |
+| Konversi Kaggle | sembilan kolom, baris tidak bertambah, satuan diubah benar, nilai mustahil dijepit, header asing ditolak |
+
+Delapan uji pertama ada di `tests/kmeans.test.mjs`, tujuh sisanya di `tests/kaggle.test.mjs`.
+Uji konversi memakai berkas contoh kecil di folder sementara, jadi tidak butuh unduhan Kaggle.
 
 Hasil aktual pada dataset bawaan:
 
@@ -285,7 +323,7 @@ Versi web ini sudah memuat seluruh alur bisnis dan komponen Data Sains. Untuk me
 | Model | scikit-learn `KMeans` + `StandardScaler`; hasil disimpan ke `hasil_cluster` |
 | Frontend | halaman ini dipindah memanggil API (lapisan `data` dipisah agar mudah ditukar) |
 | Pengujian | unit (pytest untuk model), integration (API + DB), black-box (skenario FR-01..FR-11) |
-| UAT | kuesioner 10 pernyataan skala Likert kepada 15–20 mahasiswa |
+| UAT | kuesioner 10 butir skala Likert lewat Google Form; sudah terkumpul 8 responden StudyTrack (bagian dari 65 responden lintas 8 aplikasi), rata-rata 2,91 dari 5 atau 58,25% (kategori cukup) — hasil lengkap di Bab V §5.6 laporan |
 
 Pemisahan berkas sudah disiapkan untuk itu: `kmeans.js` tidak menyentuh DOM, sehingga logikanya bisa
 langsung dibandingkan dengan hasil scikit-learn sebagai uji silang.

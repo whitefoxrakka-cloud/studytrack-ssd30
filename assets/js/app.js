@@ -9,7 +9,7 @@
 
   const KEY = "studytrack_v1";
   const TARGET_BAWAAN = 120; // menit/hari
-  const VERSI = "1.1";
+  const VERSI = "1.2";
 
   /* ---------------- State ---------------- */
   function kosong() {
@@ -396,6 +396,15 @@
       "</form>"
     );
 
+    const jmlContoh = S.sesi.filter((s) => s.contoh).length;
+    if (jmlContoh) {
+      html +=
+        '<div class="info-contoh">' +
+        '<span class="info-contoh-teks">' + Ikon.bungkus("buku") + "<b>" + jmlContoh + "</b> sesi contoh masih menempel di riwayatmu</span>" +
+        '<button class="tombol mini lembut" data-act="hapus-contoh">Hapus data contoh</button>' +
+        "</div>";
+    }
+
     html +=
       '<div class="chip-baris" style="margin-bottom:12px">' +
       [[7, "7 hari"], [30, "30 hari"], [0, "Semua"]].map(([v, t]) =>
@@ -428,7 +437,7 @@
             '<div class="daftar">' +
             isi.map((s) =>
               '<div class="item"><div class="item-isi">' +
-                '<div class="item-judul">' + esc(s.matkul || "Sesi belajar") + " " + pil(s.jenis) + "</div>" +
+                '<div class="item-judul">' + esc(s.matkul || "Sesi belajar") + " " + pil(s.jenis) + (s.contoh ? '<span class="pil contoh">contoh</span>' : "") + "</div>" +
                 '<div class="item-meta"><span>' + Ikon.bungkus("timer") + jam(s.menit) + "</span>" +
                 "<span>" + Ikon.bungkus("target") + "fokus " + angka(s.fokus) + "/5</span>" +
                 (angka(s.hpMenit) ? "<span>" + Ikon.bungkus("ponsel") + jam(s.hpMenit) + "</span>" : "") +
@@ -773,6 +782,7 @@
       '<img src="assets/img/metode.svg" alt="Alur metode: data, standardisasi, K-Means, tiga cluster" style="width:100%;border-radius:14px;background:var(--panel-pekat);padding:8px">' +
         '<p class="kecil" style="margin:12px 0 0">StudyTrack versi ' + VERSI + " — aplikasi analisis kebiasaan belajar mahasiswa. " +
         "Enam variabel (durasi, frekuensi, tidur, tugas, HP, belajar mandiri) distandarkan lalu dikelompokkan dengan K-Means.</p>" +
+        '<p class="kecil" style="margin:8px 0 0">Dataset bawaan berisi 90 responden <b>sintetis</b> — dibangkitkan dari tiga arketipe kebiasaan, bukan hasil survei lapangan. Data ini untuk mencoba analisis; ganti dengan hasil surveimu sendiri lewat impor CSV di tab Dataset.</p>' +
         '<div class="tabel-bungkus" style="margin-top:12px"><table><tbody>' +
         "<tr><td>Dataset</td><td class='num'>" + S.dataset.length + " responden</td></tr>" +
         "<tr><td>Cluster</td><td class='num'>k = " + h.k + "</td></tr>" +
@@ -888,10 +898,14 @@
           tidur: [6, 6.5, 7, 7.5, 8][Math.floor(Math.random() * 5)],
           catatan: "",
           dibuat: Date.now() - i * 86400000 + j,
+          contoh: true,
         });
       }
     }
-    S.sesi = tambah.concat(S.sesi);
+    /* Sesi contoh ditandai dengan contoh:true supaya bisa dibuang lagi tanpa
+       menyentuh catatan asli pengguna. Kalau contoh pernah diisi sebelumnya,
+       yang lama diganti — bukan ditumpuk jadi 28 hari. */
+    S.sesi = S.sesi.filter((s) => !s.contoh).concat(tambah);
     simpan();
     if (!diam) {
       Anim.toast("Contoh 14 hari ditambahkan", "mint", "buku");
@@ -928,19 +942,48 @@
   function imporCsv(teks) {
     const baris = teks.replace(/\r/g, "").split("\n").filter((b) => b.trim());
     if (baris.length < 2) throw new Error("CSV kosong");
-    const kepala = baris[0].split(",").map((h) => h.trim().toLowerCase());
+
+    /* Excel/Google Sheets ber-locale Indonesia menyimpan CSV dengan pemisah titik
+       koma dan desimal koma ("3,5"). Kalau dibaca dengan pemisah koma, kolomnya
+       bergeser dan angkanya jadi salah tanpa pesan apa pun — jadi pemisahnya
+       dideteksi lebih dulu, bukan diasumsikan. */
+    const pemisah = (baris[0].match(/;/g) || []).length > (baris[0].match(/,/g) || []).length ? ";" : ",";
+    const pecah = (s) => s.split(pemisah).map((x) => x.trim().replace(/^"|"$/g, ""));
+    const angkaSel = (v) => {
+      const s = String(v == null ? "" : v).trim();
+      if (!s) return 0;
+      const n = Number(pemisah === ";" ? s.replace(",", ".") : s);
+      return Number.isFinite(n) ? n : 0;
+    };
+
+    const kepala = pecah(baris[0]).map((h) => h.trim().toLowerCase());
     const wajib = ["durasi", "frekuensi", "tidur", "tugas", "hp", "mandiri"];
     for (const w of wajib) if (!kepala.includes(w)) throw new Error("Kolom " + w + " tidak ditemukan");
+
+    for (let i = 1; i < baris.length; i++) {
+      const n = pecah(baris[i]).length;
+      if (n !== kepala.length)
+        throw new Error(
+          "Baris " + (i + 1) + " berisi " + n + " kolom, seharusnya " + kepala.length +
+          " — biasanya karena desimal memakai koma. Tulis 3.5 (titik), atau ekspor ulang dengan pemisah titik koma."
+        );
+    }
+
     const hasilImpor = [];
     for (let i = 1; i < baris.length; i++) {
-      const sel = baris[i].split(",");
+      const sel = pecah(baris[i]);
       const o = {};
-      kepala.forEach((h, j) => { o[h] = (sel[j] || "").trim(); });
+      kepala.forEach((h, j) => { o[h] = sel[j] || ""; });
       const b = { id: o.id || "R" + String(i).padStart(2, "0"), prodi: o.prodi || "Tidak diketahui", angkatan: angka(o.angkatan) || 0 };
-      KMeans.FITUR.forEach((f) => { b[f.kunci] = angka(o[f.kunci]); });
+      KMeans.FITUR.forEach((f) => { b[f.kunci] = angkaSel(o[f.kunci]); });
       hasilImpor.push(b);
     }
     if (hasilImpor.length < 10) throw new Error("Minimal 10 baris agar clustering berarti");
+
+    /* Penjaga terakhir: durasi dan tidur tidak mungkin nol semua pada data nyata. */
+    if (hasilImpor.every((b) => !b.durasi) || hasilImpor.every((b) => !b.tidur))
+      throw new Error("Kolom durasi atau tidur terbaca 0 semua — periksa lagi isi berkasnya");
+
     S.dataset = hasilImpor;
     versiData++;
     simpan();
@@ -982,10 +1025,31 @@
         inp.focus();
       }
     } else if (act === "hapus-sesi") {
+      /* Dihapus langsung, tapi dikembalikan lewat tombol Urungkan selama 6,5 detik.
+         Dialog konfirmasi terlalu mengganggu untuk tindakan sesering ini. */
+      const posisi = S.sesi.findIndex((s) => s.id === el.dataset.id);
+      const dibuang = posisi >= 0 ? S.sesi[posisi] : null;
       S.sesi = S.sesi.filter((s) => s.id !== el.dataset.id);
       simpan();
       render();
-      Anim.toast("Sesi dihapus", "merah", "sampah");
+      Anim.toast("Sesi dihapus", "merah", "sampah", {
+        label: "Urungkan",
+        fn: function () {
+          if (!dibuang) return;
+          const baru = S.sesi.slice();
+          baru.splice(Math.min(posisi, baru.length), 0, dibuang);
+          S.sesi = baru;
+          simpan();
+          render();
+          Anim.toast("Sesi dikembalikan", "mint", "ulang");
+        },
+      });
+    } else if (act === "hapus-contoh") {
+      const n = S.sesi.filter((s) => s.contoh).length;
+      S.sesi = S.sesi.filter((s) => !s.contoh);
+      simpan();
+      render();
+      Anim.toast(n + " sesi contoh dihapus", "mint", "sampah");
     } else if (act === "edit-sesi") {
       editSesi = el.dataset.id;
       const s = S.sesi.find((x) => x.id === editSesi);

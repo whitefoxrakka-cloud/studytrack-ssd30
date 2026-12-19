@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naskah Presentasi &amp; Demo — StudyTrack</title>
+<style>
+  :root{
+    --tinta:#14161c; --redup:#5b6270; --garis:#d8dce4; --latar:#ffffff;
+    --aksen:#1d4ed8; --aksen-lembut:#eef2ff;
+    --kode:#f5f6f8; --kode-garis:#e3e6ec;
+    --ucap:#f4f8ff; --ucap-garis:#5b8def;
+    --kutip:#fff8e6; --kutip-garis:#e8c46a;
+    --hijau:#0f7a4d; --merah:#b4232f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#eef0f4; color:var(--tinta);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:15.5px; line-height:1.65;
+  }
+  .halaman{
+    max-width:920px; margin:0 auto; background:var(--latar);
+    padding:52px 60px 72px; box-shadow:0 2px 24px rgba(20,22,28,.09);
+  }
+
+  /* ---------- kepala ---------- */
+  .kepala{border-bottom:3px solid var(--tinta); padding-bottom:22px; margin-bottom:30px}
+  .kepala .label{
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--redup); font-weight:700; margin-bottom:10px;
+  }
+  .kepala h1{margin:0 0 6px; font-size:33px; line-height:1.15; letter-spacing:-.02em}
+  .kepala h1 span{color:var(--aksen)}
+  .kepala .sub{margin:0; color:var(--redup); font-size:15px}
+
+  h2{
+    font-size:21px; margin:44px 0 14px; padding-bottom:8px;
+    border-bottom:1px solid var(--garis); letter-spacing:-.01em;
+    page-break-after:avoid;
+  }
+  h2 .no{
+    display:inline-block; min-width:30px; color:var(--aksen);
+    font-variant-numeric:tabular-nums;
+  }
+  h2 .menit{
+    float:right; font-size:11.5px; font-weight:600; color:var(--redup);
+    letter-spacing:.08em; text-transform:uppercase; padding-top:8px;
+  }
+  h3{font-size:16.5px; margin:26px 0 8px; page-break-after:avoid}
+  h4{font-size:14px; margin:20px 0 6px; color:var(--redup); text-transform:uppercase; letter-spacing:.06em; page-break-after:avoid}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px; padding-left:22px}
+  li{margin-bottom:6px}
+  code{
+    font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+    font-size:.88em; background:var(--kode); border:1px solid var(--kode-garis);
+    padding:1px 5px; border-radius:3px;
+  }
+  strong{font-weight:650}
+  a{color:var(--aksen)}
+
+  /* ---------- tabel ---------- */
+  table{width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:13.6px}
+  th,td{border:1px solid var(--garis); padding:8px 10px; text-align:left; vertical-align:top}
+  th{background:#f3f5f9; font-weight:650; font-size:12.4px; text-transform:uppercase; letter-spacing:.04em; color:#3b4250}
+  td.kode{font-family:Consolas,monospace; font-size:12.4px; white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfd}
+  td.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  /* ---------- kotak ---------- */
+  .ucap{
+    background:var(--ucap); border-left:4px solid var(--ucap-garis);
+    padding:13px 17px; margin:12px 0 18px; border-radius:0 4px 4px 0; font-size:15px;
+  }
+  .ucap::before{
+    content:"Ucapkan"; display:block; font-size:10.5px; letter-spacing:.16em;
+    text-transform:uppercase; color:#3a63b5; font-weight:700; margin-bottom:6px;
+  }
+  .ucap p{margin:0 0 8px}
+  .ucap p:last-child{margin-bottom:0}
+  .ucap em{font-style:normal; background:#fff; border-bottom:1px solid #c3d4f5; padding:0 2px}
+
+  .kutip{
+    background:var(--kutip); border-left:4px solid var(--kutip-garis);
+    padding:12px 16px; margin:12px 0 18px; border-radius:0 4px 4px 0; font-size:14.6px;
+  }
+  .kutip::before{
+    content:"Kalimat cadangan"; display:block; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:#8a6a1f; font-weight:700; margin-bottom:5px;
+  }
+  .catatan{
+    background:var(--aksen-lembut); border-left:4px solid var(--aksen);
+    padding:12px 16px; margin:12px 0 18px; border-radius:0 4px 4px 0; font-size:14.4px;
+  }
+  .catatan::before{
+    content:"Catatan"; display:block; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--aksen); font-weight:700; margin-bottom:5px;
+  }
+  .awas{
+    background:#fff1f2; border-left:4px solid var(--merah);
+    padding:12px 16px; margin:12px 0 18px; border-radius:0 4px 4px 0; font-size:14.4px;
+  }
+  .awas::before{
+    content:"Jangan diucapkan"; display:block; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--merah); font-weight:700; margin-bottom:5px;
+  }
+
+  /* ---------- daftar isi ---------- */
+  .toc{background:#f7f8fb; border:1px solid var(--garis); border-radius:6px; padding:18px 24px; margin-bottom:8px}
+  .toc h2{margin:0 0 10px; border:none; font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--redup)}
+  .toc ol{margin:0; padding-left:20px; font-size:14px}
+  .toc li{margin-bottom:4px}
+  .toc a{color:var(--tinta); text-decoration:none; border-bottom:1px dotted #b9bfcc}
+  .toc a:hover{color:var(--aksen); border-color:var(--aksen)}
+  .toc .w{color:var(--redup); font-size:12.5px; font-variant-numeric:tabular-nums}
+
+  /* ---------- langkah demo ---------- */
+  .langkah{
+    display:grid; grid-template-columns:34px 1fr; gap:14px;
+    padding:16px 0; border-bottom:1px dashed var(--garis);
+    page-break-inside:avoid;
+  }
+  .langkah:last-child{border-bottom:none}
+  .langkah .nomor{
+    width:30px; height:30px; border-radius:50%; background:var(--tinta); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;
+  }
+  .langkah .isi h3{margin:2px 0 4px; font-size:15.5px}
+  .langkah .isi h3 .detik{
+    font-size:11px; font-weight:600; color:var(--redup); letter-spacing:.06em;
+    text-transform:uppercase; margin-left:8px;
+  }
+  .klik{
+    display:inline-block; font-size:12px; font-family:Consolas,monospace;
+    background:#fff; border:1px solid #c9cedb; border-bottom-width:2px;
+    border-radius:4px; padding:1px 7px; color:#2b3242; margin:0 1px;
+  }
+  .aksi{font-size:13.5px; color:#2a3040; margin:0 0 8px}
+  .aksi::before{
+    content:"Lakukan"; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--redup); font-weight:700; margin-right:8px;
+  }
+
+  /* ---------- angka ---------- */
+  .angka{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0 20px}
+  .angka div{border:1px solid var(--garis); border-radius:5px; padding:11px 12px; background:#fafbfd}
+  .angka b{display:block; font-size:22px; line-height:1.1; color:var(--aksen); font-variant-numeric:tabular-nums}
+  .angka span{display:block; font-size:11.5px; color:var(--redup); margin-top:3px; letter-spacing:.02em}
+
+  /* ---------- jalur pemakaian ---------- */
+  .jalur{
+    border:1px solid var(--garis); border-radius:6px; padding:16px 18px; margin:0 0 14px;
+    background:#fcfcfe; page-break-inside:avoid;
+  }
+  .jalur h3{margin:0 0 4px; font-size:15.5px}
+  .jalur .siapa{
+    font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--redup); font-weight:700; margin:0 0 8px;
+  }
+  .jalur ol{margin:0 0 8px; padding-left:20px; font-size:14px}
+  .jalur li{margin-bottom:4px}
+
+  /* ---------- tanya jawab ---------- */
+  .qa{margin:0 0 16px; padding-bottom:14px; border-bottom:1px solid #eceff4; page-break-inside:avoid}
+  .qa:last-child{border-bottom:none}
+  .qa .t{font-weight:650; margin:0 0 6px; font-size:15px}
+  .qa .t::before{content:"T"; display:inline-flex; align-items:center; justify-content:center;
+    width:19px;height:19px;border-radius:3px;background:var(--tinta);color:#fff;
+    font-size:11px;font-weight:700;margin-right:8px;vertical-align:1px}
+  .qa .j{margin:0; font-size:14.6px; color:#2a3040}
+  .qa .j::before{content:"J"; display:inline-flex; align-items:center; justify-content:center;
+    width:19px;height:19px;border-radius:3px;background:var(--aksen);color:#fff;
+    font-size:11px;font-weight:700;margin-right:8px;vertical-align:1px}
+
+  /* ---------- pita alamat ---------- */
+  .alamat{
+    display:flex; align-items:center; gap:20px;
+    border:2px solid var(--tinta); border-radius:6px;
+    padding:16px 20px; margin:0 0 18px; background:#fcfcfe;
+    page-break-inside:avoid;
+  }
+  .alamat-teks{flex:1}
+  .alamat .label{
+    font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--redup); font-weight:700; margin-bottom:4px;
+  }
+  .alamat .url{
+    font-family:"Cascadia Code",Consolas,monospace; font-size:20px; font-weight:600;
+    letter-spacing:-.01em; margin:0 0 6px; color:var(--aksen);
+  }
+  .alamat p{margin:0; font-size:13.5px; color:#2a3040}
+  .alamat .qr{width:118px; flex:0 0 118px; text-align:center}
+  .alamat .qr svg{width:118px; height:118px; display:block}
+  .alamat .qr span{display:block; font-size:10px; color:var(--redup); margin-top:4px; letter-spacing:.06em; text-transform:uppercase}
+
+  /* ---------- teks siap tempel ---------- */
+  .tempel{
+    border:1px dashed #9aa3b4; border-radius:6px; background:#fafbfd;
+    padding:14px 18px; margin:14px 0 18px; page-break-inside:avoid;
+  }
+  .tempel .label{
+    display:block; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--redup); font-weight:700; margin-bottom:8px;
+  }
+  .tempel p{margin:0; font-size:14px; line-height:1.7}
+
+  /* ---------- lain ---------- */
+  .kaki{margin-top:52px; padding-top:18px; border-top:1px solid var(--garis); font-size:12.5px; color:var(--redup)}
+  .kecil{font-size:13.6px; line-height:1.6; color:#2a3040}
+  .dua-kolom{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  .cek{list-style:none; padding-left:0}
+  .cek li{padding-left:26px; position:relative; margin-bottom:7px}
+  .cek li::before{
+    content:""; position:absolute; left:0; top:4px; width:13px; height:13px;
+    border:1.6px solid #9aa3b4; border-radius:3px;
+  }
+
+  @media (max-width:820px){
+    .halaman{padding:30px 22px 50px}
+    .dua-kolom{grid-template-columns:1fr}
+    .angka{grid-template-columns:repeat(2,1fr)}
+    .kepala h1{font-size:26px}
+    h2 .menit{float:none; display:block; padding-top:2px}
+  }
+  @media print{
+    body{background:#fff; font-size:10.4pt}
+    .halaman{max-width:none; box-shadow:none; padding:0}
+    h2{margin-top:26px}
+    h3,h4{page-break-after:avoid}
+    table,.ucap,.kutip,.catatan,.awas,.langkah,.jalur,.qa,.angka{page-break-inside:avoid}
+    .toc{page-break-after:always}
+    a{color:inherit; text-decoration:none}
+    @page{margin:16mm 15mm}
+  }
+</style>
+</head>
+<body>
+<div class="halaman">
+
+<header class="kepala">
+  <div class="label">Tugas Besar Rekayasa Perangkat Lunak (SSD30) &middot; Program Studi Sains Data &middot; Kelompok 8</div>
+  <h1>Naskah Presentasi &amp; Demo<br><span>StudyTrack</span></h1>
+  <p class="sub">Dipresentasikan langsung dari situs yang sudah online. Kalimat yang diucapkan, urutan klik, cara pakai sehari-hari, dan cara orang lain memakai aplikasinya. Total 14 menit.</p>
+</header>
+
+<div class="alamat">
+  <div class="alamat-teks">
+    <div class="label">Alamat yang dipakai &mdash; sebar yang ini</div>
+    <div class="url">studys.ghothys.my.id</div>
+    <p>Semua langkah demo memakai alamat ini, bukan <code>localhost</code>. Tidak ada server yang perlu dinyalakan. QR di samping bisa dipindai langsung dari layar atau dari kertas.</p>
+  </div>
+  <div class="qr" id="qr">
+    <svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="Kode QR menuju studys.ghothys.my.id"><rect width="100%" height="100%" fill="#ffffff"/><path fill="#14161c" d="M4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM7,4H8V5H7zM8,4H9V5H8zM9,4H10V5H9zM10,4H11V5H10zM13,4H14V5H13zM16,4H17V5H16zM18,4H19V5H18zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM26,4H27V5H26zM27,4H28V5H27zM28,4H29V5H28zM29,4H30V5H29zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM4,5H5V6H4zM10,5H11V6H10zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM20,5H21V6H20zM22,5H23V6H22zM24,5H25V6H24zM26,5H27V6H26zM32,5H33V6H32zM4,6H5V7H4zM6,6H7V7H6zM7,6H8V7H7zM8,6H9V7H8zM10,6H11V7H10zM18,6H19V7H18zM19,6H20V7H19zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM26,6H27V7H26zM28,6H29V7H28zM29,6H30V7H29zM30,6H31V7H30zM32,6H33V7H32zM4,7H5V8H4zM6,7H7V8H6zM7,7H8V8H7zM8,7H9V8H8zM10,7H11V8H10zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM20,7H21V8H20zM22,7H23V8H22zM23,7H24V8H23zM24,7H25V8H24zM26,7H27V8H26zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM32,7H33V8H32zM4,8H5V9H4zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM14,8H15V9H14zM15,8H16V9H15zM16,8H17V9H16zM21,8H22V9H21zM22,8H23V9H22zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM32,8H33V9H32zM4,9H5V10H4zM10,9H11V10H10zM12,9H13V10H12zM14,9H15V10H14zM19,9H20V10H19zM20,9H21V10H20zM22,9H23V10H22zM23,9H24V10H23zM26,9H27V10H26zM32,9H33V10H32zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM14,10H15V11H14zM16,10H17V11H16zM18,10H19V11H18zM20,10H21V11H20zM22,10H23V11H22zM24,10H25V11H24zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM13,11H14V12H13zM14,11H15V12H14zM17,11H18V12H17zM19,11H20V12H19zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM4,12H5V13H4zM7,12H8V13H7zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM13,12H14V13H13zM14,12H15V13H14zM18,12H19V13H18zM20,12H21V13H20zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM27,12H28V13H27zM5,13H6V14H5zM7,13H8V14H7zM9,13H10V14H9zM11,13H12V14H11zM12,13H13V14H12zM14,13H15V14H14zM15,13H16V14H15zM17,13H18V14H17zM19,13H20V14H19zM20,13H21V14H20zM22,13H23V14H22zM24,13H25V14H24zM26,13H27V14H26zM29,13H30V14H29zM32,13H33V14H32zM5,14H6V15H5zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM10,14H11V15H10zM12,14H13V15H12zM13,14H14V15H13zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM22,14H23V15H22zM23,14H24V15H23zM24,14H25V15H24zM26,14H27V15H26zM28,14H29V15H28zM29,14H30V15H29zM30,14H31V15H30zM31,14H32V15H31zM8,15H9V16H8zM9,15H10V16H9zM12,15H13V16H12zM13,15H14V16H13zM14,15H15V16H14zM15,15H16V16H15zM17,15H18V16H17zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM27,15H28V16H27zM30,15H31V16H30zM31,15H32V16H31zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM18,16H19V17H18zM19,16H20V17H19zM21,16H22V17H21zM22,16H23V17H22zM23,16H24V17H23zM24,16H25V17H24zM25,16H26V17H25zM26,16H27V17H26zM29,16H30V17H29zM31,16H32V17H31zM32,16H33V17H32zM6,17H7V18H6zM7,17H8V18H7zM8,17H9V18H8zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM15,17H16V18H15zM17,17H18V18H17zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM23,17H24V18H23zM24,17H25V18H24zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM10,18H11V19H10zM14,18H15V19H14zM17,18H18V19H17zM18,18H19V19H18zM26,18H27V19H26zM28,18H29V19H28zM29,18H30V19H29zM30,18H31V19H30zM31,18H32V19H31zM32,18H33V19H32zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM11,19H12V20H11zM14,19H15V20H14zM16,19H17V20H16zM19,19H20V20H19zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM26,19H27V20H26zM29,19H30V20H29zM31,19H32V20H31zM4,20H5V21H4zM8,20H9V21H8zM10,20H11V21H10zM13,20H14V21H13zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM21,20H22V21H21zM23,20H24V21H23zM27,20H28V21H27zM31,20H32V21H31zM8,21H9V22H8zM9,21H10V22H9zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM17,21H18V22H17zM18,21H19V22H18zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM25,21H26V22H25zM26,21H27V22H26zM27,21H28V22H27zM29,21H30V22H29zM32,21H33V22H32zM4,22H5V23H4zM7,22H8V23H7zM8,22H9V23H8zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM16,22H17V23H16zM18,22H19V23H18zM19,22H20V23H19zM20,22H21V23H20zM22,22H23V23H22zM25,22H26V23H25zM28,22H29V23H28zM31,22H32V23H31zM32,22H33V23H32zM6,23H7V24H6zM11,23H12V24H11zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM18,23H19V24H18zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM24,23H25V24H24zM25,23H26V24H25zM31,23H32V24H31zM32,23H33V24H32zM4,24H5V25H4zM6,24H7V25H6zM9,24H10V25H9zM10,24H11V25H10zM13,24H14V25H13zM15,24H16V25H15zM16,24H17V25H16zM19,24H20V25H19zM23,24H24V25H23zM24,24H25V25H24zM25,24H26V25H25zM26,24H27V25H26zM27,24H28V25H27zM28,24H29V25H28zM30,24H31V25H30zM12,25H13V26H12zM13,25H14V26H13zM18,25H19V26H18zM19,25H20V26H19zM21,25H22V26H21zM23,25H24V26H23zM24,25H25V26H24zM28,25H29V26H28zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM13,26H14V27H13zM14,26H15V27H14zM20,26H21V27H20zM24,26H25V27H24zM26,26H27V27H26zM28,26H29V27H28zM31,26H32V27H31zM4,27H5V28H4zM10,27H11V28H10zM12,27H13V28H12zM14,27H15V28H14zM15,27H16V28H15zM16,27H17V28H16zM18,27H19V28H18zM19,27H20V28H19zM24,27H25V28H24zM28,27H29V28H28zM29,27H30V28H29zM30,27H31V28H30zM4,28H5V29H4zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM10,28H11V29H10zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM24,28H25V29H24zM25,28H26V29H25zM26,28H27V29H26zM27,28H28V29H27zM28,28H29V29H28zM31,28H32V29H31zM4,29H5V30H4zM6,29H7V30H6zM7,29H8V30H7zM8,29H9V30H8zM10,29H11V30H10zM12,29H13V30H12zM13,29H14V30H13zM17,29H18V30H17zM19,29H20V30H19zM26,29H27V30H26zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM32,29H33V30H32zM4,30H5V31H4zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM10,30H11V31H10zM15,30H16V31H15zM18,30H19V31H18zM19,30H20V31H19zM20,30H21V31H20zM24,30H25V31H24zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM32,30H33V31H32zM4,31H5V32H4zM10,31H11V32H10zM13,31H14V32H13zM16,31H17V32H16zM18,31H19V32H18zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM28,31H29V32H28zM31,31H32V32H31zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM9,32H10V33H9zM10,32H11V33H10zM12,32H13V33H12zM14,32H15V33H14zM17,32H18V33H17zM18,32H19V33H18zM19,32H20V33H19zM22,32H23V33H22zM24,32H25V33H24zM25,32H26V33H25zM26,32H27V33H26zM28,32H29V33H28zM31,32H32V33H31z"/></svg>
+    <span>Pindai &rarr; buka</span>
+  </div>
+</div>
+<nav class="toc">
+  <h2>Isi naskah</h2>
+  <ol>
+    <li><a href="#siap">Persiapan sebelum masuk</a> <span class="w">&mdash; 5 menit sebelum maju</span></li>
+    <li><a href="#buka">Pembukaan</a> <span class="w">&mdash; 1 menit</span></li>
+    <li><a href="#apa">Aplikasinya apa, secara keseluruhan</a> <span class="w">&mdash; 3 menit</span></li>
+    <li><a href="#demo">Demo langsung</a> <span class="w">&mdash; 6 menit</span></li>
+    <li><a href="#pakai">Cara pakai sehari-hari</a> <span class="w">&mdash; 1,5 menit</span></li>
+    <li><a href="#orang">Kalau orang lain mau memakai</a> <span class="w">&mdash; 1,5 menit</span></li>
+    <li><a href="#tutup">Penutup</a> <span class="w">&mdash; 1 menit</span></li>
+    <li><a href="#lampiran">Lampiran: angka, tanya jawab, perintah, checklist</a></li>
+  </ol>
+</nav>
+
+
+<div class="catatan">
+  <strong>Cara memakai naskah ini.</strong> Semua yang ada di kotak biru <em>Ucapkan</em> ditulis apa adanya &mdash; boleh dibaca, boleh diubah sedikit supaya terdengar seperti kamu sendiri. Yang ada di kotak <em>Lakukan</em> adalah gerakan tangan dan klik, jangan diucapkan. Kotak kuning adalah kalimat cadangan kalau lupa. Jangan menghafal semuanya; hafalkan urutan dan empat angka di <a href="#lampiran">Lampiran A</a>.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="siap"><span class="no">1</span>Persiapan sebelum masuk<span class="menit">5 menit sebelum maju</span></h2>
+
+<p>Semua langkah memakai situs yang sudah online, jadi tidak ada server yang perlu dinyalakan. Yang perlu disiapkan ada delapan, dan satu di antaranya paling sering terlewat.</p>
+
+<ol>
+  <li>Buka jendela <strong>penyamaran</strong>: <span class="klik">Ctrl</span> + <span class="klik">Shift</span> + <span class="klik">N</span> di Chrome, <span class="klik">Ctrl</span> + <span class="klik">Shift</span> + <span class="klik">P</span> di Edge atau Firefox. Ini bukan soal privasi &mdash; alasannya ada di catatan di bawah.</li>
+  <li>Di jendela itu, buka <code>https://studys.ghothys.my.id/</code>. Halaman harus benar-benar kosong: belum ada sesi, belum ada responden.</li>
+  <li>Tekan <span class="klik">Ctrl</span> + <span class="klik">Shift</span> + <span class="klik">R</span> sekali. Service worker menyimpan versi lama, jadi paksa ambil yang terbaru.</li>
+  <li>Perbesar tampilan peramban ke 110&ndash;125% (<span class="klik">Ctrl</span> + <span class="klik">+</span>). Di proyektor, ukuran bawaan biasanya terlalu kecil untuk dilihat dari baris belakang.</li>
+  <li>Buka tab kedua: <code>https://studys.ghothys.my.id/?demo=1&amp;kenal=0#analisis</code>. Pastikan muncul <strong>3 cluster</strong>, <strong>0,36</strong>, <strong>5 iterasi</strong>, <strong>162</strong>. Kalau angkanya beda, jangan maju &mdash; ada yang salah.</li>
+  <li>Siapkan HP di tangan dan buka tautan yang sama di sana. Dipakai di bagian 6 untuk menunjukkan pemasangan ke layar utama.</li>
+  <li>Matikan notifikasi: mode fokus Windows (<span class="klik">Win</span> + <span class="klik">A</span> &rarr; Focus assist &rarr; Alarms only).</li>
+  <li>Kalau mau menunjukkan uji unit, siapkan terminal lokal di folder proyek dengan <code>node --test tests/kmeans.test.mjs</code> di riwayat. Ini opsional &mdash; situs online tidak punya terminal.</li>
+</ol>
+
+<div class="catatan">
+  <strong>Kenapa jendela penyamaran.</strong> Situs ini menyimpan data di peramban, dan penyimpanannya menempel pada alamat. Kalau kamu sudah pernah membuka <code>studys.ghothys.my.id</code> untuk mencatat sesimu sendiri, data itu akan ikut muncul saat presentasi &mdash; dan langkah pertama yang seharusnya menunjukkan dasbor kosong jadi tidak jujur. Jendela penyamaran punya penyimpanan kosong sendiri, dan setelah ditutup tidak meninggalkan apa pun. Data aslimu di jendela biasa tetap utuh.
+</div>
+
+<div class="kutip">
+  Kalau internet mati di tengah presentasi: jangan tutup tab, jangan refresh. Halaman yang sudah terbuka tetap jalan penuh karena seluruh berkasnya sudah disimpan service worker. Aplikasi ini memang tidak butuh jaringan setelah terbuka sekali.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="buka"><span class="no">2</span>Pembukaan<span class="menit">1 menit</span></h2>
+
+<div class="ucap">
+  <p>Selamat pagi, Bapak/Ibu <em>[nama dosen]</em>, dan teman-teman. Kami dari Kelompok 8. Saya <em>[nama kamu]</em>, dan hari ini saya akan menunjukkan <em>StudyTrack</em> &mdash; aplikasi yang kami buat untuk tugas besar Rekayasa Perangkat Lunak.</p>
+  <p>Supaya jelas sejak awal: StudyTrack mencatat kebiasaan belajar harian, lalu mengelompokkannya dengan <em>K-Means</em> supaya mahasiswa tahu pola belajarnya sendiri. Bukan cuma merasa &ldquo;rajin&rdquo; atau &ldquo;malas&rdquo; &mdash; tapi tahu angkanya di mana.</p>
+  <p>Saya pakai 14 menit. Tiga menit pertama saya pakai untuk menjelaskan aplikasinya secara keseluruhan, enam menit demo langsung di layar, sisanya cara pakai dan cara orang lain bisa memakainya. Kalau ada yang mau ditanyakan di tengah, silakan potong saja.</p>
+</div>
+
+<div class="catatan">
+  Sebut nama dosen dengan benar. Kalau lupa, cukup &ldquo;Bapak/Ibu dosen pengampu&rdquo;. Jangan menyebut nama anggota lain satu per satu di pembukaan &mdash; simpan untuk penutup, kalau memang diminta.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="apa"><span class="no">3</span>Aplikasinya apa, secara keseluruhan<span class="menit">3 menit</span></h2>
+
+<h3>3.1 &nbsp;Masalahnya</h3>
+
+<div class="ucap">
+  <p>Mahasiswa itu sulit menilai kebiasaan belajarnya sendiri. Yang biasanya diingat cuma dua label: rajin atau malas. Padahal kebiasaan belajar itu terdiri dari beberapa hal yang saling mempengaruhi &mdash; berapa lama belajar, berapa hari dalam sepekan, cukup tidur atau tidak, tugas selesai atau menumpuk, seberapa sering pegang HP saat belajar, dan apakah ada inisiatif belajar sendiri di luar kelas.</p>
+  <p>Enam hal itu tidak bisa ditebak dari perasaan. Harus dicatat, lalu dihitung.</p>
+</div>
+
+<h3>3.2 &nbsp;Solusinya: lima tab</h3>
+
+<p>Sebutkan sambil menunjuk tab di bagian bawah layar. Jangan buru-buru &mdash; ini peta seluruh aplikasi.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:110px">Tab</th><th>Isinya</th><th style="width:150px">Untuk apa</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Dasbor</strong></td><td>Ring target harian, jam belajar pekan ini, jumlah sesi, hari aktif, rata-rata fokus, grafik tujuh hari, catatan Nora, posisi cluster</td><td>Melihat keadaan sekilas</td></tr>
+    <tr><td><strong>Jurnal</strong></td><td>Formulir catat sesi, riwayat dengan filter 7 hari / 30 hari / semua, sunting, hapus, ulangi sesi</td><td>Memasukkan data harian</td></tr>
+    <tr><td><strong>Analisis</strong></td><td>Tombol k = 2 sampai 5, scatter plot, profil tiap cluster, radar, grafik elbow, posisi kamu</td><td>Inti Data Sains</td></tr>
+    <tr><td><strong>Dataset</strong></td><td>Tabel 90 responden, pencarian, filter prodi, urut kolom, impor CSV, ekspor CSV, reset</td><td>Data pembanding</td></tr>
+    <tr><td><strong>Laporan</strong></td><td>Rekap pekan, proyeksi regresi linear, ringkasan cluster, cetak/PDF, ekspor CSV dan JSON</td><td>Bukti untuk dibawa keluar</td></tr>
+  </tbody>
+</table>
+
+<div class="ucap">
+  <p>Lima tab ini mengikuti alur pemakaian yang wajar: catat di Jurnal, lihat ringkasannya di Dasbor, hitung polanya di Analisis, bandingkan dengan responden lain di Dataset, lalu bawa hasilnya keluar lewat Laporan.</p>
+</div>
+
+<h3>3.3 &nbsp;Enam variabel yang diukur</h3>
+
+<div class="ucap">
+  <p>Setiap sesi belajar yang dicatat diubah jadi enam angka. Durasi belajar dalam jam per hari, frekuensi dalam hari per minggu, durasi tidur, jumlah tugas yang selesai, penggunaan HP saat belajar, dan jumlah sesi belajar mandiri.</p>
+  <p>Lima variabel arahnya positif &mdash; makin tinggi makin baik. Satu variabel arahnya negatif, yaitu HP: makin lama main HP saat belajar, makin buruk. Ini penting, karena kalau semua variabel dianggap positif, hasil pengelompokannya jadi ngawur.</p>
+</div>
+
+<h3>3.4 &nbsp;K-Means dan hasilnya</h3>
+
+<div class="ucap">
+  <p>Keenam variabel itu satuannya beda &mdash; ada jam, ada hari, ada jumlah. Jadi saya standarkan dulu dengan <em>z-score</em>, supaya semuanya sebanding. Setelah itu baru dijalankan <em>K-Means</em>.</p>
+  <p>K-Means bekerja sederhana: tentukan jumlah kelompok, taruh titik pusat, masukkan tiap responden ke pusat terdekat, hitung ulang pusatnya, ulangi sampai tidak bergeser lagi. Saya tulis sendiri mesinnya dalam JavaScript, tidak pakai pustaka, supaya bisa saya pertanggungjawabkan baris per baris.</p>
+  <p>Hasilnya pada 90 responden: tiga kelompok, <em>silhouette</em> 0,355, SSE 162, dan berhenti sendiri di iterasi kelima.</p>
+</div>
+
+<div class="angka">
+  <div><b>90</b><span>responden</span></div>
+  <div><b>6</b><span>variabel</span></div>
+  <div><b>3</b><span>cluster</span></div>
+  <div><b>0,355</b><span>silhouette</span></div>
+</div>
+
+<div class="ucap">
+  <p>Tiga kelompoknya jadi seperti ini. Kebiasaan Tinggi 30 orang, 33 persen &mdash; belajar 4,7 jam sehari, tidur 7,4 jam, HP 1,1 jam. Kebiasaan Sedang 28 orang, 31 persen. Perlu Ditingkatkan 32 orang, 36 persen &mdash; belajar 1,4 jam, tidur 5,7 jam, HP 4,1 jam.</p>
+  <p>Perhatikan polanya: yang belajarnya paling sebentar justru yang paling lama pegang HP dan paling kurang tidur. Itu bukan kebetulan, itu yang ditangkap algoritmanya.</p>
+</div>
+
+<div class="awas">
+  &ldquo;Aplikasi ini pakai AI&rdquo; &mdash; jangan. Yang dipakai K-Means, itu <em>unsupervised learning</em> biasa, bukan model bahasa. Dosen akan langsung mengejar kalau disebut AI.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="demo"><span class="no">4</span>Demo langsung<span class="menit">6 menit</span></h2>
+
+<p>Urutannya disusun supaya tiap langkah memperlihatkan satu hal berbeda. Jangan melompat &mdash; langkah pertama sengaja menunjukkan aplikasi kosong.</p>
+
+<div class="langkah">
+  <div class="nomor">1</div>
+  <div class="isi">
+    <h3>Buka aplikasi dalam keadaan kosong<span class="detik">20 detik</span></h3>
+    <p class="aksi">Pindah ke tab pertama: <span class="klik">https://studys.ghothys.my.id/</span></p>
+    <div class="ucap">
+      <p>Saya mulai dari alamat aslinya, tanpa tambahan apa pun. Dan saya buka di jendela penyamaran, supaya yang tampil benar-benar kosong &mdash; bukan data saya sendiri yang mungkin sudah ada dari pemakaian sebelumnya.</p>
+      <p>Perhatikan dasbornya kosong. Tidak ada sesi, tidak ada responden. Ini disengaja. Aplikasi ini tidak menanam data contoh di dalam kode, supaya siapa pun yang membukanya memakai datanya sendiri.</p>
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">2</div>
+  <div class="isi">
+    <h3>Tur perkenalan tiga langkah<span class="detik">20 detik</span></h3>
+    <p class="aksi">Klik <span class="klik">Lanjut</span> dua kali, lalu <span class="klik">Mulai</span>.</p>
+    <div class="ucap">
+      <p>Saat pertama dibuka, muncul tur tiga langkah: catat sesi, mesin membaca pola, lalu dapat saran. Bisa dilewati, dan tidak muncul lagi setelah selesai.</p>
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">3</div>
+  <div class="isi">
+    <h3>Catat satu sesi belajar<span class="detik">60 detik</span></h3>
+    <p class="aksi">Tab <span class="klik">Jurnal</span> &rarr; isi: mata kuliah <span class="klik">Statistika</span>, jenis <span class="klik">Mandiri</span>, durasi <span class="klik">60 mnt</span>, fokus 4, HP <span class="klik">30</span>, tugas <span class="klik">1</span>, tidur <span class="klik">7</span> &rarr; <span class="klik">Simpan sesi</span>.</p>
+    <div class="ucap">
+      <p>Ini formulir pencatatan. Tanggal sudah terisi hari ini. Mata kuliah bebas, jenisnya tiga pilihan &mdash; mandiri, kelompok, atau kelas. Durasi ada tombol cepat 30, 45, 60, 90 menit, jadi tidak perlu mengetik.</p>
+      <p>Fokus satu sampai lima, ini penilaian sendiri. Lalu berapa menit pegang HP saat belajar, berapa tugas yang selesai, dan tidur malam sebelumnya berapa jam.</p>
+      <p>Delapan isian, sekitar dua puluh detik. Ini yang membuat aplikasinya mungkin dipakai &mdash; kalau formulirnya panjang, orang berhenti mencatat di hari ketiga.</p>
+    </div>
+    <p class="aksi">Tunjukkan kartu sesi yang baru muncul di riwayat, lalu klik ikon <span class="klik">ulang</span> di kartu itu.</p>
+    <div class="ucap">
+      <p>Setiap sesi bisa diulang, disunting, atau dihapus. Tombol ulang menyalin sesi kemarin &mdash; karena kebiasaan belajar biasanya mirip dari hari ke hari.</p>
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">4</div>
+  <div class="isi">
+    <h3>Isi data contoh untuk demo<span class="detik">30 detik</span></h3>
+    <p class="aksi">Tab <span class="klik">Dasbor</span> &rarr; <span class="klik">Isi contoh data</span> &rarr; lalu <span class="klik">Muat dataset contoh</span>.</p>
+    <div class="ucap">
+      <p>Satu sesi belum cukup untuk menghitung apa pun. Jadi saya isi 14 hari contoh, lalu memuat dataset 90 responden. Dataset ini sintetis &mdash; dibangkitkan dari tiga arketipe kebiasaan dengan derau normal, dan saya sebut terus terang di laporan bahwa ini bukan data survei asli.</p>
+    </div>
+    <div class="catatan">
+      Kalau waktu mepet, langkah 3 dan 4 bisa digabung: langsung buka <code>?demo=1&amp;kenal=0</code> yang mengisi keduanya sekaligus. Tapi jangan hilangkan langkah 1 &mdash; menunjukkan keadaan kosong itu yang membuktikan tidak ada data tersembunyi.
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">5</div>
+  <div class="isi">
+    <h3>Dasbor<span class="detik">45 detik</span></h3>
+    <p class="aksi">Tetap di <span class="klik">Dasbor</span>. Tunjuk kartu atas, lalu empat kotak angka, lalu grafik batang, lalu &ldquo;Catatan Nora&rdquo;.</p>
+    <div class="ucap">
+      <p>Dasbor menjawab satu pertanyaan: pekan ini bagaimana. Di atas ada ring target harian &mdash; berapa persen target hari ini sudah tercapai. Di bawahnya jam belajar pekan ini, jumlah sesi, hari aktif dari tujuh, dan rata-rata fokus.</p>
+      <p>Grafik batangnya menit belajar per hari, batang terakhir berwarna beda karena itu hari ini. Lalu ada Catatan Nora &mdash; ini bukan grafik, ini kalimat. Nora membaca tiga hal: runtutan hari mencatat, tidur yang kurang, HP yang berlebih, atau posisi cluster. Satu kalimat, bukan daftar panjang.</p>
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">6</div>
+  <div class="isi">
+    <h3>Analisis K-Means &mdash; inti presentasi<span class="detik">90 detik</span></h3>
+    <p class="aksi">Tab <span class="klik">Analisis</span>. Diam sebentar, biarkan grafik tumbuh. Lalu tunjuk empat angka berurutan: cluster, silhouette, iterasi, SSE.</p>
+    <div class="ucap">
+      <p>Ini bagian utamanya. Empat angka di atas: tiga cluster, silhouette 0,36, lima iterasi, SSE 162.</p>
+      <p>Silhouette mengukur seberapa rapi kelompoknya terpisah. Rentangnya minus satu sampai satu. Di atas 0,25 sudah dianggap cukup, dan kita di 0,355 &mdash; di layar dibulatkan jadi 0,36. Artinya anggotanya memang lebih mirip sesama kelompok daripada dengan kelompok lain.</p>
+      <p>SSE mengukur kerapatan di dalam kelompok. 162 itu jumlah kuadrat jarak semua titik ke pusat kelompoknya. Makin kecil makin rapat. Dan iterasi berhenti di angka lima karena pergeseran titik pusat sudah di bawah ambang 0,000001 &mdash; jadi algoritmanya berhenti sendiri, bukan saya batasi.</p>
+    </div>
+    <p class="aksi">Gulir ke bawah: scatter plot &rarr; profil tiap cluster &rarr; radar &rarr; grafik elbow.</p>
+    <div class="ucap">
+      <p>Scatter plot ini tiap titik satu responden. Sumbu mendatar durasi belajar, sumbu tegak frekuensi. Warnanya mengikuti cluster, jadi langsung kelihatan tiga gerombolan. Titik merah muda besar itu posisi saya pekan ini.</p>
+      <p>Di bawahnya profil tiap cluster &mdash; enam batang untuk enam variabel. Ini yang membuat hasil K-Means bisa dibaca orang biasa: bukan cuma &ldquo;cluster 0, cluster 1, cluster 2&rdquo;, tapi diberi nama menurut skor gabungannya. HP masuk sebagai bobot negatif, jadi kelompok yang banyak pegang HP tidak mungkin dapat nama Kebiasaan Tinggi.</p>
+      <p>Radar ini membandingkan ketiga profil sekaligus. Bentuknya makin lebar makin baik, kecuali di sumbu HP yang arahnya terbalik.</p>
+      <p>Dan grafik elbow di paling bawah &mdash; ini alasan kenapa k sama dengan tiga. SSE turun tajam sampai k tiga, lalu melandai. Kalau dipaksa terus turun, kelompoknya jadi terlalu banyak dan tidak lagi bermakna.</p>
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">7</div>
+  <div class="isi">
+    <h3>Ganti k jadi 4, lalu kembalikan ke 3<span class="detik">30 detik</span></h3>
+    <p class="aksi">Klik chip <span class="klik">k = 4</span>. Tunggu grafik berubah. Lalu klik <span class="klik">k = 3</span> lagi.</p>
+    <div class="ucap">
+      <p>Saya ganti jumlah cluster jadi empat. Semua angka berubah &mdash; silhouette, SSE, jumlah anggota, warna, radar, elbow. Tidak ada satu pun angka yang saya tulis manual di HTML. Kalau angkanya mati, di sini akan kelihatan.</p>
+      <p>Saya kembalikan ke tiga supaya cocok dengan yang tertulis di laporan.</p>
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">8</div>
+  <div class="isi">
+    <h3>Dataset dan validasi impor<span class="detik">30 detik</span></h3>
+    <p class="aksi">Tab <span class="klik">Dataset</span> &rarr; ketik <span class="klik">sains</span> di kotak cari &rarr; ganti filter prodi &rarr; klik judul kolom <span class="klik">Durasi</span> dua kali.</p>
+    <div class="ucap">
+      <p>Dataset berisi 90 baris, enam kolom variabel. Bisa dicari, difilter per program studi, dan diurutkan dengan klik judul kolom &mdash; sekali untuk menaik, sekali lagi untuk menurun.</p>
+      <p>Impor CSV memeriksa enam kolom wajib dan minimal sepuluh baris. Kalau kurang, berkasnya ditolak dengan pesan yang jelas. Saya sengaja tidak membiarkannya diterima lalu error di tengah jalan.</p>
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">9</div>
+  <div class="isi">
+    <h3>Laporan dan ekspor<span class="detik">30 detik</span></h3>
+    <p class="aksi">Tab <span class="klik">Laporan</span> &rarr; tunjuk grafik garis dan angka proyeksi &rarr; sebut tombol ekspor tanpa diklik semua.</p>
+    <div class="ucap">
+      <p>Tab Laporan merangkum semuanya jadi satu halaman. Grafik garis ini menit belajar per pekan, dan di bawahnya ada proyeksi pekan depan pakai regresi linear kuadrat terkecil, lengkap dengan R&sup2; supaya kelihatan seberapa bisa dipercaya.</p>
+      <p>Dari sini hasilnya bisa dibawa keluar: cetak jadi PDF, ekspor sesi ke CSV, ekspor dataset ke CSV, atau cadangan penuh dalam JSON. Yang JSON ini yang dipakai kalau mau pindah perangkat.</p>
+    </div>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">10</div>
+  <div class="isi">
+    <h3>Bukti: uji unit<span class="detik">30 detik &middot; opsional</span></h3>
+    <p class="aksi">Pindah ke jendela VS Code atau terminal lokal. Tekan panah atas, <span class="klik">Enter</span> pada <code>node --test tests/kmeans.test.mjs</code>.</p>
+    <div class="ucap">
+      <p>Situsnya statis, jadi tidak ada terminal di dalamnya. Tapi mesin K-Means-nya saya pisahkan dari tampilan, jadi bisa saya uji di laptop tanpa peramban. Delapan uji, semuanya lulus.</p>
+      <p>Yang diuji bukan cuma &ldquo;jalannya tidak error&rdquo;. Ada uji determinisme &mdash; bibit sama harus menghasilkan label dan SSE yang persis sama. Ada uji standardisasi &mdash; rata-rata harus nol, simpangan baku harus satu. Dan ada uji regresi pada data garis lurus, harus tepat.</p>
+    </div>
+    <div class="catatan">
+      Kalau waktu mepet, langkah ini yang pertama dipotong &mdash; jangan memotong langkah 6 dan 7. Kalau tetap ingin menyebutnya tanpa membuka terminal, cukup satu kalimat: &ldquo;mesinnya punya delapan uji unit, semuanya lulus, dan hasilnya deterministik.&rdquo;
+    </div>
+  </div>
+</div>
+
+<div class="kutip">
+  Kalau tautannya tiba-tiba tidak bisa dibuka &mdash; wifi ruangan mati, kuota habis, atau server hosting sedang bermasalah: halaman yang sudah terbuka tetap jalan penuh. Jangan refresh, jangan tutup tab. Kalau terpaksa menutup, buka berkas <code>index.html</code> dari folder proyek lewat <span class="klik">Ctrl</span> + <span class="klik">O</span>; isinya sama persis dan tetap jalan tanpa jaringan.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="pakai"><span class="no">5</span>Cara pakai sehari-hari<span class="menit">1,5 menit</span></h2>
+
+<p>Bagian ini menjawab &ldquo;kalau saya pakai sendiri, alurnya bagaimana&rdquo;. Ucapkan sebagai kebiasaan, bukan sebagai daftar fitur.</p>
+
+<div class="ucap">
+  <p>Kalau dipakai sendiri, ritmenya sederhana dan cuma butuh tiga waktu dalam sehari.</p>
+  <p><em>Pertama, setelah selesai belajar.</em> Buka Jurnal, isi delapan kolom, simpan. Dua puluh detik. Yang penting dicatat jujur, terutama menit pegang HP &mdash; itu variabel yang paling sering dibohongi, dan justru yang paling menentukan hasil.</p>
+  <p><em>Kedua, sebelum tidur.</em> Buka Dasbor sebentar. Lihat ring target hari ini sudah berapa persen, dan baca satu kalimat Catatan Nora. Tidak perlu melakukan apa-apa &mdash; ini cuma umpan balik.</p>
+  <p><em>Ketiga, akhir pekan.</em> Buka tab Analisis. Lihat posisi saya masuk kelompok mana, lalu lihat batang mana yang paling pendek dibanding rata-rata kelompok saya. Pilih satu variabel saja untuk diperbaiki pekan depan. Kalau semuanya dikejar sekaligus, biasanya tidak ada yang berubah.</p>
+  <p>Satu aturan penting: analisisnya baru berarti setelah tujuh hari data. Di bawah itu, vektor fiturnya masih terlalu tipis dan hasilnya bisa berubah hanya karena satu sesi.</p>
+  <p>Kalau perlu dilaporkan ke pembimbing akademik, buka Laporan lalu cetak jadi PDF. Isinya rekap pekan, proyeksi, dan ringkasan cluster &mdash; cukup untuk satu halaman.</p>
+</div>
+
+<div class="catatan">
+  Kalau dosen bertanya &ldquo;ini dipakai berapa lama sampai hasilnya kelihatan&rdquo;, jawab: tujuh hari untuk analisis pertama, tiga sampai empat pekan untuk melihat perubahan tren di grafik proyeksi.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="orang"><span class="no">6</span>Kalau orang lain mau memakai<span class="menit">1,5 menit</span></h2>
+
+<div class="ucap">
+  <p>Saya sendiri mempresentasikan ini langsung dari situsnya, bukan dari laptop lewat server lokal. Jadi pertanyaan &ldquo;kalau orang lain mau memakai, bagaimana&rdquo; jawabannya sederhana: sama seperti yang saya lakukan sekarang. Ada empat jalur, dari yang paling gampang sampai yang paling mandiri.</p>
+</div>
+
+<div class="jalur">
+  <h3>A. Buka tautannya saja</h3>
+  <p class="siapa">Paling mudah &mdash; tanpa memasang apa pun</p>
+  <ol>
+    <li>Buka <code>https://studys.ghothys.my.id/</code> di peramban apa pun, di laptop atau HP.</li>
+    <li>Langsung bisa dipakai. Tidak ada pendaftaran, tidak ada akun, tidak ada verifikasi email.</li>
+    <li>Data tersimpan di peramban masing-masing pengguna, jadi dua orang yang membuka tautan yang sama tidak saling melihat data.</li>
+  </ol>
+  <div class="ucap">
+    <p>Ini jalur yang saya pakai sekarang, dan yang saya sarankan untuk teman-teman: cukup buka tautannya. Tidak perlu memasang apa pun, tidak perlu daftar. Dan karena datanya disimpan di peramban masing-masing, data saya tidak bercampur dengan data orang lain.</p>
+  </div>
+</div>
+
+<div class="jalur">
+  <h3>B. Pasang seperti aplikasi di HP</h3>
+  <p class="siapa">Untuk pemakaian harian &mdash; bisa dibuka tanpa internet</p>
+  <ol>
+    <li>Buka tautannya di Chrome (Android) atau Safari (iPhone).</li>
+    <li>Menu <span class="klik">&#8942;</span> &rarr; <strong>Tambahkan ke layar utama</strong> / <em>Add to Home Screen</em>.</li>
+    <li>Ikon StudyTrack muncul di layar utama. Dibuka seperti aplikasi biasa, tanpa address bar.</li>
+    <li>Setelah dibuka sekali, aplikasi tetap jalan tanpa internet &mdash; ada <em>service worker</em> yang menyimpan berkasnya.</li>
+  </ol>
+  <div class="ucap">
+    <p>StudyTrack juga bisa dipasang di layar utama HP. Setelah dipasang, aplikasinya jalan tanpa internet, karena seluruh berkasnya disimpan di perangkat oleh service worker. Ini yang membuatnya praktis untuk dicatat tiap hari &mdash; tidak perlu sinyal, tidak perlu kuota.</p>
+  </div>
+</div>
+
+<div class="jalur">
+  <h3>C. Jalankan sendiri di komputer</h3>
+  <p class="siapa">Untuk yang mau melihat kodenya</p>
+  <ol>
+    <li>Unduh folder proyek (atau <code>git clone https://github.com/whitefoxrakka-cloud/studytrack-ssd30.git</code>).</li>
+    <li>Cara tercepat: klik dua kali <code>index.html</code>. Semua fitur jalan dari <code>file://</code>.</li>
+    <li>Kalau ingin <em>service worker</em>-nya ikut aktif: buka terminal di folder itu, jalankan <code>python -m http.server 8000</code>, lalu buka <code>http://localhost:8000</code>.</li>
+    <li>Tidak ada <code>npm install</code>, tidak ada build, tidak ada dependensi. Cukup Python atau apa pun yang bisa menyajikan berkas statis.</li>
+  </ol>
+  <div class="ucap">
+    <p>Kalau mau menjalankan sendiri, tidak ada proses instalasi. Tidak ada npm install, tidak ada build. Cukup klik dua kali index.html, atau jalankan server statis sederhana supaya service worker-nya ikut aktif.</p>
+  </div>
+</div>
+
+<div class="jalur">
+  <h3>D. Pasang sebagai situs sendiri</h3>
+  <p class="siapa">Untuk yang mau punya alamat sendiri</p>
+  <ol>
+    <li><em>Fork</em> repositori di GitHub, lalu aktifkan <strong>Settings &rarr; Pages &rarr; Deploy from branch &rarr; main / root</strong>.</li>
+    <li>Atau, tanpa GitHub: buka Netlify Drop atau Cloudflare Pages, tarik foldernya ke jendela unggah. Selesai dalam satu menit.</li>
+    <li>Semua jalur gratis untuk situs statis. Tidak ada basis data yang perlu disiapkan, tidak ada server yang perlu dijaga tetap hidup.</li>
+  </ol>
+  <div class="ucap">
+    <p>Kalau mau punya alamat sendiri, cukup fork repositorinya lalu nyalakan GitHub Pages. Atau tarik foldernya ke Netlify Drop. Selesai satu menit, dan gratis, karena ini situs statis &mdash; tidak ada server yang harus dijaga hidup.</p>
+  </div>
+</div>
+
+<h3>6.1 &nbsp;Kalau mau memakai data survei asli</h3>
+
+<div class="ucap">
+  <p>Data 90 responden yang ada sekarang sintetis. Untuk memakai data asli, alurnya begini: kumpulkan lewat Google Forms dengan pertanyaan sesuai enam variabel, ekspor ke CSV, lalu impor lewat tab Dataset. Minimal sepuluh baris, dan nama kolomnya harus sama: durasi, frekuensi, tidur, tugas, hp, mandiri. Setelah diimpor, jalankan ulang analisis &mdash; semua grafik dan profil cluster ikut berubah.</p>
+  <p>Kolom prodi dan angkatan opsional, tapi kalau diisi, filter per program studi di tab Dataset jadi berfungsi.</p>
+</div>
+
+<h3>6.2 &nbsp;Soal privasi &mdash; sebut ini sebelum ditanya</h3>
+
+<div class="ucap">
+  <p>Satu hal yang perlu saya tegaskan: tidak ada data yang dikirim ke mana pun. Tidak ada server, tidak ada panggilan ke API luar, tidak ada pelacak. Semua tersimpan di <em>localStorage</em> peramban. Konsekuensinya dua: data hilang kalau cache peramban dibersihkan, dan data tidak pindah sendiri kalau ganti perangkat. Karena itu ada tombol cadangan JSON &mdash; itu satu-satunya cara memindahkan data.</p>
+</div>
+
+<div class="awas">
+  Jangan bilang &ldquo;datanya aman&rdquo;. Yang benar: datanya tidak keluar dari perangkat. Dua hal berbeda &mdash; yang pertama klaim keamanan, yang kedua fakta arsitektur.
+</div>
+
+<h3>6.3 &nbsp;Menyebar ke kelas &mdash; empat langkah</h3>
+
+<p>Ini yang dilakukan setelah presentasi selesai, atau sambil menunggu giliran. Sebaiknya ditunjukkan langsung di depan layar, bukan cuma diucapkan.</p>
+
+<ol>
+  <li>Kirim satu baris di grup: <code>https://studys.ghothys.my.id/</code> &mdash; <strong>tanpa</strong> <code>?demo=1</code> di belakangnya.</li>
+  <li>Minta teman membuka di HP. Kalau malas mengetik, minta mereka memindai QR di halaman pertama naskah ini.</li>
+  <li>Untuk yang mau pakai harian: menu peramban &rarr; <strong>Tambahkan ke layar utama</strong>. Setelah itu jalan tanpa internet.</li>
+  <li>Sebutkan satu hal terakhir: data tiap orang tersimpan di HP masing-masing, jadi tidak saling melihat dan tidak ada yang perlu mendaftar.</li>
+</ol>
+
+<div class="ucap">
+  <p>Satu tautan, tidak perlu daftar, dan data tiap orang terpisah. Kalau mau lihat data contoh dulu, tinggal tambahkan <em>?demo=1</em> di belakang alamatnya.</p>
+</div>
+
+<div class="tempel">
+  <span class="label">Teks siap tempel di grup</span>
+  <p>StudyTrack &mdash; aplikasi analisis kebiasaan belajar (Tugas Besar RPL, Kelompok 8).<br>
+  Buka: https://studys.ghothys.my.id/<br>
+  Catat sesi belajarmu, lihat polanya lewat K-Means, dapat saran yang terukur. Tanpa daftar, bisa dipasang di layar utama HP.</p>
+</div>
+
+<div class="awas">
+  Jangan menyebar tautan yang sudah ber-<code>?demo=1</code>. Temanmu akan mengira aplikasinya memang sudah berisi 90 responden, padahal itu data sintetis &mdash; dan mereka akan bingung saat mencoba menghapusnya satu per satu.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="tutup"><span class="no">7</span>Penutup<span class="menit">1 menit</span></h2>
+
+<div class="ucap">
+  <p>Saya tutup dengan tiga hal.</p>
+  <p><em>Satu</em>, StudyTrack mengubah kebiasaan belajar yang abstrak jadi enam angka yang bisa dihitung. Bukan penilaian diri, bukan perasaan.</p>
+  <p><em>Dua</em>, K-Means-nya saya tulis sendiri dan saya uji. Delapan uji lulus, hasilnya deterministik &mdash; bibit yang sama selalu memberi hasil yang sama, jadi bisa diperiksa ulang kapan saja.</p>
+  <p><em>Tiga</em>, aplikasinya bisa dipakai orang lain hari ini juga. Alamatnya <em>studys.ghothys.my.id</em> &mdash; tautannya saya sebar setelah ini, dan siapa pun bisa langsung membukanya tanpa daftar. Bisa juga dipasang di layar utama HP supaya jalan tanpa internet.</p>
+  <p>Yang masih kurang, saya sebut terus terang: versi ini belum memakai basis data terpusat, jadi datanya belum bisa disinkronkan antar perangkat. Rencana lanjutannya FastAPI dengan SQLite dan scikit-learn, supaya hasil K-Means bisa diuji silang dengan pustaka standar. Tapi seluruh alur bisnis dan komponen Data Sains-nya sudah jalan di versi ini.</p>
+  <p>Terima kasih. Saya siap menerima pertanyaan.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="lampiran"><span class="no">8</span>Lampiran</h2>
+
+<h3>A. Angka yang harus dihafal</h3>
+
+<div class="angka">
+  <div><b>90</b><span>responden dataset</span></div>
+  <div><b>6</b><span>variabel</span></div>
+  <div><b>3</b><span>cluster (k=3)</span></div>
+  <div><b>0,355</b><span>silhouette</span></div>
+  <div><b>162</b><span>SSE</span></div>
+  <div><b>5</b><span>iterasi</span></div>
+  <div><b>8</b><span>uji unit, semua lulus</span></div>
+  <div><b>11</b><span>functional requirement</span></div>
+</div>
+
+<table>
+  <thead><tr><th>Cluster</th><th class="n">Anggota</th><th class="n">Porsi</th><th class="n">Belajar</th><th class="n">Tidur</th><th class="n">HP</th></tr></thead>
+  <tbody>
+    <tr><td>Kebiasaan Tinggi</td><td class="n">30</td><td class="n">33%</td><td class="n">4,7 j/hari</td><td class="n">7,4 j</td><td class="n">1,1 j</td></tr>
+    <tr><td>Kebiasaan Sedang</td><td class="n">28</td><td class="n">31%</td><td class="n">2,6 j/hari</td><td class="n">6,4 j</td><td class="n">2,7 j</td></tr>
+    <tr><td>Perlu Ditingkatkan</td><td class="n">32</td><td class="n">36%</td><td class="n">1,4 j/hari</td><td class="n">5,7 j</td><td class="n">4,1 j</td></tr>
+  </tbody>
+</table>
+
+<h3>B. Sepuluh pertanyaan yang paling mungkin muncul</h3>
+
+<div class="qa">
+  <p class="t">Kenapa K-Means, bukan klasifikasi?</p>
+  <p class="j">Karena tidak ada label. Tidak ada yang bisa memberi tahu lebih dulu mana mahasiswa berkebiasaan tinggi dan mana yang rendah &mdash; labelnya justru yang mau dicari. K-Means mencari kelompok dari kemiripan angkanya sendiri, tanpa diberi jawaban.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Kenapa k = 3, bukan 4 atau 5?</p>
+  <p class="j">Dari grafik elbow: SSE turun tajam sampai k tiga, lalu melandai. Setelah titik itu, tambahan kelompok tidak lagi memberi pemisahan yang sepadan. Tiga juga masih bisa dibaca orang &mdash; tinggi, sedang, perlu ditingkatkan.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Silhouette 0,355 itu bagus atau jelek?</p>
+  <p class="j">Cukup. Di atas 0,25 dianggap ada struktur yang bisa dipercaya, di atas 0,5 baru kuat. 0,355 berarti kelompoknya terpisah, tapi masih ada tumpang tindih di batas &mdash; wajar untuk data kebiasaan manusia yang memang tidak pernah rapi.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Kenapa datanya harus distandarkan dulu?</p>
+  <p class="j">Satuannya beda: jam, hari, jumlah tugas. Tanpa standardisasi, variabel yang angkanya besar &mdash; misalnya menit &mdash; akan mendominasi perhitungan jarak, padahal belum tentu paling penting. z-score membuat semuanya sebanding.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Datanya asli?</p>
+  <p class="j">Tidak. 90 responden itu sintetis, dibangkitkan dari tiga arketipe dengan derau normal dan bibit tetap, supaya aplikasinya bisa didemokan sebelum survei terkumpul. Di laporan saya sebut apa adanya. Untuk data asli, tinggal impor CSV lewat tab Dataset.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Kenapa tidak pakai scikit-learn?</p>
+  <p class="j">Karena versi ini web murni tanpa server, dan saya ingin bisa mempertanggungjawabkan tiap baris algoritmanya saat ditanya. Mesinnya saya pisahkan dari tampilan, jadi nanti bisa diuji silang dengan scikit-learn untuk memastikan hasilnya sama.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Kalau dua orang membuka aplikasinya, datanya tercampur?</p>
+  <p class="j">Tidak. Penyimpanannya di localStorage, yang terpisah per peramban dan per perangkat. Tidak ada server, jadi tidak ada tempat data itu bertemu.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Data saya hilang kalau ganti HP?</p>
+  <p class="j">Iya, karena tidak ada sinkronisasi. Solusinya tombol cadangan JSON di tab Laporan: ekspor di perangkat lama, impor di perangkat baru. Sinkronisasi antar perangkat masuk rencana versi dengan basis data.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Bagian mana yang paling sulit dikerjakan?</p>
+  <p class="j">Menentukan bobot untuk menamai cluster. K-Means cuma memberi nomor 0, 1, 2 &mdash; tidak tahu mana yang terbaik. Saya harus membuat skor gabungan berbobot, dengan HP sebagai bobot negatif, supaya penamaannya tidak sekadar menebak.</p>
+</div>
+
+<div class="qa">
+  <p class="t">Ini bisa dipakai orang lain sekarang?</p>
+  <p class="j">Bisa. Tautannya hidup, bisa dibuka di HP, dan bisa dipasang ke layar utama supaya jalan tanpa internet. Tidak perlu daftar.</p>
+</div>
+
+<h3>C. Perintah yang perlu diingat</h3>
+
+<table>
+  <thead><tr><th style="width:44%">Perintah</th><th>Kegunaan</th></tr></thead>
+  <tbody>
+    <tr><td class="kode">studys.ghothys.my.id</td><td>Alamat yang dipakai saat presentasi dan disebar ke kelas</td></tr>
+    <tr><td class="kode">?demo=1&amp;kenal=0#analisis</td><td>Langsung ke tab Analisis dengan data terisi</td></tr>
+    <tr><td class="kode">?tema=terang</td><td>Tema siang, lebih terbaca di proyektor terang</td></tr>
+    <tr><td class="kode">node --test tests/kmeans.test.mjs</td><td>Menjalankan 8 uji unit mesin K-Means (dari laptop)</td></tr>
+    <tr><td class="kode">python -m http.server 8000</td><td>Server lokal &mdash; hanya kalau demo tanpa internet</td></tr>
+    <tr><td class="kode">node tools/buat-dataset.mjs</td><td>Membangkitkan ulang dataset dari arketipe</td></tr>
+  </tbody>
+</table>
+
+<h3>D. Checklist enam puluh detik sebelum maju</h3>
+
+<ul class="cek">
+  <li>Jendela penyamaran terbuka, <code>studys.ghothys.my.id</code> tampil kosong</li>
+  <li>Tab kedua <code>?demo=1&amp;kenal=0#analisis</code> sudah terbuka, angkanya 3 &middot; 0,36 &middot; 5 &middot; 162</li>
+  <li>HP di tangan, tautan sudah terbuka di sana</li>
+  <li>Zoom peramban 110&ndash;125%, sudah dicoba di proyektor kalau sempat</li>
+  <li>Terminal lokal siap dengan perintah uji di riwayat (opsional)</li>
+  <li>Notifikasi mati, mode fokus menyala</li>
+  <li>Nama dosen pengampu sudah diingat</li>
+  <li>Empat angka sudah dihafal: 3 cluster, 0,355, 162, 5 iterasi</li>
+  <li>Air minum ada di dekat tangan</li>
+</ul>
+
+<h3>E. Kalimat yang menyelamatkan</h3>
+
+<div class="dua-kolom">
+  <div>
+    <h4>Kalau lupa angka</h4>
+    <p class="kecil">&ldquo;Saya tunjukkan langsung di layar saja, supaya tidak salah sebut.&rdquo; &mdash; lalu tunjuk kartu angka di tab Analisis.</p>
+  </div>
+  <div>
+    <h4>Kalau demo gagal</h4>
+    <p class="kecil">&ldquo;Saya pindah ke versi berkas langsung.&rdquo; &mdash; buka <code>index.html</code> dengan <span class="klik">Ctrl</span> + <span class="klik">O</span>. Jangan pernah refresh halaman yang sedang dipresentasikan.</p>
+  </div>
+  <div>
+    <h4>Kalau ditanya alamatnya</h4>
+    <p class="kecil">&ldquo;studys.ghothys.my.id &mdash; bisa dibuka siapa saja, tanpa daftar.&rdquo; Sebut pelan, lalu lanjut.</p>
+  </div>
+  <div>
+    <h4>Kalau lupa urutan demo</h4>
+    <p class="kecil">Kembali ke pola: kosong &rarr; catat &rarr; isi data &rarr; dasbor &rarr; analisis &rarr; ganti k &rarr; dataset &rarr; laporan.</p>
+  </div>
+  <div>
+    <h4>Kalau ditanya hal yang belum dikerjakan</h4>
+    <p class="kecil">&ldquo;Itu belum ada di versi ini. Rencananya masuk tahap berikutnya bersama basis datanya.&rdquo; Jangan mengarang.</p>
+  </div>
+  <div>
+    <h4>Kalau waktu tinggal dua menit</h4>
+    <p class="kecil">Lompat ke langkah 6 dan 7 demo, lalu penutup. Jangan memotong penutup.</p>
+  </div>
+</div>
+
+<p class="kaki">
+  Naskah ini disusun untuk presentasi Tugas Besar Rekayasa Perangkat Lunak (SSD30), Kelompok 8 &mdash; Program Studi Sains Data,
+  Fakultas Sains dan Teknologi, UIN K.H. Abdurrahman Wahid Pekalongan. Seluruh angka di dalamnya diambil dari hasil
+  aktual aplikasi pada dataset bawaan 90 responden, dan dapat diperiksa ulang lewat <code>node --test tests/kmeans.test.mjs</code>.
+</p>
+
+</div>
+</body>
+</html>
