@@ -1,9 +1,13 @@
 /* ==========================================================================
-   musik.js — tombol musik latar ikonik khas tiap situs Ghothys.
+   musik.js — tombol musik latar ikonik khas tiap situs Ghothys + pengatur volume.
    Cara pakai:
      <script src=".../musik.js" data-musik="aset/musik.mp3" data-warna="#7dd3fc"></script>
      Tambahan opsional: data-posisi="kiri" untuk menaruh tombol di kiri bawah.
    - Tombol bulat melayang di kanan bawah, dibuat otomatis oleh naskah ini.
+   - Di sebelahnya ada tombol pengeras suara kecil untuk membuka penggeser
+     volume. Volumenya diingat di localStorage "ghothys-volume" (0–100) dan
+     dipakai bersama oleh semua situs Ghothys, bawaannya 40% supaya tidak
+     terlalu kencang.
    - Musik tidak berbunyi sendiri (peramban melarang); pilihan pengunjung
      diingat di localStorage "ghothys-musik" lalu dinyalakan lagi pada sentuhan
      pertama saat halaman dibuka berikutnya.
@@ -17,9 +21,14 @@
   var warna = (skrip && skrip.getAttribute("data-warna")) || "#7dd3fc";
   var kiri = skrip && skrip.getAttribute("data-posisi") === "kiri";
   var KUNCI = "ghothys-musik";
-  var VOLUME = 0.5;
-  var VOLUME_REDUP = 0.12;
+  var KUNCI_VOL = "ghothys-volume";
+  var VOLUME = 1;
+  var REDUP_RASIO = 0.24;
+  var BAWAAN_VOL = 40;
   var ID = "ghothys-musik-tombol";
+  var ID_VOL = "ghothys-musik-volume";
+  var ID_WADAH = "ghothys-musik-wadah";
+  var ID_POP = "ghothys-musik-pop";
 
   if (document.getElementById(ID)) return;
 
@@ -27,15 +36,20 @@
   var gaya = document.createElement("style");
   gaya.id = ID + "-gaya";
   gaya.textContent =
-    "#" + ID + "{position:fixed;" + (kiri ? "left:14px;right:auto;" : "right:14px;") + "bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;" +
-    "width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);" +
+    "#" + ID_WADAH + "{position:fixed;" + (kiri ? "left:14px;right:auto;" : "right:14px;") + "bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;" +
+    "display:flex;align-items:center;gap:8px}" +
+    "#" + ID + ",#" + ID_VOL + "{position:relative;border-radius:50%;border:1px solid rgba(255,255,255,.22);" +
     "background:rgba(10,12,22,.74);color:#fff;display:flex;align-items:center;justify-content:center;" +
     "cursor:pointer;padding:0;margin:0;box-shadow:0 6px 20px rgba(0,0,0,.38);" +
-    "transition:transform .2s ease,box-shadow .3s ease,border-color .3s ease;" +
+    "transition:transform .2s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease;" +
     "-webkit-tap-highlight-color:transparent;font:inherit;line-height:0}" +
-    "#" + ID + ":hover{transform:scale(1.07)}" +
-    "#" + ID + ":focus-visible{outline:2px solid " + warna + ";outline-offset:3px}" +
+    "#" + ID + "{width:46px;height:46px}" +
+    "#" + ID_VOL + "{width:36px;height:36px}" +
+    "#" + ID + ":hover,#" + ID_VOL + ":hover{transform:scale(1.07)}" +
+    "#" + ID + ":focus-visible,#" + ID_VOL + ":focus-visible{outline:2px solid " + warna + ";outline-offset:3px}" +
     "#" + ID + " svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}" +
+    "#" + ID_VOL + " svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}" +
+    "#" + ID_VOL + "[aria-expanded=\"true\"]{border-color:" + warna + ";color:" + warna + ";box-shadow:0 0 0 1px " + warna + ",0 6px 20px rgba(0,0,0,.4),0 0 16px -4px " + warna + "}" +
     "#" + ID + " .gm-batang{display:none;align-items:flex-end;gap:3px;height:18px}" +
     "#" + ID + " .gm-batang i{display:block;width:3px;border-radius:2px;background:" + warna + ";height:6px;animation:gm-ayun 1s ease-in-out infinite}" +
     "#" + ID + " .gm-batang i:nth-child(2){animation-duration:.78s;animation-delay:-.25s}" +
@@ -46,10 +60,18 @@
     "#" + ID + "::after{content:\"\";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid " + warna + ";opacity:0;pointer-events:none}" +
     "#" + ID + ":not(.gm-nyala)::after{animation:gm-denyut 3s ease-out infinite}" +
     "#" + ID + ".gm-galat::after{animation:none}" +
+    "#" + ID_POP + "{position:absolute;bottom:56px;" + (kiri ? "left:0;" : "right:0;") + "display:flex;align-items:center;gap:8px;" +
+    "padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(10,12,22,.92);" +
+    "box-shadow:0 10px 28px rgba(0,0,0,.5);color:#fff;font:600 11px/1 system-ui,sans-serif}" +
+    "#" + ID_POP + "[hidden]{display:none}" +
+    "#" + ID_POP + " svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:" + warna + ";stroke-width:2;stroke-linecap:round;stroke-linejoin:round}" +
+    "#" + ID_POP + " input[type=range]{width:108px;height:18px;margin:0;accent-color:" + warna + ";cursor:pointer;background:transparent}" +
+    "#" + ID_POP + " b{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:" + warna + "}" +
     "@keyframes gm-ayun{0%,100%{height:5px}50%{height:17px}}" +
     "@keyframes gm-denyut{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(1.55);opacity:0}}" +
-    "@media(max-width:760px){#" + ID + "{" + (kiri ? "left:12px;right:auto;" : "right:12px;") + "bottom:calc(74px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}" +
-    "@media(prefers-reduced-motion:reduce){#" + ID + ",#" + ID + "::after,#" + ID + " .gm-batang i{animation:none!important;transition:none!important}}";
+    "@media(max-width:760px){#" + ID_WADAH + "{" + (kiri ? "left:12px;right:auto;" : "right:12px;") + "bottom:calc(74px + env(safe-area-inset-bottom,0px))}" +
+    "#" + ID + "{width:44px;height:44px}#" + ID_POP + " input[type=range]{width:96px}}" +
+    "@media(prefers-reduced-motion:reduce){#" + ID + ",#" + ID_VOL + ",#" + ID + "::after,#" + ID + " .gm-batang i{animation:none!important;transition:none!important}}";
   (document.head || document.documentElement).appendChild(gaya);
 
   // --- Unsur audio -------------------------------------------------------
@@ -60,7 +82,19 @@
   audio.setAttribute("aria-hidden", "true");
   audio.style.display = "none";
 
-  // --- Tombol ------------------------------------------------------------
+  // --- Wadah, tombol, penggeser volume -----------------------------------
+  var wadah = document.createElement("div");
+  wadah.id = ID_WADAH;
+
+  var tombolVol = document.createElement("button");
+  tombolVol.id = ID_VOL;
+  tombolVol.type = "button";
+  tombolVol.setAttribute("aria-label", "Volume musik");
+  tombolVol.setAttribute("aria-expanded", "false");
+  tombolVol.title = "Volume musik";
+  tombolVol.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>';
+
   var tombol = document.createElement("button");
   tombol.id = ID;
   tombol.type = "button";
@@ -71,13 +105,43 @@
     '<span class="gm-nada" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>' +
     '<span class="gm-batang" aria-hidden="true"><i></i><i></i><i></i></span>';
 
+  var pop = document.createElement("div");
+  pop.id = ID_POP;
+  pop.hidden = true;
+  pop.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/></svg>' +
+    '<input type="range" min="0" max="100" step="5" aria-label="Volume musik" />' +
+    '<b aria-live="off">40%</b>';
+
+  wadah.appendChild(tombolVol);
+  wadah.appendChild(tombol);
+  wadah.appendChild(pop);
+
   function pasang() {
     if (!document.body) return;
     document.body.appendChild(audio);
-    document.body.appendChild(tombol);
+    document.body.appendChild(wadah);
   }
   if (document.body) pasang();
   else document.addEventListener("DOMContentLoaded", pasang);
+
+  // --- Volume tersimpan --------------------------------------------------
+  function bacaVolume() {
+    try {
+      var v = parseInt(localStorage.getItem(KUNCI_VOL), 10);
+      if (!isNaN(v)) return Math.max(0, Math.min(100, v));
+    } catch (err) {}
+    return BAWAAN_VOL;
+  }
+
+  var persen = bacaVolume();
+  var penggeser = pop.querySelector("input");
+  var labelVol = pop.querySelector("b");
+
+  function gambarVolume() {
+    if (penggeser) penggeser.value = String(persen);
+    if (labelVol) labelVol.textContent = persen + "%";
+  }
 
   // --- Keadaan -----------------------------------------------------------
   var nyala = false;
@@ -87,7 +151,8 @@
 
   function targetVolume() {
     if (!nyala) return 0;
-    return redup ? VOLUME_REDUP : VOLUME;
+    var dasar = VOLUME * (persen / 100);
+    return redup ? dasar * REDUP_RASIO : dasar;
   }
 
   function perhalus(ms) {
@@ -146,6 +211,34 @@
     else nyalakan();
   });
 
+  // --- Popover volume ----------------------------------------------------
+  function bukaPop(buka) {
+    pop.hidden = !buka;
+    tombolVol.setAttribute("aria-expanded", buka ? "true" : "false");
+  }
+
+  tombolVol.addEventListener("click", function (e) {
+    e.stopPropagation();
+    bukaPop(pop.hidden);
+  });
+
+  document.addEventListener("pointerdown", function (e) {
+    if (pop.hidden) return;
+    if (wadah.contains(e.target)) return;
+    bukaPop(false);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !pop.hidden) bukaPop(false);
+  });
+
+  penggeser.addEventListener("input", function () {
+    persen = Math.max(0, Math.min(100, parseInt(penggeser.value, 10) || 0));
+    gambarVolume();
+    try { localStorage.setItem(KUNCI_VOL, String(persen)); } catch (err) {}
+    if (nyala) perhalus(160);
+  });
+
   audio.addEventListener("error", function () {
     gagal = true;
     nyala = false;
@@ -168,6 +261,8 @@
   document.addEventListener("ended", function (e) {
     if (e.target && e.target.tagName === "VIDEO") adaVideo(false);
   }, true);
+
+  gambarVolume();
 
   // Ingat pilihan terakhir pengunjung.
   var pernahNyala = false;
