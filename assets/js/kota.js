@@ -55,7 +55,8 @@
         for (let c = 0; c < kolom; c++) {
           for (let r = 0; r < baris; r++) {
             if (acak() > opsi.peluangNyala) continue;
-            const kelas = "j" + (1 + Math.floor(acak() * 3));
+            const undi = acak();
+            const kelas = undi < 0.08 ? "j" + (1 + Math.floor(undi * 100) % 3) : "";
             const warna = acak() < 0.14 ? opsi.neon[Math.floor(acak() * opsi.neon.length)] : opsi.jendela;
             isi += '<rect class="jendela ' + kelas + '" x="' + (g.x + 4 + c * 9) + '" y="' + (y + 8 + r * 11) + '" width="3.4" height="4.6" fill="' + warna + '" opacity="' + (0.35 + acak() * 0.55).toFixed(2) + '"/>';
           }
@@ -85,7 +86,7 @@
   function bintang() {
     const acak = rng(77);
     let isi = "";
-    for (let i = 0; i < 96; i++) {
+    for (let i = 0; i < 64; i++) {
       const x = acak() * 1000;
       const y = acak() * 620;
       const r = 0.7 + acak() * 1.7;
@@ -128,6 +129,161 @@
     return '<div class="kendaraan" aria-hidden="true">' + isi + "</div>";
   }
 
+
+  /* ---------- kanvas neon: debu data, jaringan node, garis pindai, paket cepat ---------- */
+  function mulaiNeon(wadah) {
+    const kanvas = wadah.querySelector(".kota-neon");
+    if (!kanvas || !kanvas.getContext) return;
+    if (global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = kanvas.getContext("2d");
+    const WARNA = { sian: "34,211,238", pink: "255,45,149", ungu: "139,92,246", mint: "46,230,168", perak: "207,230,255" };
+    const KUNCI = ["sian", "sian", "pink", "ungu", "mint"];
+    const sprite = {};
+    Object.keys(WARNA).forEach((k) => {
+      const s = document.createElement("canvas"); s.width = s.height = 32;
+      const g = s.getContext("2d");
+      const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(" + WARNA[k] + ",1)");
+      gr.addColorStop(0.3, "rgba(" + WARNA[k] + ",.5)");
+      gr.addColorStop(1, "rgba(" + WARNA[k] + ",0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+      sprite[k] = s;
+    });
+    let W = 0, H = 0, butir = [], bintang = [], paket = [], raf = 0, lalu = 0, sapu = -0.2, sisaPaket = 2200, hidup = true;
+    const acak = (a, b) => a + Math.random() * (b - a);
+
+    function ukur() {
+      W = global.innerWidth; H = global.innerHeight;
+      const dpr = Math.min(global.devicePixelRatio || 1, W < 700 ? 1 : 1.25);
+      kanvas.width = Math.round(W * dpr); kanvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(38, Math.round(W / 38));
+      butir = [];
+      for (let i = 0; i < n; i++) {
+        butir.push({
+          x: acak(0, W), y: acak(0, H),
+          vx: acak(-0.14, 0.14), vy: -acak(0.08, 0.34),
+          ukuran: acak(5, 14), alfa: acak(0.2, 0.55),
+          fase: acak(0, 6.28), kunci: KUNCI[Math.floor(Math.random() * KUNCI.length)],
+          node: i < 12 && W >= 700
+        });
+      }
+      bintang = [];
+      const nb = Math.min(26, Math.round(W / 52));
+      for (let i = 0; i < nb; i++) {
+        bintang.push({
+          x: acak(0, W), y: acak(0, H * 0.55),
+          ukuran: acak(4, 9), fase: acak(0, 6.28),
+          kunci: Math.random() < 0.7 ? "perak" : "sian"
+        });
+      }
+      paket = [];
+    }
+
+    function langkah(dt) {
+      for (let i = 0; i < bintang.length; i++) bintang[i].fase += 0.028 * dt;
+      for (let i = 0; i < butir.length; i++) {
+        const b = butir[i];
+        b.x += b.vx * dt; b.y += b.vy * dt; b.fase += 0.022 * dt;
+        if (b.y < -14) { b.y = H + 14; b.x = acak(0, W); }
+        if (b.x < -14) b.x = W + 14; else if (b.x > W + 14) b.x = -14;
+      }
+      sapu += 0.0065 * dt;
+      if (sapu > 1.6) sapu = -0.2;
+      sisaPaket -= dt * 16.67;
+      if (sisaPaket <= 0 && paket.length < 2) {
+        sisaPaket = acak(3800, 8200);
+        const kiri = Math.random() < 0.5;
+        paket.push({
+          x: kiri ? -60 : W + 60, y: acak(H * 0.05, H * 0.5),
+          vx: (kiri ? 1 : -1) * acak(9, 14), vy: acak(-1.4, 1.6), hidup: 1,
+          warna: Math.random() < 0.6 ? "34,211,238" : "255,45,149"
+        });
+      }
+      for (let i = paket.length - 1; i >= 0; i--) {
+        const p = paket[i];
+        p.x += p.vx * dt; p.y += p.vy * dt; p.hidup -= 0.014 * dt;
+        if (p.hidup <= 0 || p.x < -160 || p.x > W + 160) paket.splice(i, 1);
+      }
+    }
+
+    function gambar() {
+      ctx.clearRect(0, 0, W, H);
+      /* garis pindai hologram: satu gradien tipis, bukan lapisan penuh */
+      const ys = sapu * H;
+      if (ys > -30 && ys < H + 30) {
+        const gs = ctx.createLinearGradient(0, ys - 26, 0, ys + 26);
+        gs.addColorStop(0, "rgba(34,211,238,0)");
+        gs.addColorStop(0.5, "rgba(34,211,238,.10)");
+        gs.addColorStop(1, "rgba(34,211,238,0)");
+        ctx.fillStyle = gs;
+        ctx.fillRect(0, ys - 26, W, 52);
+        ctx.fillStyle = "rgba(34,211,238,.2)";
+        ctx.fillRect(0, ys, W, 1);
+      }
+      for (let i = 0; i < bintang.length; i++) {
+        const st = bintang[i];
+        const al = 0.3 + 0.45 * Math.sin(st.fase);
+        if (al <= 0.03) continue;
+        ctx.globalAlpha = al;
+        const s = st.ukuran;
+        ctx.drawImage(sprite[st.kunci], st.x - s / 2, st.y - s / 2, s, s);
+      }
+      /* jaringan data antar node yang berdekatan */
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < butir.length; i++) {
+        const a = butir[i]; if (!a.node) continue;
+        for (let j = i + 1; j < butir.length; j++) {
+          const b = butir[j]; if (!b.node) continue;
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 19000) continue;
+          const al = (1 - d2 / 19000) * 0.26;
+          ctx.strokeStyle = "rgba(34,211,238," + al.toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      for (let i = 0; i < butir.length; i++) {
+        const b = butir[i];
+        const al = b.alfa * (0.55 + 0.45 * Math.sin(b.fase));
+        if (al <= 0.02) continue;
+        ctx.globalAlpha = al;
+        const s = b.ukuran;
+        ctx.drawImage(sprite[b.kunci], b.x - s / 2, b.y - s / 2, s, s);
+      }
+      for (let i = 0; i < paket.length; i++) {
+        const p = paket[i];
+        const ex = p.x - p.vx * 7, ey = p.y - p.vy * 7;
+        const gr = ctx.createLinearGradient(p.x, p.y, ex, ey);
+        gr.addColorStop(0, "rgba(" + p.warna + "," + (0.85 * p.hidup).toFixed(3) + ")");
+        gr.addColorStop(1, "rgba(" + p.warna + ",0)");
+        ctx.globalAlpha = 1; ctx.strokeStyle = gr; ctx.lineCap = "round"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(ex, ey); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function bingkai(now) {
+      if (!hidup) { raf = 0; return; }
+      raf = requestAnimationFrame(bingkai);
+      if (!kanvas.getClientRects().length) return;
+      if (now - lalu < 33) return;
+      const dt = Math.min(3, (now - lalu) / 16.67);
+      lalu = now;
+      langkah(dt);
+      gambar();
+    }
+
+    ukur();
+    lalu = performance.now();
+    raf = requestAnimationFrame(bingkai);
+    global.addEventListener("resize", () => { clearTimeout(ukur._t); ukur._t = setTimeout(ukur, 180); });
+    document.addEventListener("visibilitychange", () => {
+      hidup = !document.hidden;
+      if (hidup && !raf) { lalu = performance.now(); raf = requestAnimationFrame(bingkai); }
+    });
+  }
+
   function pasang() {
     const wadah = document.getElementById("kota");
     if (!wadah) return;
@@ -147,7 +303,27 @@
       "</div>" +
       kendaraan() +
       hujan() +
-      '<div class="kota-kabut"></div>';
+      '<div class="kota-kabut"></div>' +
+      '<canvas class="kota-neon" id="kotaNeon" aria-hidden="true"></canvas>';
+
+    mulaiNeon(wadah);
+
+    /* sorot kartu mengikuti penunjuk */
+    let kartuAktif = null, mx = 0, my = 0, mintaSorot = false;
+    const pasangSorot = () => {
+      mintaSorot = false;
+      if (!kartuAktif) return;
+      const r = kartuAktif.getBoundingClientRect();
+      kartuAktif.style.setProperty("--mx", (mx - r.left).toFixed(0) + "px");
+      kartuAktif.style.setProperty("--my", (my - r.top).toFixed(0) + "px");
+    };
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      kartuAktif = e.target && e.target.closest ? e.target.closest(".kartu") : null;
+      if (!kartuAktif) return;
+      mx = e.clientX; my = e.clientY;
+      if (!mintaSorot) { mintaSorot = true; requestAnimationFrame(pasangSorot); }
+    }, { passive: true });
 
     /* parallax halus saat menggulir */
     let minta = false;
