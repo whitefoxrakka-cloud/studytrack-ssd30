@@ -185,6 +185,7 @@
   function nyalakan() {
     if (gagal) return;
     nyala = true;
+    redup = cekVideoBersuara();
     tampilan();
     simpan(true);
     audio.volume = 0;
@@ -246,20 +247,35 @@
     tombol.title = "Musik tidak tersedia";
   });
 
-  // Volume mengecil saat ada video yang berbunyi.
+  // Volume mengecil saat ada video BERSUARA yang sedang diputar. Video latar
+  // yang senyap (muted) diabaikan supaya musik tidak ikut mengecil terus.
+  function cekVideoBersuara() {
+    var daftar = document.querySelectorAll("video");
+    for (var i = 0; i < daftar.length; i++) {
+      var v = daftar[i];
+      if (!v.paused && !v.ended && !v.muted && v.volume > 0) return true;
+    }
+    return false;
+  }
   function adaVideo(main) {
     if (main === redup) return;
     redup = main;
     if (nyala) perhalus(420);
   }
+  function periksaVideo() {
+    adaVideo(cekVideoBersuara());
+  }
   document.addEventListener("play", function (e) {
-    if (e.target && e.target.tagName === "VIDEO") adaVideo(true);
+    if (e.target && e.target.tagName === "VIDEO") periksaVideo();
   }, true);
   document.addEventListener("pause", function (e) {
-    if (e.target && e.target.tagName === "VIDEO") adaVideo(false);
+    if (e.target && e.target.tagName === "VIDEO") periksaVideo();
   }, true);
   document.addEventListener("ended", function (e) {
-    if (e.target && e.target.tagName === "VIDEO") adaVideo(false);
+    if (e.target && e.target.tagName === "VIDEO") periksaVideo();
+  }, true);
+  document.addEventListener("volumechange", function (e) {
+    if (e.target && e.target.tagName === "VIDEO") periksaVideo();
   }, true);
 
   gambarVolume();
@@ -276,6 +292,7 @@
     if (coba && coba.then) {
       coba.then(function () {
         nyala = true;
+        redup = cekVideoBersuara();
         tampilan();
         perhalus(1200);
       }).catch(function () {
