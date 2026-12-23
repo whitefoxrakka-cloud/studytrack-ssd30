@@ -2,6 +2,7 @@
    musik.js — tombol musik latar ikonik khas tiap situs Ghothys.
    Cara pakai:
      <script src=".../musik.js" data-musik="aset/musik.mp3" data-warna="#7dd3fc"></script>
+     Tambahan opsional: data-posisi="kiri" untuk menaruh tombol di kiri bawah.
    - Tombol bulat melayang di kanan bawah, dibuat otomatis oleh naskah ini.
    - Musik tidak berbunyi sendiri (peramban melarang); pilihan pengunjung
      diingat di localStorage "ghothys-musik" lalu dinyalakan lagi pada sentuhan
@@ -14,6 +15,7 @@
   var skrip = document.currentScript;
   var sumber = (skrip && skrip.getAttribute("data-musik")) || "aset/musik.mp3";
   var warna = (skrip && skrip.getAttribute("data-warna")) || "#7dd3fc";
+  var kiri = skrip && skrip.getAttribute("data-posisi") === "kiri";
   var KUNCI = "ghothys-musik";
   var VOLUME = 0.5;
   var VOLUME_REDUP = 0.12;
@@ -25,7 +27,7 @@
   var gaya = document.createElement("style");
   gaya.id = ID + "-gaya";
   gaya.textContent =
-    "#" + ID + "{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;" +
+    "#" + ID + "{position:fixed;" + (kiri ? "left:14px;right:auto;" : "right:14px;") + "bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;" +
     "width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);" +
     "background:rgba(10,12,22,.74);color:#fff;display:flex;align-items:center;justify-content:center;" +
     "cursor:pointer;padding:0;margin:0;box-shadow:0 6px 20px rgba(0,0,0,.38);" +
@@ -46,7 +48,7 @@
     "#" + ID + ".gm-galat::after{animation:none}" +
     "@keyframes gm-ayun{0%,100%{height:5px}50%{height:17px}}" +
     "@keyframes gm-denyut{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(1.55);opacity:0}}" +
-    "@media(max-width:760px){#" + ID + "{right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}" +
+    "@media(max-width:760px){#" + ID + "{" + (kiri ? "left:12px;right:auto;" : "right:12px;") + "bottom:calc(74px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}" +
     "@media(prefers-reduced-motion:reduce){#" + ID + ",#" + ID + "::after,#" + ID + " .gm-batang i{animation:none!important;transition:none!important}}";
   (document.head || document.documentElement).appendChild(gaya);
 
