@@ -1,5 +1,5 @@
 /* Service worker StudyTrack — cache sederhana, versi dinaikkan tiap rilis. */
-const VERSI = "st-v7";
+const VERSI = "st-v8";
 const ASET = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ const ASET = [
   "assets/js/animasi.js",
   "assets/js/kota.js?v=2",
   "assets/js/app.js",
+  "assets/js/musik.js",
   "manifest.webmanifest",
   "assets/ikon.svg",
   "assets/img/hero.svg",

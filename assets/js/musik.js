@@ -1,0 +1,198 @@
+/* ==========================================================================
+   musik.js — tombol musik latar ikonik khas tiap situs Ghothys.
+   Cara pakai:
+     <script src=".../musik.js" data-musik="aset/musik.mp3" data-warna="#7dd3fc"></script>
+   - Tombol bulat melayang di kanan bawah, dibuat otomatis oleh naskah ini.
+   - Musik tidak berbunyi sendiri (peramban melarang); pilihan pengunjung
+     diingat di localStorage "ghothys-musik" lalu dinyalakan lagi pada sentuhan
+     pertama saat halaman dibuka berikutnya.
+   - Volume dikecilkan otomatis saat ada video yang diputar.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var skrip = document.currentScript;
+  var sumber = (skrip && skrip.getAttribute("data-musik")) || "aset/musik.mp3";
+  var warna = (skrip && skrip.getAttribute("data-warna")) || "#7dd3fc";
+  var KUNCI = "ghothys-musik";
+  var VOLUME = 0.5;
+  var VOLUME_REDUP = 0.12;
+  var ID = "ghothys-musik-tombol";
+
+  if (document.getElementById(ID)) return;
+
+  // --- Gaya tombol -------------------------------------------------------
+  var gaya = document.createElement("style");
+  gaya.id = ID + "-gaya";
+  gaya.textContent =
+    "#" + ID + "{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;" +
+    "width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);" +
+    "background:rgba(10,12,22,.74);color:#fff;display:flex;align-items:center;justify-content:center;" +
+    "cursor:pointer;padding:0;margin:0;box-shadow:0 6px 20px rgba(0,0,0,.38);" +
+    "transition:transform .2s ease,box-shadow .3s ease,border-color .3s ease;" +
+    "-webkit-tap-highlight-color:transparent;font:inherit;line-height:0}" +
+    "#" + ID + ":hover{transform:scale(1.07)}" +
+    "#" + ID + ":focus-visible{outline:2px solid " + warna + ";outline-offset:3px}" +
+    "#" + ID + " svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}" +
+    "#" + ID + " .gm-batang{display:none;align-items:flex-end;gap:3px;height:18px}" +
+    "#" + ID + " .gm-batang i{display:block;width:3px;border-radius:2px;background:" + warna + ";height:6px;animation:gm-ayun 1s ease-in-out infinite}" +
+    "#" + ID + " .gm-batang i:nth-child(2){animation-duration:.78s;animation-delay:-.25s}" +
+    "#" + ID + " .gm-batang i:nth-child(3){animation-duration:1.18s;animation-delay:-.5s}" +
+    "#" + ID + ".gm-nyala{border-color:" + warna + ";box-shadow:0 0 0 1px " + warna + ",0 6px 22px rgba(0,0,0,.4),0 0 18px -2px " + warna + "}" +
+    "#" + ID + ".gm-nyala .gm-nada{display:none}" +
+    "#" + ID + ".gm-nyala .gm-batang{display:flex}" +
+    "#" + ID + "::after{content:\"\";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid " + warna + ";opacity:0;pointer-events:none}" +
+    "#" + ID + ":not(.gm-nyala)::after{animation:gm-denyut 3s ease-out infinite}" +
+    "#" + ID + ".gm-galat::after{animation:none}" +
+    "@keyframes gm-ayun{0%,100%{height:5px}50%{height:17px}}" +
+    "@keyframes gm-denyut{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(1.55);opacity:0}}" +
+    "@media(max-width:760px){#" + ID + "{right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}" +
+    "@media(prefers-reduced-motion:reduce){#" + ID + ",#" + ID + "::after,#" + ID + " .gm-batang i{animation:none!important;transition:none!important}}";
+  (document.head || document.documentElement).appendChild(gaya);
+
+  // --- Unsur audio -------------------------------------------------------
+  var audio = document.createElement("audio");
+  audio.loop = true;
+  audio.preload = "none";
+  audio.src = sumber;
+  audio.setAttribute("aria-hidden", "true");
+  audio.style.display = "none";
+
+  // --- Tombol ------------------------------------------------------------
+  var tombol = document.createElement("button");
+  tombol.id = ID;
+  tombol.type = "button";
+  tombol.setAttribute("aria-pressed", "false");
+  tombol.setAttribute("aria-label", "Nyalakan musik latar");
+  tombol.title = "Musik latar";
+  tombol.innerHTML =
+    '<span class="gm-nada" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>' +
+    '<span class="gm-batang" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+  function pasang() {
+    if (!document.body) return;
+    document.body.appendChild(audio);
+    document.body.appendChild(tombol);
+  }
+  if (document.body) pasang();
+  else document.addEventListener("DOMContentLoaded", pasang);
+
+  // --- Keadaan -----------------------------------------------------------
+  var nyala = false;
+  var redup = false;
+  var token = 0;
+  var gagal = false;
+
+  function targetVolume() {
+    if (!nyala) return 0;
+    return redup ? VOLUME_REDUP : VOLUME;
+  }
+
+  function perhalus(ms) {
+    var t = ++token;
+    var dari = audio.volume;
+    var ke = targetVolume();
+    var mulai = performance.now();
+    function langkah(sekarang) {
+      if (t !== token) return;
+      var k = Math.min(1, (sekarang - mulai) / ms);
+      var v = dari + (ke - dari) * k;
+      try { audio.volume = Math.max(0, Math.min(1, v)); } catch (err) {}
+      if (k < 1) requestAnimationFrame(langkah);
+      else if (ke === 0) audio.pause();
+    }
+    requestAnimationFrame(langkah);
+  }
+
+  function tampilan() {
+    tombol.classList.toggle("gm-nyala", nyala);
+    tombol.classList.toggle("gm-galat", gagal);
+    tombol.setAttribute("aria-pressed", nyala ? "true" : "false");
+    tombol.setAttribute("aria-label", nyala ? "Matikan musik latar" : "Nyalakan musik latar");
+  }
+
+  function simpan(nilai) {
+    try { localStorage.setItem(KUNCI, nilai ? "1" : "0"); } catch (err) {}
+  }
+
+  function nyalakan() {
+    if (gagal) return;
+    nyala = true;
+    tampilan();
+    simpan(true);
+    audio.volume = 0;
+    var janji = audio.play();
+    if (janji && janji.catch) {
+      janji.catch(function () {
+        nyala = false;
+        tampilan();
+        simpan(false);
+      });
+    }
+    perhalus(1100);
+  }
+
+  function matikan() {
+    nyala = false;
+    tampilan();
+    simpan(false);
+    perhalus(480);
+  }
+
+  tombol.addEventListener("click", function () {
+    if (nyala) matikan();
+    else nyalakan();
+  });
+
+  audio.addEventListener("error", function () {
+    gagal = true;
+    nyala = false;
+    tampilan();
+    tombol.title = "Musik tidak tersedia";
+  });
+
+  // Volume mengecil saat ada video yang berbunyi.
+  function adaVideo(main) {
+    if (main === redup) return;
+    redup = main;
+    if (nyala) perhalus(420);
+  }
+  document.addEventListener("play", function (e) {
+    if (e.target && e.target.tagName === "VIDEO") adaVideo(true);
+  }, true);
+  document.addEventListener("pause", function (e) {
+    if (e.target && e.target.tagName === "VIDEO") adaVideo(false);
+  }, true);
+  document.addEventListener("ended", function (e) {
+    if (e.target && e.target.tagName === "VIDEO") adaVideo(false);
+  }, true);
+
+  // Ingat pilihan terakhir pengunjung.
+  var pernahNyala = false;
+  try { pernahNyala = localStorage.getItem(KUNCI) === "1"; } catch (err) {}
+
+  tampilan();
+
+  if (pernahNyala) {
+    audio.volume = 0;
+    var coba = audio.play();
+    if (coba && coba.then) {
+      coba.then(function () {
+        nyala = true;
+        tampilan();
+        perhalus(1200);
+      }).catch(function () {
+        // Peramban menolak bunyi otomatis: nyalakan pada sentuhan pertama.
+        var sentuh = function () {
+          document.removeEventListener("pointerdown", sentuh, true);
+          document.removeEventListener("keydown", sentuh, true);
+          document.removeEventListener("touchstart", sentuh, true);
+          if (!nyala && !gagal) nyalakan();
+        };
+        document.addEventListener("pointerdown", sentuh, true);
+        document.addEventListener("keydown", sentuh, true);
+        document.addEventListener("touchstart", sentuh, true);
+      });
+    }
+  }
+})();
