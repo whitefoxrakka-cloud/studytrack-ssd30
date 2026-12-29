@@ -41,6 +41,19 @@
   var sudahMulai = false;
   var swAktif = typeof navigator !== "undefined" && "serviceWorker" in navigator;
 
+  /* Akar situs dihitung dari lokasi berkas ini sendiri, supaya modul tetap
+     benar saat dipasang di halaman yang berada di subfolder (mis. /gim/...). */
+  var AKAR = null;
+  try {
+    var skripIni = document.currentScript;
+    var sumber = (skripIni && skripIni.src) ? skripIni.src : location.href;
+    AKAR = new URL(".", sumber).href;
+  } catch (e) { AKAR = null; }
+
+  function alamatSw() {
+    try { return new URL("sw.js", AKAR || location.href).href; } catch (e) { return "sw.js"; }
+  }
+
   try { tundaSampai = Number(sessionStorage.getItem(KUNCI_TUNDA) || 0) || 0; } catch (e) {}
 
   /* ---------- ikon (SVG statis, bukan masukan pengguna) ---------- */
@@ -88,7 +101,7 @@
   /* Baca VERSI dari sw.js terbaru (selalu ke jaringan, tanpa cache). */
   function ambilVersi() {
     var url;
-    try { url = new URL("sw.js", location.href).href + "?t=" + Date.now(); } catch (e) { return Promise.resolve(null); }
+    try { url = alamatSw() + "?t=" + Date.now(); } catch (e) { return Promise.resolve(null); }
     return fetch(url, { cache: "no-store" })
       .then(function (r) { return r && r.ok ? r.text() : null; })
       .then(function (t) {
@@ -251,7 +264,7 @@
         });
       } catch (e) {}
       try {
-        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+        navigator.serviceWorker.register(alamatSw(), { updateViaCache: "none" }).then(function (reg) {
           pendaftaran = reg;
           try {
             reg.addEventListener("updatefound", function () {

@@ -1,5 +1,5 @@
 /* Service worker StudyTrack — cache sederhana, versi dinaikkan tiap rilis. */
-const VERSI = "st-v12";
+const VERSI = "st-v13";
 const ASET = [
   "./",
   "index.html",
