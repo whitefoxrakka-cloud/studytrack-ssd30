@@ -113,7 +113,19 @@
   }
 
   function pasangGaya() {
-    if (document.getElementById(KUNCI_GAYA)) return;
+    if (document.getElementById(KUNCI_GAYA) || window.__ghPbGaya) return;
+    /* Lembar gaya terkonstruksi tidak dihitung sebagai gaya sebaris oleh CSP,
+       jadi pil tetap bergaya di situs dengan style-src 'self' (halaman gim). */
+    try {
+      if (typeof CSSStyleSheet === "function" && "adoptedStyleSheets" in document &&
+          "replaceSync" in CSSStyleSheet.prototype) {
+        var lembar = new CSSStyleSheet();
+        lembar.replaceSync(GAYA);
+        document.adoptedStyleSheets = document.adoptedStyleSheets.concat([lembar]);
+        window.__ghPbGaya = true;
+        return;
+      }
+    } catch (e) {}
     var gaya = document.createElement("style");
     gaya.id = KUNCI_GAYA;
     gaya.textContent = GAYA;
